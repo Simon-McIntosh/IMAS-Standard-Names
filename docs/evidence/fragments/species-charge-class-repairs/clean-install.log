@@ -1,0 +1,106 @@
+# release-candidate clean-install verification
+# tree: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s4
+# head_revision: c1056f8d44dc03a3de8b99c7495618ddd1ccf4ba
+# command: bash docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh v0.12.0rc2 control
+===== control: v0.12.0rc2 =====
+tag_object_type: tag
+tag_target_commit: f57e13033ac0f3968d67f774e7d8fef0e139bba1
+tag_target_subject: release(r-20261130T150111411209-pdv-species-charge-class-part): record workspace outcome
+tag_annotation_begin
+Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
+
+Physics domains (30 values) now name physics only:
+- core_plasma_physics is renamed plasma_state, the umbrella for plasma quantities that fit no more specific domain.
+- plasma_measurement_diagnostics is retired; a diagnostic quantity goes in the domain of what it measures.
+- computational_workflow is merged into data_management.
+- Domains no longer carry IDS lists, and general is described by physics rather than storage.
+
+Grammar terms:
+- effective_plasma_boundary (locus): the plasma boundary a source selects for a quantity when it is not the last closed flux surface.
+- safety_factor_minimum_position (locus): the surface on which the signed safety factor reaches its minimum; distinct from minimum_absolute_safety_factor.
+
+Flux expansion is three scalar quantities, with u the outboard-midplane separatrix and t the named location:
+- toroidal_flux_expansion_factor = R_t / R_u, about B_u / B_t. At the fixed strike angle engineering tolerances set, the target heat flux falls only with this factor.
+- poloidal_flux_expansion_factor = (B_pol,u R_u) / (B_pol,t R_t), the widening of flux-surface spacing.
+- flux_expansion_factor = their product, B_pol,u / B_pol,t, the data dictionary's divertor flux_expansion.
+This replaces the single flux_expansion_factor definition carried on main before this candidate.
+
+Species charge class: a fuel-isotope or impurity-element species may take ion (all positive charge states, neutrals excluded) or neutral (atoms and molecules, ions excluded) as a separate part after the species, as in beryllium_ion_density and deuterium_neutral_density. No subject token is added; bare species names parse as before.
+
+tag_annotation_end
+Building wheel...
+Updated grammar/model_types.py
+Updated grammar/constants.py
+Updated grammar/tag_types.py
+Updated grammar/field_schemas.py
+Running ruff formatting on generated files...
+  Formatting: imas_standard_names/grammar/model_types.py, imas_standard_names/grammar/constants.py, imas_standard_names/grammar/tag_types.py, imas_standard_names/grammar/field_schemas.py
+  Running ruff check --fix...
+  Found 1 error (1 fixed, 0 remaining).
+  Running ruff format...
+  4 files reformatted
+✓ All generated files formatted successfully
+Successfully built /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-sicn/dist/imas_standard_names-0.12.0rc2-py3-none-any.whl
+Using CPython 3.14.2
+Creating virtual environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-sicn/venv
+Activate with: source /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-sicn/venv/bin/activate
+Using Python 3.14.2 environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-sicn/venv
+Resolved 16 packages in 21ms
+Prepared 1 package in 31ms
+Installed 16 packages in 19ms
+ + annotated-types==0.8.0
+ + click==8.5.1
+ + flexcache==0.3
+ + flexparser==0.4
+ + imas-standard-names==0.12.0rc2 (from file:///tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-sicn/dist/imas_standard_names-0.12.0rc2-py3-none-any.whl)
+ + pint==0.24.4
+ + platformdirs==4.14.9
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.4
+ + strictyaml==1.7.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+resolved_version_and_import_path:
+{
+  "version": "0.12.0rc2",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-sicn/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "names": [
+    {
+      "name": "ratio_of_ion_to_electron_density",
+      "strict": false,
+      "roundtrip": null,
+      "subject": null,
+      "charge_class": null,
+      "error": "ParseError: binary operand 'ion' is not registered"
+    },
+    {
+      "name": "lithium_6_ion_density",
+      "strict": false,
+      "roundtrip": null,
+      "subject": null,
+      "charge_class": null,
+      "error": "ParseError: 1 validation error for StandardName\n  Value error, charge class 'ion' is not valid on subject 'lithium_6': it applies to fusion-fuel, hydrogenic and impurity-element species only (not to reaction pairs, singly-classed subjects such as alpha_particle/ion/neutral/electron, or non-species entities) [type=value_error, input_value={'subject': 'lithium_6', ...ysical_base': 'density'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "name": "deuterium_tritium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "ion",
+      "charge_class": null,
+      "error": null
+    },
+    {
+      "name": "beryllium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "beryllium",
+      "charge_class": "ion",
+      "error": null
+    }
+  ]
+}
+EXIT=0
