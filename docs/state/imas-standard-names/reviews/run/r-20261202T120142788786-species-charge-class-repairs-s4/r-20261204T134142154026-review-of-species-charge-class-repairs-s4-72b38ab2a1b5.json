@@ -1,0 +1,60 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "added_failure_note": "The reviewed run records baseline_suite: null and after_suite: null and no suite-delta waiver; it changed only evidence files under docs/evidence/fragments, so no code delta existed for a suite pair to measure. The zero is the absence of a suite pair, not a measured clean pair.",
+  "call_sites": "none",
+  "completed_at": "2026-12-04T13:56:11.738Z",
+  "dispatched_at": "2026-12-04T13:42:08Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install.py",
+      "line": 54,
+      "severity": "blocking",
+      "text": "blocking: the probe ends with sys.exit(0) unconditionally and clean-install-run.sh propagates that status, so the gate command named in the manifest exits 0 even when a candidate name is refused or read with the wrong parts. The control arm proves it: clean-install.log:106 ends EXIT=0 beside two \"strict\": false records and a subject \"ion\" reading for deuterium_tritium_ion_density. Reinstating the \u00a71 or \u00a72 defect in the candidate would leave this gate green, so the node's central verification has no failing path."
+    },
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh",
+      "line": 1,
+      "severity": "non-blocking",
+      "text": "non-blocking: this harness re-implements the clean-install verification capability already owned by docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh (fresh venvs from release wheels, a probe script, per-claim checks and a mutation control) instead of extending that owner, and it drops the owner's claim/exit-non-zero logic, which is what makes the duplication costly here."
+    },
+    {
+      "file": "/home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120142788786-species-charge-class-repairs-s4/manifest.md",
+      "line": 14,
+      "severity": "non-blocking",
+      "text": "non-blocking: test_logs and negative_control_log cite repo-relative worktree paths (docs/evidence/fragments/...), which `crew check --manifest` refuses as not resolving under the run directory; the sibling node s1 cites absolute run-directory log paths. Promotion therefore cannot open the gate logs from this record."
+    },
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install.log",
+      "line": 2,
+      "severity": "non-blocking",
+      "text": "non-blocking: the header's head_revision names c1056f8, the node's base, while the candidate and release-notes sections were appended at ecb1699 and 72b38ab; the header does not name the revision those sections were produced from."
+    }
+  ],
+  "item_verdicts": {
+    "diff": "pass \u2014 three commits against c1056f8 add 516 lines across six evidence files and touch no production source or test.",
+    "done_when": "fail \u2014 the clean-install gate named in the manifest records the values but cannot exit non-zero, so it does not assert the done_when's measure.",
+    "goal": "pass \u2014 the node verified the coordinator's tag v0.12.0rc3 rather than cutting one, and recorded the clean-install and release-notes results the plan asks for.",
+    "manifest": "fail \u2014 the manifest reports complete and cites its commits and tests, but its test_logs are repo-relative paths that do not resolve under the run directory.",
+    "write_paths": "fail \u2014 five of the six delivered files lie outside the two declared write paths, though the plan requires clean-install.log."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node's goal is to verify a coordinator-cut release candidate rather than cut one; species-charge-class-repairs-s4.html:11-16 records tag v0.12.0rc3 on 4400bc15 and that the node cut no tag.\nVERDICT done_when: the gate named in the manifest (clean-install-run.sh v0.12.0rc3 candidate) records version, import path, strict-parse, round-trip and parts for the four names and the control in clean-install.log, but its exit status cannot fail on a regression (see the blocking finding at clean-install.py:54).\nVERDICT write_paths: the two declared paths are the fragment html and a figures directory; the diff adds the fragment inside them plus five evidence files outside them.\nVERDICT manifest: read lines 1-28; it reports status complete, commits 5ffff27 ecb1699 72b38ab, and the measurements, but its test_logs paths do not resolve under the run directory.\nVERDICT diff: read all three commits against c1056f8; 516 added lines across six evidence files (fragment, clean-install log/harness/probe, notes check and its negative control), no production source or test touched.\nCALL_SITES: none",
+  "review_run_id": "r-20261204T134142154026-review-of-species-charge-class-repairs-s4-72b38ab2a1b5",
+  "reviewed_base_sha": "c1056f8d44dc03a3de8b99c7495618ddd1ccf4ba",
+  "reviewed_head_sha": "72b38ab2a1b50cd9c9c9d30543de6cca38a5a4f4",
+  "reviewed_run_id": "r-20261202T120142788786-species-charge-class-repairs-s4",
+  "rubric": "landed-node",
+  "scores": {
+    "durability": 7,
+    "evidence": 12,
+    "fit": 16,
+    "goal_fidelity": 19,
+    "reuse": 5,
+    "scope_discipline": 14
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-04T14:02:36.834739+00:00",
+  "total": 73
+}
