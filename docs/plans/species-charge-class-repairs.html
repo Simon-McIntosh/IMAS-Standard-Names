@@ -20,12 +20,12 @@
 <meta name="plan-tags" content="grammar,release,vocabulary">
 <meta name="plan-depends-on" content="physics-domain-vocabulary">
 <meta name="plan-blocks" content="imas-codex:names-follow-the-rules">
-<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;descoped&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;descoped&quot;,&quot;s4&quot;:&quot;done&quot;}">
 <meta name="plan-section-depends-on" content="{&quot;s3&quot;:[],&quot;s4&quot;:[&quot;species-charge-class-repairs#s1&quot;,&quot;species-charge-class-repairs#s2&quot;],&quot;s1&quot;:[&quot;species-charge-class-repairs#s2&quot;]}">
 <title>The Species Charge Class Reads Every Endorsed Name | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="21">
+<meta name="plan-version" content="22">
 <meta name="plan-modified" content="2026-12-04">
 </head>
 <body>
@@ -63,7 +63,7 @@
 <p>Merged into §1 on 2026-12-02. The fuel-mix <code>ion</code> spellings already parse at <code>v0.12.0rc2</code>, but with the wrong parts, and their repair is the same positional rule that restores the ratio name. One node delivers both. This section carries no work of its own.</p>
 
 <h2 id="s4">A release candidate carries the repairs</h2>
-<section data-reckon="section" data-id="s4" data-effort-hours="1.5" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+<section data-reckon="section" data-id="s4" data-effort-hours="1.5" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="done" data-links=""></section>
 <p>imas-codex will install this candidate as a release instead of tracking the editable checkout. The release recipe runs only from <code>main</code> in the main checkout, so the coordinating session cuts the tag, and a dispatched node verifies it.</p>
 <p><strong>Done when:</strong></p>
 <ul>
@@ -114,7 +114,10 @@
     <div class="r-comment-body"><p>Review of r-20261202T120142788786-species-charge-class-repairs-s4 at c1056f8..401ee13 scores all six dimensions (goal_fidelity 18, evidence 17, scope_discipline 13, durability 18, fit 17, reuse 4) with no blocking finding; the prior blocking defect (a quoted refusal block claiming 5 failures against 4 lines) is repaired, as the fragment now quotes the log's refusal-control section verbatim and the log records both refusal directions plus a demonstrated failing path.</p></div>
 </div>
 <div class="r-comment" data-section="s4" data-id="c-run-r-20261202T120142788786-species-charge-class-repairs-s4" data-who="reckon-build" data-when="2026-12-04T15:14:45Z">
-    <div class="r-comment-body"><p>Verified release candidate v0.12.0rc3 with a gate that can fail: the install probe asserts each arm&#x27;s expected reading per name and exits non-zero on any mismatch, so all 4 required names pass strict-parse, round-trip and parts on the candidate (deuterium_tritium_ion_density = subject deuterium_tritium + class ion) while the same probe judged against candidate expectations on the v0.12.0rc2 wheel reports 8 failed claims and exits 1 (the earlier probe exited 0 there); the v0.12.0rc2 control arm passes its own baseline claims, and the GitHub pre-release names all three repaired spellings.</p></div>
+    <div class="r-comment-body"><p>Verified release candidate v0.12.0rc3 with a gate that can fail: the install probe asserts each arm's expected reading per name and exits non-zero on any mismatch, so all 4 required names pass strict-parse, round-trip and parts on the candidate (deuterium_tritium_ion_density = subject deuterium_tritium + class ion) while the same probe judged against candidate expectations on the v0.12.0rc2 wheel reports 8 failed claims and exits 1 (the earlier probe exited 0 there); the v0.12.0rc2 control arm passes its own baseline claims, and the GitHub pre-release names all three repaired spellings.</p></div>
+</div>
+<div class="r-comment" data-section="s4" data-id="c-close-s4" data-who="reckon-build" data-when="2026-12-04T16:57:33.713007+00:00">
+    <div class="r-comment-body"><p>Landed r-20261202T120142788786-species-charge-class-repairs-s4 on the measured suite pair; <a href="/imas-standard-names/evidence/archive/species-charge-class-repairs-landed.html#species-charge-class-repairs-s4">evidence</a></p></div>
 </div>
 </section>
 </main>
