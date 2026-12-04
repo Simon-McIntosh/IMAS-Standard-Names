@@ -96,6 +96,23 @@
     "reason": "corrective-run:resume",
     "verdict": "exempt"
   },
+  "integrated_gate_check": {
+    "base_verdict": "passed",
+    "exit_status": 0,
+    "failure_ids": [],
+    "finding": null,
+    "gate_command": "bash docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh v0.12.0rc3 candidate",
+    "integrated_revision": "b44027926e43aaeb4d22df38c889b41d9436ac39",
+    "integrated_verdict": "passed",
+    "log_path": "/home/ITER/mcintos/.config/reckon/crew/archive/runs/r-20261202T120142788786-species-charge-class-repairs-s4/review-landing/gate-b44027926e43aaeb4d22df38c889b41d9436ac39.log",
+    "measure_partition": "all_debug",
+    "ok": true,
+    "ran": true,
+    "reason": "",
+    "replayed_command": "sh -c 'bash docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh v0.12.0rc3 candidate'",
+    "timed_out": false,
+    "worktree_roots_rewritten": []
+  },
   "lane": "clive",
   "lane_advisory": {
     "backend": "clive",
