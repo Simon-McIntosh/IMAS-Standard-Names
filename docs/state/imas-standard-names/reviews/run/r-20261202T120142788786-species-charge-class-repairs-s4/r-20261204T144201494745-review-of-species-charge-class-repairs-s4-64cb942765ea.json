@@ -1,0 +1,67 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "added_failure_note": "The reviewed manifest records no baseline_suite and no after_suite gate pair and carries no suite-delta waiver; the deltas touch only evidence files under docs/evidence/fragments, so no code delta existed for a suite pair to measure. The zero is the absence of a suite pair, not a measured clean pair.",
+  "call_sites": "none",
+  "completed_at": "2026-12-04T14:54:14.623Z",
+  "dimension_dispositions": {
+    "durability": {
+      "kind": "folded",
+      "node": "repair-of-species-charge-class-repairs-s4-64cb942765ea",
+      "recorded_at": "2026-12-04T15:15:20.222999+00:00"
+    },
+    "evidence": {
+      "kind": "folded",
+      "node": "repair-of-species-charge-class-repairs-s4-64cb942765ea",
+      "recorded_at": "2026-12-04T15:15:20.161050+00:00"
+    }
+  },
+  "dispatched_at": "2026-12-04T14:43:49Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "folded",
+      "node": "repair-of-species-charge-class-repairs-s4-64cb942765ea",
+      "recorded_at": "2026-12-04T15:15:20.088385+00:00"
+    }
+  },
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s4.html",
+      "line": 85,
+      "severity": "blocking",
+      "text": "blocking: the quoted refusal block states \"5 claim(s) failed\" and \"control arm, 5 failed\" but lists four refused lines; applying EXPECTATIONS[\"control\"] to the candidate readings recorded at clean-install.log:168-199 yields four failures, and clean-install.log:3 names harness revision 13bc2f6, which predates 64cb942, so no committed run produced this block and it is an illustration presented as captured output."
+    },
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install.log",
+      "line": 250,
+      "severity": "non-blocking",
+      "text": "non-blocking: the refused-reading control still records only old_probe_exit/new_probe_failed_claims/new_probe_exit and was not regenerated with the new probe, so the refusal block the fragment now quotes has no committed log behind it and the prior review's finding about missing failed-claim lines is answered in prose but not in evidence."
+    }
+  ],
+  "item_verdicts": {
+    "diff": "pass with defect - read 64cb942 against 82cc594; +44/-10 in two declared files; the printing code is correct, the quoted block is not.",
+    "done_when": "fail - the delta adds a refusal block to the fragment but never regenerated clean-install.log (harness_revision 13bc2f6 at clean-install.log:3), so the new evidence is not recorded in the log the done_when names.",
+    "goal": "pass - species-charge-class-repairs-s4.html:11-16 records tag v0.12.0rc3 on 4400bc15 and that the node cut no tag; the delta preserves that.",
+    "manifest": "partial - manifest.md reports complete with six resolving absolute log paths, but \"acted dimension-reuse: 64cb942\" is inaccurate: that commit prints refusals and does not address the harness duplication.",
+    "write_paths": "pass - the delta touches only clean-install.py and species-charge-class-repairs-s4.html, both declared."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node's goal is to verify a coordinator-cut release candidate and record clean-install evidence; species-charge-class-repairs-s4.html:11-16 records tag v0.12.0rc3 on 4400bc15 and that this node cut no tag, and the delta preserves that.\nVERDICT done_when: the done_when names both arms in clean-install.log; the delta adds a refusal block to the fragment but the log was not regenerated, so the delta's new evidence is not recorded in the named log (clean-install.log:3 names harness_revision 13bc2f6, predating 64cb942).\nVERDICT write_paths: the delta 82cc594..64cb942 touches only docs/evidence/fragments/species-charge-class-repairs/clean-install.py and species-charge-class-repairs-s4.html, both declared write paths of the reviewed node.\nVERDICT manifest: read manifest.md (30 lines); it reports status complete and cites six commits with absolute run-directory log paths that resolve, but its line \"acted dimension-reuse: 64cb942\" is inaccurate because 64cb942 adds refusal printing and does not reduce the clean-install-run.sh / release-notes-check.py duplication.\nVERDICT diff: read 64cb942 against 82cc594 commit by commit; it changes two declared files (+44/-10): clean-install.py returns the arm's provenance, renders string readings unquoted, and prints a refusal block, and the fragment gains a section quoting one; the printing code is correct, the quoted block is not.\nCALL_SITES: none\nSCORE goal_fidelity: 17\nJUSTIFICATION goal_fidelity: species-charge-class-repairs-s4.html:11-16 keeps the tag verification intact and clean-install.py:163-171 adds the refusal account the prior review asked for.\nSCORE evidence: 6\nJUSTIFICATION evidence: species-charge-class-repairs-s4.html:85 states \"5 claim(s) failed\" and \"control arm, 5 failed\" while listing four refused lines, the recorded candidate readings at clean-install.log:168-199 yield four failures under EXPECTATIONS[\"control\"], and clean-install.log:3 names harness revision 13bc2f6 so no committed run produced the block.\nSCORE scope_discipline: 20\nJUSTIFICATION scope_discipline: the delta's two changed files are clean-install.py and species-charge-class-repairs-s4.html, both declared write paths, and it touches no production source or test.\nSCORE durability: 7\nJUSTIFICATION durability: the delta adds no assertion and no test in tests/ references the probe, and its claimed watch (\"five FAILED lines ... and exits 1\") is asserted in the commit body but not recorded anywhere, so nothing fails if the refusal printing regresses.\nSCORE fit: 17\nJUSTIFICATION fit: clean-install.py:88-90 and 163-171 follow the surrounding claim/print idiom and introduce no plan label or forbidden name.\nSCORE reuse: 16\nJUSTIFICATION reuse: the delta extends the existing probe clean-install.py rather than forking it, and a search of the repository found no other owner of a value-rendering helper, though the node's pre-existing harness duplication (clean-install-run.sh, release-notes-check.py) is untouched and already folded to repair-of-species-charge-class-repairs-s4-82cc594152e1.\nFINDING docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s4.html:85 blocking: the quoted refusal block reports \"5 claim(s) failed\"/\"control arm, 5 failed\" but lists four refused lines, and applying EXPECTATIONS[\"control\"] to the candidate readings recorded at clean-install.log:168-199 yields four failures; clean-install.log:3 names harness revision 13bc2f6, which predates 64cb942, so no committed run produced this block and it is an illustration presented as captured output.\nFINDING docs/evidence/fragments/species-charge-class-repairs/clean-install.log:250 non-blocking: the refused-reading control still records only old_probe_exit/new_probe_failed_claims/new_probe_exit and was not regenerated with the new probe, so the refusal block the fragment now quotes has no committed log behind it and the prior review's missing-failed-claim-lines observation is textually answered but not evidenced.\n",
+  "review_run_id": "r-20261204T144201494745-review-of-species-charge-class-repairs-s4-64cb942765ea",
+  "reviewed_base_sha": "82cc594152e100892daffc5329964a638bf127aa",
+  "reviewed_head_sha": "64cb942765ead203d8a37b8d3c99def10ef2a7ac",
+  "reviewed_run_id": "r-20261202T120142788786-species-charge-class-repairs-s4",
+  "rubric": "landed-node",
+  "scores": {
+    "durability": 7,
+    "evidence": 6,
+    "fit": 17,
+    "goal_fidelity": 17,
+    "reuse": 16,
+    "scope_discipline": 20
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-04T15:49:06.416061+00:00",
+  "total": 83
+}

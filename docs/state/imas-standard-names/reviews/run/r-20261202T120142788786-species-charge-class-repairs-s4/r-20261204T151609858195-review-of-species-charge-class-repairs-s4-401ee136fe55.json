@@ -1,0 +1,50 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "added_failure_note": "The reviewed manifest records no baseline_suite and no after_suite gate pair; the node's diff adds only evidence harness and fragment files under docs/evidence/fragments/species-charge-class-repairs (clean-install.py, clean-install-run.sh, release-notes-check.py, clean-install.log, release-notes-negative-control.log, species-charge-class-repairs-s4.html), so no production code delta existed for a suite pair to measure. The zero is the absence of a suite pair, not a measured clean pair.",
+  "call_sites": "none",
+  "completed_at": "",
+  "dispatched_at": "2026-12-04T15:16:26Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh",
+      "id": "f72985ac98e",
+      "line": 1,
+      "severity": "non-blocking",
+      "text": "non-blocking: the runner re-implements the shared clean-install gate owned by docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh (clone/build/venv/install/claim) instead of wrapping it, and release-notes-check.py likewise duplicates release-notes-gate.sh, so the repository now holds two copies of each gate that will drift."
+    },
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh",
+      "id": "f169ae77586",
+      "line": 10,
+      "severity": "non-blocking",
+      "text": "non-blocking: REPO is hardcoded to /home/ITER/mcintos/Code/imas-standard-names, so the run that produced clean-install.log cannot be reproduced from any other checkout; the shared gate derives the root with git rev-parse --show-toplevel."
+    },
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s4.html",
+      "id": "f067b06ac5a",
+      "line": 69,
+      "severity": "non-blocking",
+      "text": "non-blocking: the fragment says the eight-claim refusal \"exits 1\", but clean-install.log:226-292 records no exit code for that section, so the exit claim rests on the probe's code rather than a captured run."
+    }
+  ],
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node goal is that a release candidate carries the repairs; docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s4.html:11-16 records tag v0.12.0rc3 on 4400bc15 with 6ea9d9b, c2d6b6c and c5a7cc8 as ancestors and states the node cut no tag.\nVERDICT done_when: clean-install.log:124-224 records the candidate resolving 0.12.0rc3 from a venv site-packages path with all four names strict and round-tripping, :8-122 records the control refusing the first two, reading deuterium_tritium_ion_density as subject ion and parsing the fourth, and :293-318 records release_notes_check: PASS.\nVERDICT write_paths: the node declared species-charge-class-repairs-s4.html, the figures directory and clean-install.py, but the delivered diff carries six paths, adding clean-install-run.sh, clean-install.log, release-notes-check.py and release-notes-negative-control.log outside the declared set (clean-install.log itself is named by the done_when).\nVERDICT manifest: read manifest.md; status complete, eight commits cited, six absolute run-directory log paths, and rubric lines including an honest outside_scope naming the harness duplication.\nVERDICT diff: read c1056f8..401ee13 commit by commit; eight commits add six evidence harness and fragment files (+845/-0) under docs/evidence/fragments/species-charge-class-repairs, with no production source or test touched.\nCALL_SITES: none\nSCORE goal_fidelity: 18\nJUSTIFICATION goal_fidelity: species-charge-class-repairs-s4.html:11-16 verifies the coordinator-cut tag rather than cutting one, and :29-45 records the candidate arm carrying all four repaired readings.\nSCORE evidence: 17\nJUSTIFICATION evidence: clean-install.log:8-224 and :319-383 record both arms and both refusal directions with a demonstrated failing path, leaving only the eight-claim refusal's exit code uncaptured (:292 ends at \"# result: candidate arm, 8 failed\").\nSCORE scope_discipline: 13\nJUSTIFICATION scope_discipline: clean-install-run.sh, release-notes-check.py and release-notes-negative-control.log from the delivered diff fall outside the three declared write paths, though all six paths stay in the section's evidence directory.\nSCORE durability: 18\nJUSTIFICATION durability: clean-install.py:130-171 asserts each arm's expected reading against the independent EXPECTATIONS table and exits non-zero, and clean-install.log:372-383 shows the gate refusing four claims with new_probe_exit: 1.\nSCORE fit: 17\nJUSTIFICATION fit: clean-install.py:104-171 follows the claim/print idiom of docs/evidence/fragments/physics-domain-vocabulary/clean-install-check.py and introduces no plan label or forbidden name.\nSCORE reuse: 4\nJUSTIFICATION reuse: clean-install-run.sh:1-50 duplicates the wheel build/venv/install and claim gate owned by docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh:1, clean-install.py duplicates its clean-install-check.py, and release-notes-check.py duplicates release-notes-gate.sh:1 without importing or extending any of them.\nFINDING docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh:1 non-blocking: the runner re-implements the shared clean-install gate owned by docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh (clone/build/venv/install/claim) instead of wrapping it, and release-notes-check.py likewise duplicates release-notes-gate.sh, so the repository now holds two copies of each gate that will drift.\nFINDING docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh:10 non-blocking: REPO is hardcoded to /home/ITER/mcintos/Code/imas-standard-names, so the run that produced clean-install.log cannot be reproduced from any other checkout; the shared gate derives the root with git rev-parse --show-toplevel.\nFINDING docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s4.html:69 non-blocking: the fragment says the eight-claim refusal \"exits 1\", but clean-install.log:226-292 records no exit code for that section, so the exit claim rests on the probe's code rather than a captured run.\n",
+  "review_run_id": "r-20261204T151609858195-review-of-species-charge-class-repairs-s4-401ee136fe55",
+  "reviewed_base_sha": "c1056f8d44dc03a3de8b99c7495618ddd1ccf4ba",
+  "reviewed_head_sha": "401ee136fe55feb8968a81c47d124c2dc7e7ede9",
+  "reviewed_run_id": "r-20261202T120142788786-species-charge-class-repairs-s4",
+  "rubric": "landed-node",
+  "scores": {
+    "durability": 18,
+    "evidence": 17,
+    "fit": 17,
+    "goal_fidelity": 18,
+    "reuse": 4,
+    "scope_discipline": 13
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-04T15:31:43.986339+00:00",
+  "total": 87
+}
