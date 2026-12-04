@@ -188,3 +188,31 @@ resolved_version_and_import_path:
   ]
 }
 EXIT=0
+===== release notes: v0.12.0rc3 =====
+# command: python3 docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py Simon-McIntosh/IMAS-Standard-Names v0.12.0rc3
+release_source: gh release view v0.12.0rc3 --repo Simon-McIntosh/IMAS-Standard-Names
+release_name: v0.12.0rc3
+is_prerelease: true
+is_draft: false
+release_body_length: 793
+release_body_begin
+## Species charge-class repairs
+
+These names now parse strictly and round-trip:
+
+- `ratio_of_ion_to_electron_density`: the species role is read from the token's place in the name (positional rule). Before this release it was refused.
+- `deuterium_tritium_ion_density`: reads as subject `deuterium_tritium` with charge class `ion`. Before this release it read as subject `ion`.
+- `lithium_6_ion_density`: `lithium_6` is now eligible as a species token (vocabulary eligibility). Before this release it was refused.
+
+`beryllium_ion_density` parses as before.
+
+Also in this release: the review record fixes (an answer is committed on a committed review record).
+
+**Full Changelog**: [v0.12.0rc2 to v0.12.0rc3](https://github.com/Simon-McIntosh/IMAS-Standard-Names/compare/v0.12.0rc2...v0.12.0rc3)
+
+release_body_end
+spelling_ratio_of_ion_to_electron_density: present
+spelling_deuterium_tritium_ion_density: present
+spelling_lithium_6_ion_density: present
+release_notes_check: PASS
+EXIT=0

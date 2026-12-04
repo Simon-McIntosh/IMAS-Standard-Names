@@ -65,18 +65,27 @@ Both arms are recorded in <code>clean-install.log</code> beside this fragment;
 the harness is <code>clean-install-run.sh</code> and <code>clean-install.py</code>.
 </p>
 
-<h2 id="species-charge-class-repairs-s4-notes">The release notes fall short of the clause</h2>
+<h2 id="species-charge-class-repairs-s4-notes">The release notes name the three repairs</h2>
 
 <p id="species-charge-class-repairs-s4-notes-finding">
-The tag's annotation reads, in full: <i>Species charge-class reading,
-positional species roles, review record fixes</i>. There is no other release-notes
-surface: no GitHub release exists for the tag, and no git note is attached. The
-clause requires the notes to name the three repairs <b>with the spellings each
-one enables or restores</b> — <code>ratio_of_ion_to_electron_density</code> and
-<code>deuterium_tritium_ion_density</code> for the positional rule,
-<code>lithium_6_ion_density</code> for the vocabulary eligibility. None of those
-spellings appears. This node does not cut or re-message a tag, so the clause is
-left to the coordinating session.
+The GitHub pre-release for <code>v0.12.0rc3</code> on
+<code>Simon-McIntosh/IMAS-Standard-Names</code> carries the release notes. Its
+body names each repair with the spelling it enables or restores:
+<code>ratio_of_ion_to_electron_density</code> (positional rule, previously
+refused), <code>deuterium_tritium_ion_density</code> (positional rule, previously
+subject <code>ion</code>) and <code>lithium_6_ion_density</code> (vocabulary
+eligibility, previously refused), and notes that
+<code>beryllium_ion_density</code> parses as before.
+<code>release-notes-check.py</code> reads the body, prints it verbatim, and
+reports all three spellings present with <code>release_notes_check: PASS</code>;
+the run is recorded in <code>clean-install.log</code>.
+</p>
+
+<p id="species-charge-class-repairs-s4-notes-control">
+The check can fail: a control run requiring a spelling the notes do not carry
+(<code>deuterium_tritium_neutral_density</code>) reports it
+<code>ABSENT</code> and exits non-zero, recorded in
+<code>release-notes-negative-control.log</code>.
 </p>
 
 </main>
