@@ -66,9 +66,10 @@ probe exits non-zero when any claim fails. The candidate arm requires every
 name accepted with the repaired parts; the control arm pins the older reading,
 so it passes only because it reproduces that reading. The gate therefore has a
 failing path: judged against candidate expectations, the
-<code>v0.12.0rc2</code> wheel reports eight failed claims and exits 1, while the
-probe before this repair exited 0 on the same wheel. The probe also claims the
-import path resolves outside any checkout.
+<code>v0.12.0rc2</code> wheel reports eight failed claims and exits 1, and
+<code>clean-install.log</code> also records the first probe, which exited 0 on
+the candidate wheel whatever it read. The probe also claims the import path
+resolves outside any checkout.
 </p>
 
 <p id="species-charge-class-repairs-s4-refusal">
