@@ -25,7 +25,7 @@
 <title>The Species Charge Class Reads Every Endorsed Name | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="20">
+<meta name="plan-version" content="21">
 <meta name="plan-modified" content="2026-12-04">
 </head>
 <body>
@@ -111,7 +111,10 @@
     <div class="r-comment-body"><p>Independent review of the reviewed run's delta 82cc594..64cb942 (commit 64cb942: clean-install.py refusal printing and the fragment section quoting it). Blocking finding: the fragment's refusal block states "5 claim(s) failed" while listing four refused lines, and the recorded candidate readings yield four, and clean-install.log:3 names harness revision 13bc2f6 (predating 64cb942), so no committed run produced the block.</p></div>
 </div>
 <div class="r-comment" data-section="s4" data-id="c-run-r-20261204T151609858195-review-of-species-charge-class-repairs-s4-401ee136fe55" data-who="reckon-build" data-when="2026-12-04T15:31:39.996Z">
-    <div class="r-comment-body"><p>Review of r-20261202T120142788786-species-charge-class-repairs-s4 at c1056f8..401ee13 scores all six dimensions (goal_fidelity 18, evidence 17, scope_discipline 13, durability 18, fit 17, reuse 4) with no blocking finding; the prior blocking defect (a quoted refusal block claiming 5 failures against 4 lines) is repaired, as the fragment now quotes the log&#x27;s refusal-control section verbatim and the log records both refusal directions plus a demonstrated failing path.</p></div>
+    <div class="r-comment-body"><p>Review of r-20261202T120142788786-species-charge-class-repairs-s4 at c1056f8..401ee13 scores all six dimensions (goal_fidelity 18, evidence 17, scope_discipline 13, durability 18, fit 17, reuse 4) with no blocking finding; the prior blocking defect (a quoted refusal block claiming 5 failures against 4 lines) is repaired, as the fragment now quotes the log's refusal-control section verbatim and the log records both refusal directions plus a demonstrated failing path.</p></div>
+</div>
+<div class="r-comment" data-section="s4" data-id="c-run-r-20261202T120142788786-species-charge-class-repairs-s4" data-who="reckon-build" data-when="2026-12-04T15:14:45Z">
+    <div class="r-comment-body"><p>Verified release candidate v0.12.0rc3 with a gate that can fail: the install probe asserts each arm&#x27;s expected reading per name and exits non-zero on any mismatch, so all 4 required names pass strict-parse, round-trip and parts on the candidate (deuterium_tritium_ion_density = subject deuterium_tritium + class ion) while the same probe judged against candidate expectations on the v0.12.0rc2 wheel reports 8 failed claims and exits 1 (the earlier probe exited 0 there); the v0.12.0rc2 control arm passes its own baseline claims, and the GitHub pre-release names all three repaired spellings.</p></div>
 </div>
 </section>
 </main>
