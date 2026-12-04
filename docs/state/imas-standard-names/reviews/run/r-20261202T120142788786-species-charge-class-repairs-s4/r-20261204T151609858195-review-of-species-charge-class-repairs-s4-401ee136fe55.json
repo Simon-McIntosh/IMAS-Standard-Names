@@ -5,6 +5,14 @@
   "call_sites": "none",
   "completed_at": "2026-12-04T15:31:39.996Z",
   "dispatched_at": "2026-12-04T15:16:26Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "deferred",
+      "recorded_at": "2026-12-04T16:57:56.890664+00:00",
+      "rule": "landing-defers-non-blocking-findings",
+      "run": "r-20261202T120142788786-species-charge-class-repairs-s4"
+    }
+  },
   "findings": [
     {
       "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh",
