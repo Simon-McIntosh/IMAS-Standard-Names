@@ -5,6 +5,13 @@
   "call_sites": "none",
   "completed_at": "2026-12-04T13:56:11.738Z",
   "dispatched_at": "2026-12-04T13:42:08Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "folded",
+      "node": "repair-of-species-charge-class-repairs-s4-72b38ab2a1b5",
+      "recorded_at": "2026-12-04T14:11:29.888433+00:00"
+    }
+  },
   "findings": [
     {
       "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install.py",
