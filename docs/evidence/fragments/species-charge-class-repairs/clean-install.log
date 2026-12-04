@@ -1,8 +1,9 @@
 # release-candidate clean-install verification
 # base_revision: c1056f8d44dc03a3de8b99c7495618ddd1ccf4ba
-# harness_revision: 13bc2f6 (clean-install.py asserts each arm's expected reading and exits non-zero on a mismatch)
+# harness_revision: 64cb942 (clean-install.py asserts each arm's expected reading, prints a refusal block, and exits non-zero on a mismatch)
 # command_control: bash docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh v0.12.0rc2 control
 # command_candidate: bash docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh v0.12.0rc3 candidate
+# command_refusal_control: git clone --no-hardlinks <main checkout> src; git -C src checkout v0.12.0rc3; (cd src && uv build --wheel --out-dir ../dist); uv venv venv; uv pip install --python venv/bin/python dist/imas_standard_names-0.12.0rc3-py3-none-any.whl; cp clean-install.py run/probe.py; (cd run && venv/bin/python -I probe.py --expect-arm control)
 # command_release_notes: python3 docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py Simon-McIntosh/IMAS-Standard-Names v0.12.0rc3
 ===== control: v0.12.0rc2 =====
 tag_object_type: tag
@@ -42,19 +43,19 @@ Running ruff formatting on generated files...
   Running ruff format...
   4 files reformatted
 ✓ All generated files formatted successfully
-Successfully built /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-9YUN/dist/imas_standard_names-0.12.0rc2-py3-none-any.whl
+Successfully built /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/dist/imas_standard_names-0.12.0rc2-py3-none-any.whl
 Using CPython 3.14.2
-Creating virtual environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-9YUN/venv
-Activate with: source /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-9YUN/venv/bin/activate
-Using Python 3.14.2 environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-9YUN/venv
-Resolved 16 packages in 22ms
-Prepared 1 package in 31ms
-Installed 16 packages in 22ms
+Creating virtual environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/venv
+Activate with: source /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/venv/bin/activate
+Using Python 3.14.2 environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/venv
+Resolved 16 packages in 172ms
+Prepared 1 package in 30ms
+Installed 16 packages in 23ms
  + annotated-types==0.8.0
  + click==8.5.1
  + flexcache==0.3
  + flexparser==0.4
- + imas-standard-names==0.12.0rc2 (from file:///tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-9YUN/dist/imas_standard_names-0.12.0rc2-py3-none-any.whl)
+ + imas-standard-names==0.12.0rc2 (from file:///tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/dist/imas_standard_names-0.12.0rc2-py3-none-any.whl)
  + pint==0.24.4
  + platformdirs==4.14.9
  + pydantic==2.14.4
@@ -69,8 +70,9 @@ Installed 16 packages in 22ms
 resolved_version_and_import_path:
 {
   "version": "0.12.0rc2",
-  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-9YUN/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
   "arm": "control",
+  "arm_source": "installed version",
   "names": [
     {
       "name": "ratio_of_ion_to_electron_density",
@@ -139,19 +141,19 @@ Running ruff formatting on generated files...
   Running ruff format...
   4 files reformatted
 ✓ All generated files formatted successfully
-Successfully built /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-8YlA/dist/imas_standard_names-0.12.0rc3-py3-none-any.whl
+Successfully built /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/dist/imas_standard_names-0.12.0rc3-py3-none-any.whl
 Using CPython 3.14.2
-Creating virtual environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-8YlA/venv
-Activate with: source /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-8YlA/venv/bin/activate
-Using Python 3.14.2 environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-8YlA/venv
-Resolved 16 packages in 20ms
-Prepared 1 package in 29ms
-Installed 16 packages in 19ms
+Creating virtual environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/venv
+Activate with: source /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/venv/bin/activate
+Using Python 3.14.2 environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/venv
+Resolved 16 packages in 21ms
+Prepared 1 package in 30ms
+Installed 16 packages in 18ms
  + annotated-types==0.8.0
  + click==8.5.1
  + flexcache==0.3
  + flexparser==0.4
- + imas-standard-names==0.12.0rc3 (from file:///tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-8YlA/dist/imas_standard_names-0.12.0rc3-py3-none-any.whl)
+ + imas-standard-names==0.12.0rc3 (from file:///tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/dist/imas_standard_names-0.12.0rc3-py3-none-any.whl)
  + pint==0.24.4
  + platformdirs==4.14.9
  + pydantic==2.14.4
@@ -166,8 +168,9 @@ Installed 16 packages in 19ms
 resolved_version_and_import_path:
 {
   "version": "0.12.0rc3",
-  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-8YlA/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
   "arm": "candidate",
+  "arm_source": "installed version",
   "names": [
     {
       "name": "ratio_of_ion_to_electron_density",
@@ -220,6 +223,73 @@ resolved_version_and_import_path:
 # check beryllium_ion_density charge_class == 'ion': ok
 # result: candidate arm, 0 failed
 EXIT=0
+===== refused reading: the v0.12.0rc2 wheel judged against candidate expectations =====
+# the control wheel must fail the candidate expectations, which is the gate failing path
+{
+  "version": "0.12.0rc2",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/relog/oldarm-yo47/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "arm": "candidate",
+  "arm_source": "--expect-arm",
+  "names": [
+    {
+      "name": "ratio_of_ion_to_electron_density",
+      "strict": false,
+      "roundtrip": null,
+      "subject": null,
+      "charge_class": null,
+      "error": "ParseError: binary operand 'ion' is not registered"
+    },
+    {
+      "name": "lithium_6_ion_density",
+      "strict": false,
+      "roundtrip": null,
+      "subject": null,
+      "charge_class": null,
+      "error": "ParseError: 1 validation error for StandardName\n  Value error, charge class 'ion' is not valid on subject 'lithium_6': it applies to fusion-fuel, hydrogenic and impurity-element species only (not to reaction pairs, singly-classed subjects such as alpha_particle/ion/neutral/electron, or non-species entities) [type=value_error, input_value={'subject': 'lithium_6', ...ysical_base': 'density'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "name": "deuterium_tritium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "ion",
+      "charge_class": null,
+      "error": null
+    },
+    {
+      "name": "beryllium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "beryllium",
+      "charge_class": "ion",
+      "error": null
+    }
+  ]
+}
+# check import path outside any checkout: ok
+# check ratio_of_ion_to_electron_density strict == True: FAILED -> got False
+# check ratio_of_ion_to_electron_density roundtrip == True: FAILED -> got None
+# check lithium_6_ion_density strict == True: FAILED -> got False
+# check lithium_6_ion_density roundtrip == True: FAILED -> got None
+# check lithium_6_ion_density subject == 'lithium_6': FAILED -> got None
+# check lithium_6_ion_density charge_class == 'ion': FAILED -> got None
+# check deuterium_tritium_ion_density strict == True: ok
+# check deuterium_tritium_ion_density roundtrip == True: ok
+# check deuterium_tritium_ion_density subject == 'deuterium_tritium': FAILED -> got ion
+# check deuterium_tritium_ion_density charge_class == 'ion': FAILED -> got None
+# check beryllium_ion_density strict == True: ok
+# check beryllium_ion_density roundtrip == True: ok
+# check beryllium_ion_density subject == 'beryllium': ok
+# check beryllium_ion_density charge_class == 'ion': ok
+# refusal: 8 claim(s) failed under candidate expectations (arm from --expect-arm, installed version 0.12.0rc2)
+# refused ratio_of_ion_to_electron_density strict == True -> got False
+# refused ratio_of_ion_to_electron_density roundtrip == True -> got None
+# refused lithium_6_ion_density strict == True -> got False
+# refused lithium_6_ion_density roundtrip == True -> got None
+# refused lithium_6_ion_density subject == 'lithium_6' -> got None
+# refused lithium_6_ion_density charge_class == 'ion' -> got None
+# refused deuterium_tritium_ion_density subject == 'deuterium_tritium' -> got ion
+# refused deuterium_tritium_ion_density charge_class == 'ion' -> got None
+# result: candidate arm, 8 failed
 ===== release notes: v0.12.0rc3 =====
 release_source: gh release view v0.12.0rc3 --repo Simon-McIntosh/IMAS-Standard-Names
 release_name: v0.12.0rc3
@@ -246,11 +316,69 @@ spelling_ratio_of_ion_to_electron_density: present
 spelling_deuterium_tritium_ion_density: present
 spelling_lithium_6_ion_density: present
 release_notes_check: PASS
-EXIT=0
-===== negative control: candidate expectations on the control wheel =====
-# the control wheel (v0.12.0rc2) judged against candidate expectations must fail
-old_probe_exit: 0
-new_probe_failed_claims: 8
+===== refusal control: the v0.12.0rc3 wheel judged against control expectations =====
+# the candidate wheel must be refused when every repaired spelling is the wrong answer
+{
+  "version": "0.12.0rc3",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/relog/refuse-CsqE/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "arm": "control",
+  "arm_source": "--expect-arm",
+  "names": [
+    {
+      "name": "ratio_of_ion_to_electron_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": null,
+      "charge_class": null,
+      "error": null
+    },
+    {
+      "name": "lithium_6_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "lithium_6",
+      "charge_class": "ion",
+      "error": null
+    },
+    {
+      "name": "deuterium_tritium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "deuterium_tritium",
+      "charge_class": "ion",
+      "error": null
+    },
+    {
+      "name": "beryllium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "beryllium",
+      "charge_class": "ion",
+      "error": null
+    }
+  ]
+}
+# check import path outside any checkout: ok
+# check ratio_of_ion_to_electron_density strict == False: FAILED -> got True
+# check lithium_6_ion_density strict == False: FAILED -> got True
+# check deuterium_tritium_ion_density strict == True: ok
+# check deuterium_tritium_ion_density roundtrip == True: ok
+# check deuterium_tritium_ion_density subject == 'ion': FAILED -> got deuterium_tritium
+# check deuterium_tritium_ion_density charge_class == None: FAILED -> got ion
+# check beryllium_ion_density strict == True: ok
+# check beryllium_ion_density roundtrip == True: ok
+# check beryllium_ion_density subject == 'beryllium': ok
+# check beryllium_ion_density charge_class == 'ion': ok
+# refusal: 4 claim(s) failed under control expectations (arm from --expect-arm, installed version 0.12.0rc3)
+# refused ratio_of_ion_to_electron_density strict == False -> got True
+# refused lithium_6_ion_density strict == False -> got True
+# refused deuterium_tritium_ion_density subject == 'ion' -> got deuterium_tritium
+# refused deuterium_tritium_ion_density charge_class == None -> got ion
+# result: control arm, 4 failed
+# the first probe on the same wheel, which exited zero whatever it read:
+first_probe_exit: 0
+first_probe_check_lines: 0
 new_probe_exit: 1
-negative_control: PASS (the fixed probe refuses a wrong reading)
+new_probe_failed_claims: 4
+negative_control: PASS (the probe refuses a wrong reading and names each claim it refused)
 EXIT=0

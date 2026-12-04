@@ -77,23 +77,33 @@ from the readings above. When any claim fails the probe closes with a
 <code># refusal:</code> line naming how many claims failed and which arm's
 expectations were applied and why, then one <code># refused</code> line per
 failed claim giving the expected and the observed reading. Pointing the
-repaired install at the control's expectations, so that every repaired spelling
-is the wrong answer, prints:
+installed candidate wheel at the control's expectations, so that every repaired
+spelling is the wrong answer, printed the refusal-control section of
+<code>clean-install.log</code> verbatim:
 </p>
 
 <pre id="species-charge-class-repairs-s4-refusal-lines">
-# refusal: 5 claim(s) failed under control expectations (arm from --expect-arm, installed version ...)
+# refusal: 4 claim(s) failed under control expectations (arm from --expect-arm, installed version 0.12.0rc3)
 # refused ratio_of_ion_to_electron_density strict == False -> got True
 # refused lithium_6_ion_density strict == False -> got True
 # refused deuterium_tritium_ion_density subject == 'ion' -> got deuterium_tritium
 # refused deuterium_tritium_ion_density charge_class == None -> got ion
-# result: control arm, 5 failed
+# result: control arm, 4 failed
 </pre>
 
+<p id="species-charge-class-repairs-s4-refusal-both-ways">
+The log records the refusal in both directions: the candidate wheel against
+the control's expectations refuses four claims, and the control wheel against
+the candidate's expectations refuses eight. The first probe of all, which
+exited zero whatever it read, is recorded beside them on the same candidate
+wheel with no check lines and exit 0.
+</p>
+
 <p id="species-charge-class-repairs-s4-log">
-Both arms, the release-notes check and the refused-reading control are recorded
-in <code>clean-install.log</code> beside this fragment; its header names the base
-and harness revisions.
+Both arms, both refusal directions, the first probe's silent exit and the
+release-notes check are recorded in <code>clean-install.log</code> beside this
+fragment; its header names the base and harness revisions and the command that
+produced every section.
 </p>
 
 <h2 id="species-charge-class-repairs-s4-notes">The release notes name the three repairs</h2>
