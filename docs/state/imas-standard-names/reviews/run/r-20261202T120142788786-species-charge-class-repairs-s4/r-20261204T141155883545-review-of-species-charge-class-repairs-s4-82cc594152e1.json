@@ -1,0 +1,60 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "added_failure_note": "The reviewed run records baseline_suite: null and after_suite: null and carries no suite gate; it changed only evidence files under docs/evidence/fragments, so no code delta existed for a suite pair to measure. The zero is the absence of a suite pair, not a measured clean pair.",
+  "call_sites": "none",
+  "completed_at": "2026-12-04T14:25:19.764Z",
+  "dispatched_at": "2026-12-04T14:12:12Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh",
+      "line": 1,
+      "severity": "non-blocking",
+      "text": "non-blocking: this harness duplicates the clean-install verification capability owned by docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh (fresh venvs from a wheel, a probe, per-claim checks and a mutation control); it re-implements rather than extends or wraps the owner."
+    },
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py",
+      "line": 1,
+      "severity": "non-blocking",
+      "text": "non-blocking: this script duplicates the release-body marker gate owned by docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh (print body, count required markers, exit non-zero on absence) rather than extending the owner."
+    },
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install.log",
+      "line": 250,
+      "severity": "non-blocking",
+      "text": "non-blocking: the refused-reading control is recorded as three summary lines (old_probe_exit, new_probe_failed_claims, new_probe_exit) with no command header and no failed-claim lines, so a reader must re-derive the refusal from the control arm rather than read it."
+    },
+    {
+      "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh",
+      "line": 11,
+      "severity": "non-blocking",
+      "text": "non-blocking: REPO is hardcoded to the operator's main working tree, so the gate verifies whatever that path holds and cannot run from a fresh clone or CI."
+    }
+  ],
+  "item_verdicts": {
+    "diff": "pass - five commits against c1056f8 add 672 lines across six evidence files and touch no production source or test.",
+    "done_when": "pass - the clean-install gate now asserts each arm's expected reading per field and exits non-zero on any mismatch, with the control arm and the refused-reading control showing the failing path.",
+    "goal": "pass - the node verified the coordinator's tag v0.12.0rc3 rather than cutting one, and recorded the clean-install and release-notes results the plan asks for.",
+    "manifest": "pass - status complete, five commits cited, absolute run-directory log paths that resolve, and every recorded measurement reconciles with the committed logs.",
+    "write_paths": "partial - three delivered files are inside the declared paths; four section-4-required evidence files lie outside them, though the plan requires clean-install.log at that path."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node's goal is to verify a coordinator-cut release candidate rather than cut one; docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s4.html:11-16 records tag v0.12.0rc3 on 4400bc15 and states the node cut no tag, and the tag and its ancestors check out.\nVERDICT done_when: the gate in clean-install.log now states one claim per expected field per arm and exits non-zero on any mismatch; the candidate arm ends with 0 failed and EXIT=0 and the control arm reproduces the rc2 readings, so the gate asserts the done_when's measure and has a failing path demonstrated at clean-install.log:250-256.\nVERDICT write_paths: the three declared paths are the fragment html, a figures directory and clean-install.py; the diff adds the fragment and probe inside them plus four section-4-required evidence files outside them (clean-install-run.sh, clean-install.log, release-notes-check.py, release-notes-negative-control.log).\nVERDICT manifest: read; it reports status complete, commits 5ffff27 ecb1699 72b38ab 13bc2f6 82cc594, and cites absolute run-directory log paths that resolve, correcting the prior review's relative-path defect.\nVERDICT diff: read all five commits against c1056f8; 672 added lines across six evidence files, no production source or test touched, and every claim in the fragment reconciles with clean-install.log and git.\nCALL_SITES: none\nSCORE goal_fidelity: 19\nJUSTIFICATION goal_fidelity: species-charge-class-repairs-s4.html:11-16 states the tag on 4400bc15 and that the node cut none, and git confirms v0.12.0rc3 targets 4400bc15 with 6ea9d9b, c2d6b6c and c5a7cc8 as ancestors.\nSCORE evidence: 16\nJUSTIFICATION evidence: clean-install.log:132-147 records the candidate arm's 15 passing claims and EXIT=0 while clean-install.log:105-119 records the control arm's older readings, though the refused-reading control at clean-install.log:250-256 is a three-line summary rather than captured output.\nSCORE scope_discipline: 15\nJUSTIFICATION scope_discipline: four delivered files lie outside the declared write paths, yet all six are the evidence artefacts plan section 4 explicitly requires under docs/evidence/fragments/species-charge-class-repairs/.\nSCORE durability: 16\nJUSTIFICATION durability: clean-install.py:118-143 turns each EXPECTATIONS entry into a claim and returns non-zero on any mismatch, so reinstating the section 1 or section 2 parser defect reddens the candidate arm, which the control arm's eight derivable mismatches show.\nSCORE fit: 17\nJUSTIFICATION fit: clean-install.py:1-80 follows the claim/non-zero-exit idiom of docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh and introduces no name the naming rules forbid.\nSCORE reuse: 5\nJUSTIFICATION reuse: clean-install-run.sh:1 re-implements docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh and release-notes-check.py:1 re-implements its release-notes-gate.sh instead of extending either owner.\nFINDING docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh:1 non-blocking: this harness duplicates the clean-install verification capability owned by docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh (fresh venvs from a wheel, a probe, per-claim checks and a mutation control); it re-implements rather than extends or wraps the owner.\nFINDING docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py:1 non-blocking: this script duplicates the release-body marker gate owned by docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh (print body, count required markers, exit non-zero on absence) rather than extending the owner.\nFINDING docs/evidence/fragments/species-charge-class-repairs/clean-install.log:250 non-blocking: the refused-reading control is recorded as three summary lines (old_probe_exit, new_probe_failed_claims, new_probe_exit) with no command header and no failed-claim lines, so a reader must re-derive the refusal from the control arm rather than read it.\nFINDING docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh:11 non-blocking: REPO is hardcoded to the operator's main working tree, so the gate verifies whatever that path holds and cannot run from a fresh clone or CI.",
+  "review_run_id": "r-20261204T141155883545-review-of-species-charge-class-repairs-s4-82cc594152e1",
+  "reviewed_base_sha": "c1056f8d44dc03a3de8b99c7495618ddd1ccf4ba",
+  "reviewed_head_sha": "82cc594152e100892daffc5329964a638bf127aa",
+  "reviewed_run_id": "r-20261202T120142788786-species-charge-class-repairs-s4",
+  "rubric": "landed-node",
+  "scores": {
+    "durability": 16,
+    "evidence": 16,
+    "fit": 17,
+    "goal_fidelity": 19,
+    "reuse": 5,
+    "scope_discipline": 15
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-04T14:40:06.090898+00:00",
+  "total": 88
+}
