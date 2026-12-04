@@ -3,26 +3,23 @@
   "added_failure_ids": [],
   "added_failure_note": "The reviewed manifest records no baseline_suite and no after_suite gate pair; the node's diff adds only evidence harness and fragment files under docs/evidence/fragments/species-charge-class-repairs (clean-install.py, clean-install-run.sh, release-notes-check.py, clean-install.log, release-notes-negative-control.log, species-charge-class-repairs-s4.html), so no production code delta existed for a suite pair to measure. The zero is the absence of a suite pair, not a measured clean pair.",
   "call_sites": "none",
-  "completed_at": "",
+  "completed_at": "2026-12-04T15:31:39.996Z",
   "dispatched_at": "2026-12-04T15:16:26Z",
   "findings": [
     {
       "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh",
-      "id": "f72985ac98e",
       "line": 1,
       "severity": "non-blocking",
       "text": "non-blocking: the runner re-implements the shared clean-install gate owned by docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh (clone/build/venv/install/claim) instead of wrapping it, and release-notes-check.py likewise duplicates release-notes-gate.sh, so the repository now holds two copies of each gate that will drift."
     },
     {
       "file": "docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh",
-      "id": "f169ae77586",
       "line": 10,
       "severity": "non-blocking",
       "text": "non-blocking: REPO is hardcoded to /home/ITER/mcintos/Code/imas-standard-names, so the run that produced clean-install.log cannot be reproduced from any other checkout; the shared gate derives the root with git rev-parse --show-toplevel."
     },
     {
       "file": "docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s4.html",
-      "id": "f067b06ac5a",
       "line": 69,
       "severity": "non-blocking",
       "text": "non-blocking: the fragment says the eight-claim refusal \"exits 1\", but clean-install.log:226-292 records no exit code for that section, so the exit claim rests on the probe's code rather than a captured run."
@@ -45,6 +42,6 @@
   },
   "status": "parsed",
   "times_source": "run-record",
-  "timestamp": "2026-12-04T15:31:43.986339+00:00",
+  "timestamp": "2026-12-04T15:49:37.850292+00:00",
   "total": 87
 }
