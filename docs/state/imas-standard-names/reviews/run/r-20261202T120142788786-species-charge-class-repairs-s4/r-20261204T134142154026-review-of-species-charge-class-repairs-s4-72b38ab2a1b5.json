@@ -4,6 +4,13 @@
   "added_failure_note": "The reviewed run records baseline_suite: null and after_suite: null and no suite-delta waiver; it changed only evidence files under docs/evidence/fragments, so no code delta existed for a suite pair to measure. The zero is the absence of a suite pair, not a measured clean pair.",
   "call_sites": "none",
   "completed_at": "2026-12-04T13:56:11.738Z",
+  "dimension_dispositions": {
+    "durability": {
+      "kind": "folded",
+      "node": "repair-of-species-charge-class-repairs-s4-72b38ab2a1b5",
+      "recorded_at": "2026-12-04T14:11:30.309090+00:00"
+    }
+  },
   "dispatched_at": "2026-12-04T13:42:08Z",
   "finding_dispositions": {
     "0": {
