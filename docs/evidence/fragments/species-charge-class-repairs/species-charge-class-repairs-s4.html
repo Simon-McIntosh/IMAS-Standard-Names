@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="species-charge-class-repairs">
+<meta name="node-id" content="species-charge-class-repairs-s4">
+<title>Release candidate v0.12.0rc3: clean-install verification</title>
+</head>
+<body>
+<main>
+
+<h2 id="species-charge-class-repairs-s4-summary">The candidate carries the repairs in a clean install</h2>
+
+<p id="species-charge-class-repairs-s4-tag">
+The tag <code>v0.12.0rc3</code> is an annotated tag on commit
+<code>4400bc15</code> (subject <i>style(lint): format and lint the
+clean-install check script</i>), whose parent is <code>c1056f8d</code>, the head
+that carries the positional reading rule (<code>6ea9d9b</code>), the
+vocabulary-driven eligibility (<code>c2d6b6c</code>) and the merged fuel-mix
+repair (<code>c5a7cc8</code>). All three are ancestors of the tag. This node
+did not cut a tag; it verifies the one the coordinating session cut.
+</p>
+
+<h2 id="species-charge-class-repairs-s4-install">Clean install, both arms</h2>
+
+<p id="species-charge-class-repairs-s4-install-candidate">
+A wheel built from the tag and installed into a fresh virtual environment
+reports version <code>0.12.0rc3</code>, imported from
+<code>&lt;venv&gt;/lib/python3.14/site-packages/imas_standard_names/__init__.py</code>
+— outside any checkout. It parses all four names strictly and round-trips:
+<code>ratio_of_ion_to_electron_density</code> (binary ratio),
+<code>lithium_6_ion_density</code> (subject <code>lithium_6</code>, charge class
+<code>ion</code>), <code>deuterium_tritium_ion_density</code> (subject
+<code>deuterium_tritium</code>, charge class <code>ion</code>) and
+<code>beryllium_ion_density</code> (subject <code>beryllium</code>, charge class
+<code>ion</code>).
+</p>
+
+<p id="species-charge-class-repairs-s4-install-control">
+The control arm installs <code>v0.12.0rc2</code> the same way and reports
+version <code>0.12.0rc2</code> from a clean site-packages path. It refuses
+<code>ratio_of_ion_to_electron_density</code> (<i>binary operand 'ion' is not
+registered</i>) and <code>lithium_6_ion_density</code> (<i>charge class 'ion' is
+not valid on subject 'lithium_6'</i>), parses
+<code>deuterium_tritium_ion_density</code> with subject <code>ion</code>, and
+<code>beryllium_ion_density</code> as subject <code>beryllium</code> with charge
+class <code>ion</code>.
+</p>
+
+<table id="species-charge-class-repairs-s4-table">
+<caption>Each name at the control and candidate revisions. A dash means the
+name is refused.</caption>
+<thead><tr><th>name</th><th>v0.12.0rc2 (control)</th><th>v0.12.0rc3 (candidate)</th></tr></thead>
+<tbody>
+<tr><td><code>ratio_of_ion_to_electron_density</code></td><td>—</td><td>strict, round-trips</td></tr>
+<tr><td><code>lithium_6_ion_density</code></td><td>—</td><td>subject lithium_6, class ion</td></tr>
+<tr><td><code>deuterium_tritium_ion_density</code></td><td>subject ion</td><td>subject deuterium_tritium, class ion</td></tr>
+<tr><td><code>beryllium_ion_density</code></td><td>subject beryllium, class ion</td><td>subject beryllium, class ion</td></tr>
+</tbody>
+</table>
+
+<p id="species-charge-class-repairs-s4-log">
+Both arms are recorded in <code>clean-install.log</code> beside this fragment;
+the harness is <code>clean-install-run.sh</code> and <code>clean-install.py</code>.
+</p>
+
+<h2 id="species-charge-class-repairs-s4-notes">The release notes fall short of the clause</h2>
+
+<p id="species-charge-class-repairs-s4-notes-finding">
+The tag's annotation reads, in full: <i>Species charge-class reading,
+positional species roles, review record fixes</i>. There is no other release-notes
+surface: no GitHub release exists for the tag, and no git note is attached. The
+clause requires the notes to name the three repairs <b>with the spellings each
+one enables or restores</b> — <code>ratio_of_ion_to_electron_density</code> and
+<code>deuterium_tritium_ion_density</code> for the positional rule,
+<code>lithium_6_ion_density</code> for the vocabulary eligibility. None of those
+spellings appears. This node does not cut or re-message a tag, so the clause is
+left to the coordinating session.
+</p>
+
+</main>
+</body>
+</html>
