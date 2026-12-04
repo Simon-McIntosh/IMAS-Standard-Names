@@ -17,6 +17,12 @@
       "recorded_at": "2026-12-04T16:57:56.890664+00:00",
       "rule": "landing-defers-non-blocking-findings",
       "run": "r-20261202T120142788786-species-charge-class-repairs-s4"
+    },
+    "2": {
+      "kind": "deferred",
+      "recorded_at": "2026-12-04T16:57:56.890664+00:00",
+      "rule": "landing-defers-non-blocking-findings",
+      "run": "r-20261202T120142788786-species-charge-class-repairs-s4"
     }
   },
   "findings": [
