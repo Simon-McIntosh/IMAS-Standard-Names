@@ -1,0 +1,384 @@
+# release-candidate clean-install verification
+# base_revision: c1056f8d44dc03a3de8b99c7495618ddd1ccf4ba
+# harness_revision: 64cb942 (clean-install.py asserts each arm's expected reading, prints a refusal block, and exits non-zero on a mismatch)
+# command_control: bash docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh v0.12.0rc2 control
+# command_candidate: bash docs/evidence/fragments/species-charge-class-repairs/clean-install-run.sh v0.12.0rc3 candidate
+# command_refusal_control: git clone --no-hardlinks <main checkout> src; git -C src checkout v0.12.0rc3; (cd src && uv build --wheel --out-dir ../dist); uv venv venv; uv pip install --python venv/bin/python dist/imas_standard_names-0.12.0rc3-py3-none-any.whl; cp clean-install.py run/probe.py; (cd run && venv/bin/python -I probe.py --expect-arm control)
+# command_release_notes: python3 docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py Simon-McIntosh/IMAS-Standard-Names v0.12.0rc3
+===== control: v0.12.0rc2 =====
+tag_object_type: tag
+tag_target_commit: f57e13033ac0f3968d67f774e7d8fef0e139bba1
+tag_target_subject: release(r-20261130T150111411209-pdv-species-charge-class-part): record workspace outcome
+tag_annotation_begin
+Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
+
+Physics domains (30 values) now name physics only:
+- core_plasma_physics is renamed plasma_state, the umbrella for plasma quantities that fit no more specific domain.
+- plasma_measurement_diagnostics is retired; a diagnostic quantity goes in the domain of what it measures.
+- computational_workflow is merged into data_management.
+- Domains no longer carry IDS lists, and general is described by physics rather than storage.
+
+Grammar terms:
+- effective_plasma_boundary (locus): the plasma boundary a source selects for a quantity when it is not the last closed flux surface.
+- safety_factor_minimum_position (locus): the surface on which the signed safety factor reaches its minimum; distinct from minimum_absolute_safety_factor.
+
+Flux expansion is three scalar quantities, with u the outboard-midplane separatrix and t the named location:
+- toroidal_flux_expansion_factor = R_t / R_u, about B_u / B_t. At the fixed strike angle engineering tolerances set, the target heat flux falls only with this factor.
+- poloidal_flux_expansion_factor = (B_pol,u R_u) / (B_pol,t R_t), the widening of flux-surface spacing.
+- flux_expansion_factor = their product, B_pol,u / B_pol,t, the data dictionary's divertor flux_expansion.
+This replaces the single flux_expansion_factor definition carried on main before this candidate.
+
+Species charge class: a fuel-isotope or impurity-element species may take ion (all positive charge states, neutrals excluded) or neutral (atoms and molecules, ions excluded) as a separate part after the species, as in beryllium_ion_density and deuterium_neutral_density. No subject token is added; bare species names parse as before.
+
+tag_annotation_end
+Building wheel...
+Updated grammar/model_types.py
+Updated grammar/constants.py
+Updated grammar/tag_types.py
+Updated grammar/field_schemas.py
+Running ruff formatting on generated files...
+  Formatting: imas_standard_names/grammar/model_types.py, imas_standard_names/grammar/constants.py, imas_standard_names/grammar/tag_types.py, imas_standard_names/grammar/field_schemas.py
+  Running ruff check --fix...
+  Found 1 error (1 fixed, 0 remaining).
+  Running ruff format...
+  4 files reformatted
+✓ All generated files formatted successfully
+Successfully built /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/dist/imas_standard_names-0.12.0rc2-py3-none-any.whl
+Using CPython 3.14.2
+Creating virtual environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/venv
+Activate with: source /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/venv/bin/activate
+Using Python 3.14.2 environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/venv
+Resolved 16 packages in 172ms
+Prepared 1 package in 30ms
+Installed 16 packages in 23ms
+ + annotated-types==0.8.0
+ + click==8.5.1
+ + flexcache==0.3
+ + flexparser==0.4
+ + imas-standard-names==0.12.0rc2 (from file:///tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/dist/imas_standard_names-0.12.0rc2-py3-none-any.whl)
+ + pint==0.24.4
+ + platformdirs==4.14.9
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.4
+ + strictyaml==1.7.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+resolved_version_and_import_path:
+{
+  "version": "0.12.0rc2",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-zY1B/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "arm": "control",
+  "arm_source": "installed version",
+  "names": [
+    {
+      "name": "ratio_of_ion_to_electron_density",
+      "strict": false,
+      "roundtrip": null,
+      "subject": null,
+      "charge_class": null,
+      "error": "ParseError: binary operand 'ion' is not registered"
+    },
+    {
+      "name": "lithium_6_ion_density",
+      "strict": false,
+      "roundtrip": null,
+      "subject": null,
+      "charge_class": null,
+      "error": "ParseError: 1 validation error for StandardName\n  Value error, charge class 'ion' is not valid on subject 'lithium_6': it applies to fusion-fuel, hydrogenic and impurity-element species only (not to reaction pairs, singly-classed subjects such as alpha_particle/ion/neutral/electron, or non-species entities) [type=value_error, input_value={'subject': 'lithium_6', ...ysical_base': 'density'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "name": "deuterium_tritium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "ion",
+      "charge_class": null,
+      "error": null
+    },
+    {
+      "name": "beryllium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "beryllium",
+      "charge_class": "ion",
+      "error": null
+    }
+  ]
+}
+# check import path outside any checkout: ok
+# check ratio_of_ion_to_electron_density strict == False: ok
+# check lithium_6_ion_density strict == False: ok
+# check deuterium_tritium_ion_density strict == True: ok
+# check deuterium_tritium_ion_density roundtrip == True: ok
+# check deuterium_tritium_ion_density subject == 'ion': ok
+# check deuterium_tritium_ion_density charge_class == None: ok
+# check beryllium_ion_density strict == True: ok
+# check beryllium_ion_density roundtrip == True: ok
+# check beryllium_ion_density subject == 'beryllium': ok
+# check beryllium_ion_density charge_class == 'ion': ok
+# result: control arm, 0 failed
+EXIT=0
+===== candidate: v0.12.0rc3 =====
+tag_object_type: tag
+tag_target_commit: 4400bc159550175b4c469e1770dbec1c193fde1e
+tag_target_subject: style(lint): format and lint the clean-install check script
+tag_annotation_begin
+Species charge-class reading, positional species roles, review record fixes
+
+tag_annotation_end
+Building wheel...
+Updated grammar/model_types.py
+Updated grammar/constants.py
+Updated grammar/tag_types.py
+Updated grammar/field_schemas.py
+Running ruff formatting on generated files...
+  Formatting: imas_standard_names/grammar/model_types.py, imas_standard_names/grammar/constants.py, imas_standard_names/grammar/tag_types.py, imas_standard_names/grammar/field_schemas.py
+  Running ruff check --fix...
+  Found 1 error (1 fixed, 0 remaining).
+  Running ruff format...
+  4 files reformatted
+✓ All generated files formatted successfully
+Successfully built /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/dist/imas_standard_names-0.12.0rc3-py3-none-any.whl
+Using CPython 3.14.2
+Creating virtual environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/venv
+Activate with: source /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/venv/bin/activate
+Using Python 3.14.2 environment at: /tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/venv
+Resolved 16 packages in 21ms
+Prepared 1 package in 30ms
+Installed 16 packages in 18ms
+ + annotated-types==0.8.0
+ + click==8.5.1
+ + flexcache==0.3
+ + flexparser==0.4
+ + imas-standard-names==0.12.0rc3 (from file:///tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/dist/imas_standard_names-0.12.0rc3-py3-none-any.whl)
+ + pint==0.24.4
+ + platformdirs==4.14.9
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.4
+ + strictyaml==1.7.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+resolved_version_and_import_path:
+{
+  "version": "0.12.0rc3",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/cleaninstall-i12E/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "arm": "candidate",
+  "arm_source": "installed version",
+  "names": [
+    {
+      "name": "ratio_of_ion_to_electron_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": null,
+      "charge_class": null,
+      "error": null
+    },
+    {
+      "name": "lithium_6_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "lithium_6",
+      "charge_class": "ion",
+      "error": null
+    },
+    {
+      "name": "deuterium_tritium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "deuterium_tritium",
+      "charge_class": "ion",
+      "error": null
+    },
+    {
+      "name": "beryllium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "beryllium",
+      "charge_class": "ion",
+      "error": null
+    }
+  ]
+}
+# check import path outside any checkout: ok
+# check ratio_of_ion_to_electron_density strict == True: ok
+# check ratio_of_ion_to_electron_density roundtrip == True: ok
+# check lithium_6_ion_density strict == True: ok
+# check lithium_6_ion_density roundtrip == True: ok
+# check lithium_6_ion_density subject == 'lithium_6': ok
+# check lithium_6_ion_density charge_class == 'ion': ok
+# check deuterium_tritium_ion_density strict == True: ok
+# check deuterium_tritium_ion_density roundtrip == True: ok
+# check deuterium_tritium_ion_density subject == 'deuterium_tritium': ok
+# check deuterium_tritium_ion_density charge_class == 'ion': ok
+# check beryllium_ion_density strict == True: ok
+# check beryllium_ion_density roundtrip == True: ok
+# check beryllium_ion_density subject == 'beryllium': ok
+# check beryllium_ion_density charge_class == 'ion': ok
+# result: candidate arm, 0 failed
+EXIT=0
+===== refused reading: the v0.12.0rc2 wheel judged against candidate expectations =====
+# the control wheel must fail the candidate expectations, which is the gate failing path
+{
+  "version": "0.12.0rc2",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/relog/oldarm-yo47/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "arm": "candidate",
+  "arm_source": "--expect-arm",
+  "names": [
+    {
+      "name": "ratio_of_ion_to_electron_density",
+      "strict": false,
+      "roundtrip": null,
+      "subject": null,
+      "charge_class": null,
+      "error": "ParseError: binary operand 'ion' is not registered"
+    },
+    {
+      "name": "lithium_6_ion_density",
+      "strict": false,
+      "roundtrip": null,
+      "subject": null,
+      "charge_class": null,
+      "error": "ParseError: 1 validation error for StandardName\n  Value error, charge class 'ion' is not valid on subject 'lithium_6': it applies to fusion-fuel, hydrogenic and impurity-element species only (not to reaction pairs, singly-classed subjects such as alpha_particle/ion/neutral/electron, or non-species entities) [type=value_error, input_value={'subject': 'lithium_6', ...ysical_base': 'density'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "name": "deuterium_tritium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "ion",
+      "charge_class": null,
+      "error": null
+    },
+    {
+      "name": "beryllium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "beryllium",
+      "charge_class": "ion",
+      "error": null
+    }
+  ]
+}
+# check import path outside any checkout: ok
+# check ratio_of_ion_to_electron_density strict == True: FAILED -> got False
+# check ratio_of_ion_to_electron_density roundtrip == True: FAILED -> got None
+# check lithium_6_ion_density strict == True: FAILED -> got False
+# check lithium_6_ion_density roundtrip == True: FAILED -> got None
+# check lithium_6_ion_density subject == 'lithium_6': FAILED -> got None
+# check lithium_6_ion_density charge_class == 'ion': FAILED -> got None
+# check deuterium_tritium_ion_density strict == True: ok
+# check deuterium_tritium_ion_density roundtrip == True: ok
+# check deuterium_tritium_ion_density subject == 'deuterium_tritium': FAILED -> got ion
+# check deuterium_tritium_ion_density charge_class == 'ion': FAILED -> got None
+# check beryllium_ion_density strict == True: ok
+# check beryllium_ion_density roundtrip == True: ok
+# check beryllium_ion_density subject == 'beryllium': ok
+# check beryllium_ion_density charge_class == 'ion': ok
+# refusal: 8 claim(s) failed under candidate expectations (arm from --expect-arm, installed version 0.12.0rc2)
+# refused ratio_of_ion_to_electron_density strict == True -> got False
+# refused ratio_of_ion_to_electron_density roundtrip == True -> got None
+# refused lithium_6_ion_density strict == True -> got False
+# refused lithium_6_ion_density roundtrip == True -> got None
+# refused lithium_6_ion_density subject == 'lithium_6' -> got None
+# refused lithium_6_ion_density charge_class == 'ion' -> got None
+# refused deuterium_tritium_ion_density subject == 'deuterium_tritium' -> got ion
+# refused deuterium_tritium_ion_density charge_class == 'ion' -> got None
+# result: candidate arm, 8 failed
+===== release notes: v0.12.0rc3 =====
+release_source: gh release view v0.12.0rc3 --repo Simon-McIntosh/IMAS-Standard-Names
+release_name: v0.12.0rc3
+is_prerelease: true
+is_draft: false
+release_body_length: 793
+release_body_begin
+## Species charge-class repairs
+
+These names now parse strictly and round-trip:
+
+- `ratio_of_ion_to_electron_density`: the species role is read from the token's place in the name (positional rule). Before this release it was refused.
+- `deuterium_tritium_ion_density`: reads as subject `deuterium_tritium` with charge class `ion`. Before this release it read as subject `ion`.
+- `lithium_6_ion_density`: `lithium_6` is now eligible as a species token (vocabulary eligibility). Before this release it was refused.
+
+`beryllium_ion_density` parses as before.
+
+Also in this release: the review record fixes (an answer is committed on a committed review record).
+
+**Full Changelog**: [v0.12.0rc2 to v0.12.0rc3](https://github.com/Simon-McIntosh/IMAS-Standard-Names/compare/v0.12.0rc2...v0.12.0rc3)
+
+release_body_end
+spelling_ratio_of_ion_to_electron_density: present
+spelling_deuterium_tritium_ion_density: present
+spelling_lithium_6_ion_density: present
+release_notes_check: PASS
+===== refusal control: the v0.12.0rc3 wheel judged against control expectations =====
+# the candidate wheel must be refused when every repaired spelling is the wrong answer
+{
+  "version": "0.12.0rc3",
+  "file": "/tmp/reckon-crew-scratch/r-20261202T120142788786-species-charge-class-repairs-s4/relog/refuse-CsqE/venv/lib/python3.14/site-packages/imas_standard_names/__init__.py",
+  "arm": "control",
+  "arm_source": "--expect-arm",
+  "names": [
+    {
+      "name": "ratio_of_ion_to_electron_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": null,
+      "charge_class": null,
+      "error": null
+    },
+    {
+      "name": "lithium_6_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "lithium_6",
+      "charge_class": "ion",
+      "error": null
+    },
+    {
+      "name": "deuterium_tritium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "deuterium_tritium",
+      "charge_class": "ion",
+      "error": null
+    },
+    {
+      "name": "beryllium_ion_density",
+      "strict": true,
+      "roundtrip": true,
+      "subject": "beryllium",
+      "charge_class": "ion",
+      "error": null
+    }
+  ]
+}
+# check import path outside any checkout: ok
+# check ratio_of_ion_to_electron_density strict == False: FAILED -> got True
+# check lithium_6_ion_density strict == False: FAILED -> got True
+# check deuterium_tritium_ion_density strict == True: ok
+# check deuterium_tritium_ion_density roundtrip == True: ok
+# check deuterium_tritium_ion_density subject == 'ion': FAILED -> got deuterium_tritium
+# check deuterium_tritium_ion_density charge_class == None: FAILED -> got ion
+# check beryllium_ion_density strict == True: ok
+# check beryllium_ion_density roundtrip == True: ok
+# check beryllium_ion_density subject == 'beryllium': ok
+# check beryllium_ion_density charge_class == 'ion': ok
+# refusal: 4 claim(s) failed under control expectations (arm from --expect-arm, installed version 0.12.0rc3)
+# refused ratio_of_ion_to_electron_density strict == False -> got True
+# refused lithium_6_ion_density strict == False -> got True
+# refused deuterium_tritium_ion_density subject == 'ion' -> got deuterium_tritium
+# refused deuterium_tritium_ion_density charge_class == None -> got ion
+# result: control arm, 4 failed
+# the first probe on the same wheel, which exited zero whatever it read:
+first_probe_exit: 0
+first_probe_check_lines: 0
+new_probe_exit: 1
+new_probe_failed_claims: 4
+negative_control: PASS (the probe refuses a wrong reading and names each claim it refused)
+EXIT=0

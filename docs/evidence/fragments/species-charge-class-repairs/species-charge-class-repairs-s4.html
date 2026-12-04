@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="species-charge-class-repairs">
+<meta name="node-id" content="species-charge-class-repairs-s4">
+<title>Release candidate v0.12.0rc3: clean-install verification</title>
+</head>
+<body>
+<main>
+
+<h2 id="species-charge-class-repairs-s4-summary">The candidate carries the repairs in a clean install</h2>
+
+<p id="species-charge-class-repairs-s4-tag">
+The tag <code>v0.12.0rc3</code> is an annotated tag on commit
+<code>4400bc15</code> (subject <i>style(lint): format and lint the
+clean-install check script</i>), whose parent is <code>c1056f8d</code>, the head
+that carries the positional reading rule (<code>6ea9d9b</code>), the
+vocabulary-driven eligibility (<code>c2d6b6c</code>) and the merged fuel-mix
+repair (<code>c5a7cc8</code>). All three are ancestors of the tag. This node
+did not cut a tag; it verifies the one the coordinating session cut.
+</p>
+
+<h2 id="species-charge-class-repairs-s4-install">Clean install, both arms</h2>
+
+<p id="species-charge-class-repairs-s4-install-candidate">
+A wheel built from the tag and installed into a fresh virtual environment
+reports version <code>0.12.0rc3</code>, imported from
+<code>&lt;venv&gt;/lib/python3.14/site-packages/imas_standard_names/__init__.py</code>
+— outside any checkout. It parses all four names strictly and round-trips:
+<code>ratio_of_ion_to_electron_density</code> (binary ratio),
+<code>lithium_6_ion_density</code> (subject <code>lithium_6</code>, charge class
+<code>ion</code>), <code>deuterium_tritium_ion_density</code> (subject
+<code>deuterium_tritium</code>, charge class <code>ion</code>) and
+<code>beryllium_ion_density</code> (subject <code>beryllium</code>, charge class
+<code>ion</code>).
+</p>
+
+<p id="species-charge-class-repairs-s4-install-control">
+The control arm installs <code>v0.12.0rc2</code> the same way and reports
+version <code>0.12.0rc2</code> from a clean site-packages path. It refuses
+<code>ratio_of_ion_to_electron_density</code> (<i>binary operand 'ion' is not
+registered</i>) and <code>lithium_6_ion_density</code> (<i>charge class 'ion' is
+not valid on subject 'lithium_6'</i>), parses
+<code>deuterium_tritium_ion_density</code> with subject <code>ion</code>, and
+<code>beryllium_ion_density</code> as subject <code>beryllium</code> with charge
+class <code>ion</code>.
+</p>
+
+<table id="species-charge-class-repairs-s4-table">
+<caption>Each name at the control and candidate revisions. A dash means the
+name is refused.</caption>
+<thead><tr><th>name</th><th>v0.12.0rc2 (control)</th><th>v0.12.0rc3 (candidate)</th></tr></thead>
+<tbody>
+<tr><td><code>ratio_of_ion_to_electron_density</code></td><td>—</td><td>strict, round-trips</td></tr>
+<tr><td><code>lithium_6_ion_density</code></td><td>—</td><td>subject lithium_6, class ion</td></tr>
+<tr><td><code>deuterium_tritium_ion_density</code></td><td>subject ion</td><td>subject deuterium_tritium, class ion</td></tr>
+<tr><td><code>beryllium_ion_density</code></td><td>subject beryllium, class ion</td><td>subject beryllium, class ion</td></tr>
+</tbody>
+</table>
+
+<p id="species-charge-class-repairs-s4-claims">
+Each arm states its expected reading per name, one claim per field, and the
+probe exits non-zero when any claim fails. The candidate arm requires every
+name accepted with the repaired parts; the control arm pins the older reading,
+so it passes only because it reproduces that reading. The gate therefore has a
+failing path: judged against candidate expectations, the
+<code>v0.12.0rc2</code> wheel reports eight failed claims and exits 1, and
+<code>clean-install.log</code> also records the first probe, which exited 0 on
+the candidate wheel whatever it read. The probe also claims the import path
+resolves outside any checkout.
+</p>
+
+<p id="species-charge-class-repairs-s4-refusal">
+A refusal prints its own account, so a reader does not have to re-derive it
+from the readings above. When any claim fails the probe closes with a
+<code># refusal:</code> line naming how many claims failed and which arm's
+expectations were applied and why, then one <code># refused</code> line per
+failed claim giving the expected and the observed reading. Pointing the
+installed candidate wheel at the control's expectations, so that every repaired
+spelling is the wrong answer, printed the refusal-control section of
+<code>clean-install.log</code> verbatim:
+</p>
+
+<pre id="species-charge-class-repairs-s4-refusal-lines">
+# refusal: 4 claim(s) failed under control expectations (arm from --expect-arm, installed version 0.12.0rc3)
+# refused ratio_of_ion_to_electron_density strict == False -> got True
+# refused lithium_6_ion_density strict == False -> got True
+# refused deuterium_tritium_ion_density subject == 'ion' -> got deuterium_tritium
+# refused deuterium_tritium_ion_density charge_class == None -> got ion
+# result: control arm, 4 failed
+</pre>
+
+<p id="species-charge-class-repairs-s4-refusal-both-ways">
+The log records the refusal in both directions: the candidate wheel against
+the control's expectations refuses four claims, and the control wheel against
+the candidate's expectations refuses eight. The first probe of all, which
+exited zero whatever it read, is recorded beside them on the same candidate
+wheel with no check lines and exit 0.
+</p>
+
+<p id="species-charge-class-repairs-s4-log">
+Both arms, both refusal directions, the first probe's silent exit and the
+release-notes check are recorded in <code>clean-install.log</code> beside this
+fragment; its header names the base and harness revisions and the command that
+produced every section.
+</p>
+
+<h2 id="species-charge-class-repairs-s4-notes">The release notes name the three repairs</h2>
+
+<p id="species-charge-class-repairs-s4-notes-finding">
+The GitHub pre-release for <code>v0.12.0rc3</code> on
+<code>Simon-McIntosh/IMAS-Standard-Names</code> carries the release notes. Its
+body names each repair with the spelling it enables or restores:
+<code>ratio_of_ion_to_electron_density</code> (positional rule, previously
+refused), <code>deuterium_tritium_ion_density</code> (positional rule, previously
+subject <code>ion</code>) and <code>lithium_6_ion_density</code> (vocabulary
+eligibility, previously refused), and notes that
+<code>beryllium_ion_density</code> parses as before.
+<code>release-notes-check.py</code> reads the body, prints it verbatim, and
+reports all three spellings present with <code>release_notes_check: PASS</code>;
+the run is recorded in <code>clean-install.log</code>.
+</p>
+
+<p id="species-charge-class-repairs-s4-notes-control">
+The check can fail: a control run requiring a spelling the notes do not carry
+(<code>deuterium_tritium_neutral_density</code>) reports it
+<code>ABSENT</code> and exits non-zero, recorded in
+<code>release-notes-negative-control.log</code>.
+</p>
+
+</main>
+</body>
+</html>
