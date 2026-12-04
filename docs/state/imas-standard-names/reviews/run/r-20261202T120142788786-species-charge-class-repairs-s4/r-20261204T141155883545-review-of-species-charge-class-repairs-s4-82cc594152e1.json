@@ -4,6 +4,13 @@
   "added_failure_note": "The reviewed run records baseline_suite: null and after_suite: null and carries no suite gate; it changed only evidence files under docs/evidence/fragments, so no code delta existed for a suite pair to measure. The zero is the absence of a suite pair, not a measured clean pair.",
   "call_sites": "none",
   "completed_at": "2026-12-04T14:25:19.764Z",
+  "dimension_dispositions": {
+    "reuse": {
+      "kind": "folded",
+      "node": "repair-of-species-charge-class-repairs-s4-82cc594152e1",
+      "recorded_at": "2026-12-04T14:42:41.191765+00:00"
+    }
+  },
   "dispatched_at": "2026-12-04T14:12:12Z",
   "findings": [
     {
