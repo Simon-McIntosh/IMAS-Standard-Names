@@ -1,30 +1,88 @@
-"""Report strict-parse, round-trip and parts for a release verification install.
+"""Assert a clean install reads the charged-species names as the arm expects.
 
-Run by ``clean-install-run.sh`` against a clean virtual environment built from
-a tagged wheel.  Prints one JSON object so the log carries the version and the
-import path the install resolved, beside each name's result.
+Run by ``clean-install-run.sh`` against a virtual environment built from a
+tagged wheel.  It reports each name's strict-parse, round-trip and parts as
+JSON, then states one claim per expected outcome and exits non-zero when any
+claim fails.  The expectations differ by arm: the candidate must accept every
+name with the repaired parts, while the control must reproduce the older
+reading.  A probe that exited zero regardless of the result could not tell a
+repaired install from a broken one.
+
+The arm is inferred from the installed version unless ``--expect-arm`` names
+one, which lets a caller point a control's expectations at a candidate wheel to
+watch the gate refuse.
 """
 
 import json
 import sys
+from pathlib import Path
 
 import imas_standard_names as pkg
 from imas_standard_names import parse
 from imas_standard_names.grammar.model import compose_standard_name, parse_standard_name
 
-NAMES = [
-    "ratio_of_ion_to_electron_density",
-    "lithium_6_ion_density",
-    "deuterium_tritium_ion_density",
-    "beryllium_ion_density",
-]
+# The version whose reading the control arm pins. A candidate is any other
+# version, so a new release candidate needs its own row only when its expected
+# reading changes.
+CONTROL_VERSION = "0.12.0rc2"
 
-out = {
-    "version": getattr(pkg, "__version__", None),
-    "file": pkg.__file__,
-    "names": [],
+EXPECTATIONS = {
+    "candidate": {
+        "ratio_of_ion_to_electron_density": {"strict": True, "roundtrip": True},
+        "lithium_6_ion_density": {
+            "strict": True,
+            "roundtrip": True,
+            "subject": "lithium_6",
+            "charge_class": "ion",
+        },
+        "deuterium_tritium_ion_density": {
+            "strict": True,
+            "roundtrip": True,
+            "subject": "deuterium_tritium",
+            "charge_class": "ion",
+        },
+        "beryllium_ion_density": {
+            "strict": True,
+            "roundtrip": True,
+            "subject": "beryllium",
+            "charge_class": "ion",
+        },
+    },
+    "control": {
+        "ratio_of_ion_to_electron_density": {"strict": False},
+        "lithium_6_ion_density": {"strict": False},
+        "deuterium_tritium_ion_density": {
+            "strict": True,
+            "roundtrip": True,
+            "subject": "ion",
+            "charge_class": None,
+        },
+        "beryllium_ion_density": {
+            "strict": True,
+            "roundtrip": True,
+            "subject": "beryllium",
+            "charge_class": "ion",
+        },
+    },
 }
-for name in NAMES:
+
+
+def expected_arm(argv: list[str], version: str | None) -> str:
+    if "--expect-arm" in argv:
+        index = argv.index("--expect-arm")
+        if index + 1 < len(argv) and argv[index + 1] in EXPECTATIONS:
+            return argv[index + 1]
+        raise SystemExit("--expect-arm needs one of: " + ", ".join(EXPECTATIONS))
+    return "control" if version == CONTROL_VERSION else "candidate"
+
+
+def import_path_outside_a_checkout(module_file: str) -> bool:
+    """True when no ancestor of the module is a repository root."""
+    path = Path(module_file).resolve()
+    return not any((parent / ".git").exists() for parent in path.parents)
+
+
+def reading(name: str) -> dict:
     rec = {
         "name": name,
         "strict": None,
@@ -36,7 +94,7 @@ for name in NAMES:
     try:
         parse(name, strict=True)
         rec["strict"] = True
-    except Exception as exc:  # the probe records any refusal as the result
+    except Exception as exc:  # a refusal is the result the claim then judges
         rec["strict"] = False
         rec["error"] = f"{type(exc).__name__}: {exc}"
     if rec["strict"]:
@@ -45,10 +103,58 @@ for name in NAMES:
             rec["subject"] = getattr(parts, "subject", None)
             rec["charge_class"] = getattr(parts, "charge_class", None)
             rec["roundtrip"] = compose_standard_name(parts) == name
-        except Exception as exc:  # a strict-parseable name may still fail projection
+        except Exception as exc:  # strict-parseable, but projection refused
             rec["roundtrip"] = False
             rec["error"] = f"{type(exc).__name__}: {exc}"
-    out["names"].append(rec)
+    return rec
 
-print(json.dumps(out, indent=2))
-sys.exit(0)
+
+def main(argv: list[str]) -> int:
+    version = getattr(pkg, "__version__", None)
+    arm = expected_arm(argv, version)
+    module_file = pkg.__file__
+
+    readings = {name: reading(name) for name in EXPECTATIONS[arm]}
+    print(
+        json.dumps(
+            {
+                "version": version,
+                "file": module_file,
+                "arm": arm,
+                "names": list(readings.values()),
+            },
+            indent=2,
+        )
+    )
+
+    failures = 0
+
+    def claim(label: str, passed: bool, detail: str) -> None:
+        nonlocal failures
+        if passed:
+            print(f"# check {label}: ok")
+        else:
+            print(f"# check {label}: FAILED -> {detail}")
+            failures += 1
+
+    claim(
+        "import path outside any checkout",
+        import_path_outside_a_checkout(module_file),
+        module_file,
+    )
+    for name, expected in EXPECTATIONS[arm].items():
+        got = readings[name]
+        for field, want in expected.items():
+            got_value = got.get(field)
+            claim(
+                f"{name} {field} == {want!r}",
+                got_value == want,
+                f"got {got_value!r}",
+            )
+
+    print(f"# result: {arm} arm, {failures} failed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
