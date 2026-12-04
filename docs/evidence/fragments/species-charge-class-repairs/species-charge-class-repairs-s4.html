@@ -71,6 +71,25 @@ probe before this repair exited 0 on the same wheel. The probe also claims the
 import path resolves outside any checkout.
 </p>
 
+<p id="species-charge-class-repairs-s4-refusal">
+A refusal prints its own account, so a reader does not have to re-derive it
+from the readings above. When any claim fails the probe closes with a
+<code># refusal:</code> line naming how many claims failed and which arm's
+expectations were applied and why, then one <code># refused</code> line per
+failed claim giving the expected and the observed reading. Pointing the
+repaired install at the control's expectations, so that every repaired spelling
+is the wrong answer, prints:
+</p>
+
+<pre id="species-charge-class-repairs-s4-refusal-lines">
+# refusal: 5 claim(s) failed under control expectations (arm from --expect-arm, installed version ...)
+# refused ratio_of_ion_to_electron_density strict == False -> got True
+# refused lithium_6_ion_density strict == False -> got True
+# refused deuterium_tritium_ion_density subject == 'ion' -> got deuterium_tritium
+# refused deuterium_tritium_ion_density charge_class == None -> got ion
+# result: control arm, 5 failed
+</pre>
+
 <p id="species-charge-class-repairs-s4-log">
 Both arms, the release-notes check and the refused-reading control are recorded
 in <code>clean-install.log</code> beside this fragment; its header names the base

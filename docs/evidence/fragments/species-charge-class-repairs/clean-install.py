@@ -67,19 +67,27 @@ EXPECTATIONS = {
 }
 
 
-def expected_arm(argv: list[str], version: str | None) -> str:
+def expected_arm(argv: list[str], version: str | None) -> tuple[str, str]:
+    """Return the arm whose expectations apply, and where that choice came from."""
     if "--expect-arm" in argv:
         index = argv.index("--expect-arm")
         if index + 1 < len(argv) and argv[index + 1] in EXPECTATIONS:
-            return argv[index + 1]
+            return argv[index + 1], "--expect-arm"
         raise SystemExit("--expect-arm needs one of: " + ", ".join(EXPECTATIONS))
-    return "control" if version == CONTROL_VERSION else "candidate"
+    return (
+        "control" if version == CONTROL_VERSION else "candidate"
+    ), "installed version"
 
 
 def import_path_outside_a_checkout(module_file: str) -> bool:
     """True when no ancestor of the module is a repository root."""
     path = Path(module_file).resolve()
     return not any((parent / ".git").exists() for parent in path.parents)
+
+
+def shown(value: object) -> str:
+    """Render a reading for a claim line, so a token reads as itself not as an enum repr."""
+    return str(value) if isinstance(value, str) else repr(value)
 
 
 def reading(name: str) -> dict:
@@ -111,7 +119,7 @@ def reading(name: str) -> dict:
 
 def main(argv: list[str]) -> int:
     version = getattr(pkg, "__version__", None)
-    arm = expected_arm(argv, version)
+    arm, arm_source = expected_arm(argv, version)
     module_file = pkg.__file__
 
     readings = {name: reading(name) for name in EXPECTATIONS[arm]}
@@ -121,21 +129,21 @@ def main(argv: list[str]) -> int:
                 "version": version,
                 "file": module_file,
                 "arm": arm,
+                "arm_source": arm_source,
                 "names": list(readings.values()),
             },
             indent=2,
         )
     )
 
-    failures = 0
+    failed: list[str] = []
 
     def claim(label: str, passed: bool, detail: str) -> None:
-        nonlocal failures
         if passed:
             print(f"# check {label}: ok")
         else:
             print(f"# check {label}: FAILED -> {detail}")
-            failures += 1
+            failed.append(f"{label} -> {detail}")
 
     claim(
         "import path outside any checkout",
@@ -149,11 +157,18 @@ def main(argv: list[str]) -> int:
             claim(
                 f"{name} {field} == {want!r}",
                 got_value == want,
-                f"got {got_value!r}",
+                f"got {shown(got_value)}",
             )
 
-    print(f"# result: {arm} arm, {failures} failed")
-    return 1 if failures else 0
+    if failed:
+        print(
+            f"# refusal: {len(failed)} claim(s) failed under {arm} expectations "
+            f"(arm from {arm_source}, installed version {version})"
+        )
+        for line in failed:
+            print(f"# refused {line}")
+    print(f"# result: {arm} arm, {len(failed)} failed")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
