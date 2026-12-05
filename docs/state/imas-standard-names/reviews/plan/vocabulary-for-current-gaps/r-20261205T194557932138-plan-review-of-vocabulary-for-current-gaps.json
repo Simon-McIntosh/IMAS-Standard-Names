@@ -71,9 +71,28 @@
       "note": "The plan keeps endpoints only; the dispatch brief carries the reuse map: extend VocabularyAuditor.check_name with a single-name mode and read SEGMENT_TOKEN_MAP for the full inventory, reusing MissingToken/AuditResult, with no parallel detector.",
       "reason": "",
       "when": "2026-12-05T20:07:18.740742+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "finding": "duplicate_owner-1",
+      "note": "The dispatch brief directs the node to extend the CASES table in tests/grammar/test_dd_gap_vocabulary.py, and fold test_vocab_additions_round_trip.py's parallel list into it, rather than add a third test family.",
+      "reason": "",
+      "when": "2026-12-05T20:07:20.854595+00:00"
     }
   ],
   "responses": {
+    "duplicate_owner-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "note": "The dispatch brief directs the node to extend the CASES table in tests/grammar/test_dd_gap_vocabulary.py, and fold test_vocab_additions_round_trip.py's parallel list into it, rather than add a third test family.",
+      "reason": "",
+      "when": "2026-12-05T20:07:20.854595+00:00"
+    },
     "duplicate_owner-2": {
       "action": "acted",
       "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
