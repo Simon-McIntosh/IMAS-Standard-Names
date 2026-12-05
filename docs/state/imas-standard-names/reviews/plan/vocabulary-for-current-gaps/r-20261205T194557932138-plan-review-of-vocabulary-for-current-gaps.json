@@ -61,6 +61,16 @@
       "note": "\u00a74 now requires a named-token test listing every added token, and its negative control is that test failing against the previous release; it states that an installed-vocabulary enumeration cannot serve as the control.",
       "reason": "",
       "when": "2026-12-05T20:07:16.709343+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "finding": "reuse_search-1",
+      "note": "The plan keeps endpoints only; the dispatch brief carries the reuse map: extend VocabularyAuditor.check_name with a single-name mode and read SEGMENT_TOKEN_MAP for the full inventory, reusing MissingToken/AuditResult, with no parallel detector.",
+      "reason": "",
+      "when": "2026-12-05T20:07:18.740742+00:00"
     }
   ],
   "responses": {
@@ -72,6 +82,15 @@
       "note": "\u00a74 now requires a named-token test listing every added token, and its negative control is that test failing against the previous release; it states that an installed-vocabulary enumeration cannot serve as the control.",
       "reason": "",
       "when": "2026-12-05T20:07:16.709343+00:00"
+    },
+    "reuse_search-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "note": "The plan keeps endpoints only; the dispatch brief carries the reuse map: extend VocabularyAuditor.check_name with a single-name mode and read SEGMENT_TOKEN_MAP for the full inventory, reusing MissingToken/AuditResult, with no parallel detector.",
+      "reason": "",
+      "when": "2026-12-05T20:07:18.740742+00:00"
     },
     "thin_wrapper-1": {
       "action": "acted",
