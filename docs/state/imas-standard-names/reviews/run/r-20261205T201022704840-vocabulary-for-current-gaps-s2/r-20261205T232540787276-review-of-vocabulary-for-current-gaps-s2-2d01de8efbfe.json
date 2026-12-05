@@ -1,0 +1,55 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "completed_at": "2026-12-05T23:48:30.737Z",
+  "dispatched_at": "2026-12-05T23:25:45Z",
+  "findings": [
+    {
+      "file": "tests/grammar/test_vocabulary_decision_record.py",
+      "line": 62,
+      "severity": "non-blocking",
+      "summary": "The 'cited exactly once' assertions compare the count of draw_path and vocab_gap_token sources against record['counts'].draw_paths / vocabgap_genuine_rows, read from the same decisions.json. A coordinated edit that drops a source row and decrements the counts block passes both assertions, so the plan's external 118 and 132 are never pinned; only the vocabgap row set is anchored, by the separate worklist-digest test. The guard is self-consistent rather than independent for the draw-path count."
+    },
+    {
+      "file": "tests/grammar/test_vocabulary_decision_record.py",
+      "line": 104,
+      "severity": "non-blocking",
+      "summary": "test_each_pinned_input_still_sha256s_to_its_pin calls pytest.skip when an input path is absent. Every pinned input lives under the source run directory (~/.config/reckon/crew/runs/...), so in CI, a fresh checkout or after the run is archived the only check tying the record to its input files silently passes by skipping. The strongest clause of the done_when (inputs pinned by sha256) is therefore unenforced exactly where the record is consumed later."
+    },
+    {
+      "file": "docs/evidence/vocabulary-for-current-gaps/decisions.json",
+      "line": 3839,
+      "severity": "non-blocking",
+      "summary": "The 'image diameter' row is rejected with reason 'not a physical quantity', yet a diameter is a length and `diameter` is a registered physical_base (the row's own detail argues a missing image locus, not a non-quantity). The quantity_reject_audit added at line 96 claims that no remaining quantity-ground rejection 'documents a measurable quantity of its own', which this row contradicts; the audit could not have re-read it because its dd_examples list is empty. The permitted reject reasons do not cover 'needs a locus', so the row is mislabelled in the same way the prior review found for 'beamlet divergence'."
+    }
+  ],
+  "notes": {
+    "independent_checks_run": [
+      "re-parsed all 27 reuse names with parse(name, strict=True): 0 failures",
+      "verified every reuse row's cited existing tokens exist in SEGMENT_TOKEN_MAP (detector_pixel, fibre_bundle, rectangle_center, annulus_center, detector, half_width, inner, emissivity_peak, beamlet_group, tilt_angle)",
+      "confirmed `divergence` is absent from the registered vocabulary (it is an add row, not a reuse)",
+      "verified the pellet-injector claims: angle_of_pellet_injector and minor_angle_of_pellet_injector parse; half_opening_angle_of_pellet_injector and half_opening_angle_along_minor_axis_of_pellet_injector do not",
+      "recomputed outcome counts by origin: draw 7/28/9/7=51, vocabgap 19/18/33/7=77, total 26/46/42/14=128, matching the evidence-page table",
+      "confirmed all four quantity_reject_audit corrections match decision rows and the counts move 25/45/46/14 -> 27/46/42/15 exactly",
+      "read gate.log (18 passed, EXIT=0 at revision 69cf739) and grammar-suite.log (1497 passed, EXIT=0 at 69cf739)"
+    ],
+    "source_suites": "The reviewed manifest records baseline_suite and after_suite empty (no armed suite); its gate log shows 18 passed with EXIT=0 at revision 69cf739, and its grammar-suite rerun shows 1497 passed, 32 skipped, EXIT=0, so added_failure_count is 0 with no added failure ids."
+  },
+  "project": "imas-standard-names",
+  "review_run_id": "r-20261205T232540787276-review-of-vocabulary-for-current-gaps-s2-2d01de8efbfe",
+  "reviewed_base_sha": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+  "reviewed_head_sha": "2d01de8efbfe346cd57d56734161adb2a0ce4324",
+  "reviewed_run_id": "r-20261205T201022704840-vocabulary-for-current-gaps-s2",
+  "scores": {
+    "durability": 17,
+    "evidence": 17,
+    "fit": 18,
+    "goal_fidelity": 17,
+    "reuse": 20,
+    "scope_discipline": 18
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-06T00:00:00+00:00",
+  "total": 107
+}
