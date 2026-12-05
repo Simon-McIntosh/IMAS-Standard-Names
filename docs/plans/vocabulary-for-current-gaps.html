@@ -25,22 +25,22 @@
   <title>The Vocabulary Today's Unnamed Quantities Need | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="2">
+<meta name="plan-version" content="3">
 <meta name="plan-modified" content="2026-12-05">
 </head>
 <body>
   <main class="plan-doc">
     <h2 id="s1">§1 — Why this release exists</h2>
-    <p>imas-codex's plan <code>decision-reading-lifts-sn-quality</code> §21 drew 885 unnamed DD 4.1.1 paths and composed each. 118 of them ended in a vocabulary gap: the quantity is real, but the grammar has no word for part of it. Separately, the catalog repair under imas-codex's <code>names-follow-the-rules</code> §3 could not apply one required spelling. <code>minor_angle_of_pellet_injector</code> should read as a half opening angle along the minor axis of the injector's elliptical cross-section, and the grammar has no angle base that names an ellipse axis. It already carries <code>major_axis_unit_vector</code> and <code>minor_axis_unit_vector</code> as geometry carriers in <code>geometry_carriers.yml</code>, which is the kind of existing vocabulary that must be reused before anything is added.</p>
+    <p>imas-codex's plan <code>decision-reading-lifts-sn-quality</code> §21 drew 885 unnamed DD 4.1.1 paths, plus one planted control, and composed each. 118 of them ended in a vocabulary gap: the quantity is real, but the grammar has no word for part of it. Separately, the catalog repair under imas-codex's <code>names-follow-the-rules</code> §3 could not apply one required spelling. <code>minor_angle_of_pellet_injector</code> should read as a half opening angle along the minor axis of the injector's elliptical cross-section, and the grammar has no angle base that names an ellipse axis. It already carries <code>major_axis_unit_vector</code> and <code>minor_axis_unit_vector</code> as geometry carriers in <code>geometry_carriers.yml</code>, which is the kind of existing vocabulary that must be reused before anything is added.</p>
     <p>The lead ruled on 2026-12-05: add the missing vocabulary as needed, check the existing vocabulary first, and release the grammar again. This repository owns the vocabulary and its release. imas-codex owns the pin bump, the graph grammar snapshot and the recomposition of the gap paths, under its plan <code>decision-reading-lifts-sn-quality</code> §25, which waits on this plan's §4.</p>
 
     <h2 id="s2">§2 — Every current gap is checked against the existing vocabulary</h2>
     <section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
     <p>The gaps come from three sources:</p>
     <ul>
-      <li>the 118 vocabulary-gap paths in imas-codex's coverage record <code>docs/evidence/fragments/decision-reading-lifts-sn-quality/nameable-paths-reach-a-name.json</code>;</li>
+      <li>the 118 paths §21 left in a vocabulary gap, each with the missing token and reason the composer gave. The per-path list is in that run's compose receipts, <code>/home/ITER/mcintos/.config/reckon/crew/archive/runs/r-20261204T180939190367-decision-reading-lifts-sn-quality-s21/decision-reading-lifts-sn-quality-s21-compose-receipts.jsonl</code> and its re-ask receipts beside it. The count is checked against the 118 in imas-codex's coverage record <code>docs/evidence/fragments/decision-reading-lifts-sn-quality/nameable-paths-reach-a-name.json</code>;</li>
       <li>the grammar-blocked spellings in <code>names-follow-the-rules</code> §3's repair record, the pellet-injector angle among them, excluding its <code>transfer</code> list, whose 25 names need a new grammar slot rather than a token;</li>
-      <li>the <code>VocabGap</code> graph rows triaged <code>genuine</code> that no later release has resolved.</li>
+      <li>the <code>VocabGap</code> graph rows whose stored <code>triage</code> property reads <code>genuine</code> (132 rows on 2026-12-05) that no later release has resolved.</li>
     </ul>
     <p><strong>Done when:</strong></p>
     <ul>
