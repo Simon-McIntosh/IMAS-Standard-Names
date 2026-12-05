@@ -11,7 +11,7 @@
 <main>
 <h2 id="vocabulary-for-current-gaps-s2-summary">One decision per distinct missing concept</h2>
 <p id="vocabulary-for-current-gaps-s2-counts">
-The record holds <strong>130 decisions</strong> over 128 distinct concepts. Its inputs are the 118 vocabulary-disposition draw gaps and the 132 genuine rows of imas-codex's vocabulary-gap worklist; each draw path and each worklist row is cited exactly once. Outcomes: 25 reuse, 45 add, 46 reject and 14 needing a grammar slot. Two further rows are not counts of a worklist: the pellet-injector angle ruling and the planted negative control.
+The record holds <strong>130 decisions</strong> over 128 distinct concepts. Its inputs are the 118 vocabulary-disposition draw gaps and the 132 genuine rows of imas-codex's vocabulary-gap worklist; each draw path and each worklist row is cited exactly once. Outcomes: 27 reuse, 46 add, 42 reject and 15 needing a grammar slot. Two further rows are not counts of a worklist: the pellet-injector angle ruling and the planted negative control.
 </p>
 <p id="vocabulary-for-current-gaps-s2-record">
 The canonical record is <code>docs/evidence/vocabulary-for-current-gaps/decisions.json</code>. This page summarises it; where the two differ, the JSON is authoritative.
@@ -70,6 +70,7 @@ The canonical record is <code>docs/evidence/vocabulary-for-current-gaps/decision
 <tr><td><code>process</code></td><td><code>perturbed_electrostatic_potential</code></td><td>Contribution of the perturbed electrostatic potential to a transport flux.</td><td><code>momentum_flux_due_to_perturbed_electrostatic_potential</code></td></tr>
 <tr><td><code>process</code></td><td><code>plasma_current</code></td><td>Attribution of a pressure contribution to the plasma current.</td><td><code>plasma_pressure_due_to_plasma_current</code></td></tr>
 <tr><td><code>process</code></td><td><code>scattering</code></td><td>Attribution of a transport or loss term to scattering.</td><td><code>heat_flux_due_to_scattering</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>divergence</code></td><td>Angular spread of a beam about its central direction, measured as the e-folding half-angle of the beam density.</td><td><code>divergence_angle_of_beamlet_group</code></td></tr>
 <tr><td><code>qualifier</code></td><td><code>electric</code></td><td>Attribution to power carried as electrical energy.</td><td><code>electric_power</code></td></tr>
 <tr><td><code>qualifier</code></td><td><code>energy_multiplication</code></td><td>Attribution to the ratio of fusion energy to input energy.</td><td><code>energy_multiplication_factor</code></td></tr>
 <tr><td><code>qualifier</code></td><td><code>fluid</code></td><td>Attribution to a model fluid species group.</td><td><code>fluid_count</code></td></tr>
@@ -90,7 +91,7 @@ The canonical record is <code>docs/evidence/vocabulary-for-current-gaps/decision
 <p id="vocabulary-for-current-gaps-s2-reuse-note">Every name below was re-parsed with <code>parse(name, strict=True)</code> when the record was built and again by the independent check.</p>
 <table id="vocabulary-for-current-gaps-s2-reuse-table">
 <thead><tr><th>concept</th><th>existing tokens</th><th>name</th></tr></thead><tbody>
-<tr><td>horizontal pixel count of a detector</td><td>component horizontal; physical_base count; locus detector_pressure</td><td><code>horizontal_count_of_detector_pixel</code></td></tr>
+<tr><td>horizontal pixel count of a detector</td><td>component horizontal; physical_base count; locus detector_pixel</td><td><code>horizontal_count_of_detector_pixel</code></td></tr>
 <tr><td>radius of the entrance aperture of an IR camera fibre bundle</td><td>physical_base radius; locus fibre_bundle</td><td><code>radius_of_fibre_bundle</code></td></tr>
 <tr><td>normalised velocity-space moment of a perturbed distribution</td><td>operator normalized; operator moment; physical_base distribution</td><td><code>normalized_distribution_moment</code></td></tr>
 <tr><td>toroidal component of the perturbed magnetic vector potential</td><td>component toroidal; operator perturbed; physical_base magnetic_vector_potential</td><td><code>toroidal_perturbed_magnetic_vector_potential</code></td></tr>
@@ -113,6 +114,8 @@ The canonical record is <code>docs/evidence/vocabulary-for-current-gaps/decision
 <tr><td>distance between the inner and outer separatrix</td><td>physical_base inner_outer_separatrix_distance</td><td><code>inner_outer_separatrix_distance</code></td></tr>
 <tr><td>confinement enhancement factor H98</td><td>physical_base confinement_enhancement_factor</td><td><code>confinement_enhancement_factor</code></td></tr>
 <tr><td>normalised toroidal beta used in MHD</td><td>physical_base normalized_toroidal_beta</td><td><code>normalized_toroidal_beta</code></td></tr>
+<tr><td>internal half width</td><td>physical_base half_width; locus_qualifier inner; object emissivity_peak</td><td><code>inner_half_width_of_emissivity_peak</code></td></tr>
+<tr><td>beamlet inclination qualifier</td><td>physical_base tilt_angle; device beamlet_group</td><td><code>tilt_angle_of_beamlet_group</code></td></tr>
 <tr><td>poloidal magnetic flux potential</td><td>physical_base poloidal_magnetic_flux</td><td><code>poloidal_magnetic_flux</code></td></tr>
 <tr><td>electron temperature (negative control)</td><td>subject electron; physical_base temperature</td><td><code>electron_temperature</code></td></tr>
 </tbody></table>
@@ -131,12 +134,13 @@ The canonical record is <code>docs/evidence/vocabulary-for-current-gaps/decision
 <tr><td>detector emission-grid locus</td><td>The DD path is the r coordinate of a detector emission grid. A detector-local sampling grid is a discretization frame, and the grammar has no carrier for one; the axis and grid are set by the sibling geometry matrix.</td></tr>
 <tr><td>discretization-frame grid position</td><td>These tokens name the sampling frame on which an array is tabulated (a GGD subset, a grid, a profile grid). The grammar has no discretization-frame carrier, and the frame&#x27;s axes are set by sibling metadata; a grammar slot for a tabulation grid is required.</td></tr>
 <tr><td>position of the peak heating power deposition</td><td>The quantity is the position of the extremum of a named power-density field. The maximum operator exists but cannot form a position operand, and no argmax-locus form exists.</td></tr>
+<tr><td>bounds of a line-of-sight phi error</td><td>The leaves are an uncertainty band on the toroidal angle of a line of sight: an index into the error list plus lower and upper errors in radians. An error bound is a real angular quantity, but the grammar has no base or qualifier that states the uncertainty of another named quantity, and no way to attach a lower/upper pair to the quantity it bounds; this needs a slot, not a token.</td></tr>
 <tr><td>conversion coefficient between phase and line-integrated density</td><td>The quantity converts between two named observables (phase and line-integrated density). The binary ratio and coefficient forms cannot name the transformation&#x27;s source and target quantities, so a conversion-coefficient slot is required.</td></tr>
 <tr><td>distribution function derivative product</td><td>The leaf is a product of a distribution function and its derivative with respect to poloidal flux. The derivative operator exists but the product operand and the held-constant flux derivative have no grammar form.</td></tr>
 <tr><td>half-opening angle of the pellet-injector shatter cone in the minor-axis plane</td><td>major_axis and minor_axis exist in no form the angle base can take: they are only unit-vector geometry carriers. The angle base takes the geometric qualifier minor or major (inner/outer), which would misstate the concept, and no half_opening_angle base exists. The concept needs an axis-plane-qualified opening-angle slot.</td></tr>
 </tbody></table>
 <h2 id="vocabulary-for-current-gaps-s2-rejects">Rejections</h2>
-<p id="vocabulary-for-current-gaps-s2-rejects-note">Each rejection carries one of two reasons: the concept is not a physical quantity, or a spelling for it already exists. The detail for each row is in the JSON.</p>
+<p id="vocabulary-for-current-gaps-s2-rejects-note">Each rejection carries one of two reasons: the concept is not a physical quantity, or a spelling for it already exists. Every quantity-ground rejection was re-read against its own DD documentation and unit; the audit section below records the rows that re-decision moved. The detail for each row is in the JSON.</p>
 <table id="vocabulary-for-current-gaps-s2-rejects-table">
 <thead><tr><th>concept</th><th>reason</th></tr></thead><tbody>
 <tr><td>coordinate specification of a pellet ablation-cloud grid</td><td>not a physical quantity</td></tr>
@@ -149,7 +153,6 @@ The canonical record is <code>docs/evidence/vocabulary-for-current-gaps/decision
 <tr><td>indeterminate numerical-solver placeholders</td><td>not a physical quantity</td></tr>
 <tr><td>BRDF model coefficients of a wall surface</td><td>not a physical quantity</td></tr>
 <tr><td>histogram bin boundary</td><td>not a physical quantity</td></tr>
-<tr><td>bounds of a line-of-sight phi error</td><td>not a physical quantity</td></tr>
 <tr><td>selector-encoded grid positions</td><td>not a physical quantity</td></tr>
 <tr><td>sign of the toroidal magnetic field</td><td>not a physical quantity</td></tr>
 <tr><td>current alignment state</td><td>not a physical quantity</td></tr>
@@ -157,18 +160,15 @@ The canonical record is <code>docs/evidence/vocabulary-for-current-gaps/decision
 <tr><td>image diameter</td><td>not a physical quantity</td></tr>
 <tr><td>additional power channel</td><td>not a physical quantity</td></tr>
 <tr><td>crushing qualifier</td><td>would duplicate an existing spelling</td></tr>
-<tr><td>beamlet divergence</td><td>not a physical quantity</td></tr>
 <tr><td>exponential decay model</td><td>not a physical quantity</td></tr>
 <tr><td>fibre spelling</td><td>would duplicate an existing spelling</td></tr>
 <tr><td>horizontal qualifier</td><td>would duplicate an existing spelling</td></tr>
 <tr><td>lithium-6 isotope</td><td>would duplicate an existing spelling</td></tr>
 <tr><td>inertial electron response</td><td>not a physical quantity</td></tr>
-<tr><td>internal half width</td><td>not a physical quantity</td></tr>
 <tr><td>low voltage supply</td><td>not a physical quantity</td></tr>
 <tr><td>molecule counting unit</td><td>not a physical quantity</td></tr>
 <tr><td>plateau fit region</td><td>not a physical quantity</td></tr>
 <tr><td>rotation power channel</td><td>not a physical quantity</td></tr>
-<tr><td>beamlet inclination qualifier</td><td>not a physical quantity</td></tr>
 <tr><td>shell sub-object of a pellet</td><td>not a physical quantity</td></tr>
 <tr><td>injection point</td><td>not a physical quantity</td></tr>
 <tr><td>camera dimensions</td><td>not a physical quantity</td></tr>
@@ -200,18 +200,29 @@ The blocked repair proposed <code>angle_of_pellet_injector</code> for <code>mino
 <tr><td><code>outcome_following</code></td><td>needs a grammar slot: an axis-plane-qualified opening-angle form, listed for a separate grammar plan; no token is added here</td></tr>
 </tbody></table>
 <p id="vocabulary-for-current-gaps-s2-pellet-outcome">Outcome: <code>needs a grammar slot</code>. major_axis and minor_axis exist in no form the angle base can take: they are only unit-vector geometry carriers. The angle base takes the geometric qualifier minor or major (inner/outer), which would misstate the concept, and no half_opening_angle base exists. The concept needs an axis-plane-qualified opening-angle slot.</p>
+<p id="vocabulary-for-current-gaps-s2-pellet-slot">Slot missing: A plane selector for an opening angle: a qualifier that states which plane of an elliptic cross-section an angle is measured in, attaching to a registered half-opening-angle base.</p>
+<p id="vocabulary-for-current-gaps-s2-pellet-no-composition">Why no existing angle base composed with major_axis or minor_axis expresses it: The registered angle bases are angle, tilt_angle, pitch_angle and solid_angle. Each composes with an object or geometric qualifier: angle_of_pellet_injector and minor_angle_of_pellet_injector both parse, but the first names an orientation of the injector and the second uses minor as the geometric inner qualifier, so neither names a cone half-opening angle. major_axis and minor_axis exist only as the geometry carriers major_axis_unit_vector and minor_axis_unit_vector, which are direction vectors and cannot qualify an angle. No registered base carries a half-opening sense: half_opening_angle and opening_angle are absent, and half_opening_angle_of_pellet_injector and half_opening_angle_along_minor_axis_of_pellet_injector do not parse. No composition of an existing angle base with major_axis or minor_axis therefore yields the cone half-opening angle in the minor-axis plane.</p>
+<h2 id="vocabulary-for-current-gaps-s2-audit">Rejections re-read against their source documentation</h2>
+<p id="vocabulary-for-current-gaps-s2-audit-note">each row&#x27;s own DD leaf documentation and unit were re-read; a row was corrected when the leaf documents a measurable quantity rather than a storage label, selector, model coefficient, solver control or binning metadata. the remaining quantity-ground rejections are storage labels, selectors, fit or solver parameters, model coefficients and binning metadata; none documents a measurable quantity of its own.</p>
+<table id="vocabulary-for-current-gaps-s2-audit-table">
+<thead><tr><th>concept</th><th>outcome now</th><th>why</th></tr></thead><tbody>
+<tr><td>beamlet divergence</td><td><code>add the qualifier divergence</code></td><td>the leaf is a beamlet divergence in radians with a stated beam-density definition</td></tr>
+<tr><td>beamlet inclination qualifier</td><td><code>reuse tilt_angle_of_beamlet_group</code></td><td>the leaf is an angle between a beamlet centreline and the horizontal plane, which tilt_angle expresses</td></tr>
+<tr><td>internal half width</td><td><code>reuse inner_half_width_of_emissivity_peak</code></td><td>the leaf is one side&#x27;s half width of an emissivity peak, and half_width pairs with the inner bound qualifier</td></tr>
+<tr><td>bounds of a line-of-sight phi error</td><td><code>needs a grammar slot</code></td><td>the leaves are lower and upper angular errors in radians, and the grammar cannot attach an uncertainty to a named quantity</td></tr>
+</tbody></table>
 <h2 id="vocabulary-for-current-gaps-s2-control">Negative control</h2>
 <p id="vocabulary-for-current-gaps-s2-control-text">
 The planted control is <code>electron_temperature</code>, a concept the grammar already expresses as subject electron + physical_base temperature. It ends <code>reuse</code> with name <code>electron_temperature</code>, which parses. Had the procedure classified it as an addition or a rejection, the record would be reporting decisions the grammar does not support.
 </p>
 <h2 id="vocabulary-for-current-gaps-s2-check">Check that could have failed</h2>
-<p id="vocabulary-for-current-gaps-s2-check-text">The check below is independent of the build script: it re-reads the committed JSON, recomputes coverage against both worklists, re-parses every reuse name and confirms the pellet and control rows. Run against revision <code>901f36d2a390ee4570464365de42216065582f0a</code>, the gate reported <code>10 passed in 2.60s</code>. It was run with <code>python -I -m pytest -q test_decisions_record.py</code> against the worktree interpreter, and its full output follows.</p>
+<p id="vocabulary-for-current-gaps-s2-check-text">The check below is independent of the build script and ships in the repository test tree, so it keeps running after the record lands: it re-reads the committed JSON, recomputes every input pin it can reach, re-parses every reuse name and confirms the audit, pellet and control rows. Run against revision <code>69cf739</code>, the gate reported <code>18 passed in 0.63s</code>. It was run with <code>python -I -m pytest -q tests/grammar/test_vocabulary_decision_record.py</code> against the worktree interpreter, and its full output follows.</p>
 <pre id="vocabulary-for-current-gaps-s2-check-log">
-# revision: 901f36d2a390ee4570464365de42216065582f0a
+# revision: 69cf739
 # tree: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/vocabulary-for-current-gaps-s2
-# command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -I -m pytest -q -p no:cacheprovider test_decisions_record.py
-..........                                                               [100%]
-10 passed in 2.60s
+# command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -I -m pytest -q -p no:cacheprovider tests/grammar/test_vocabulary_decision_record.py
+..................                                                       [100%]
+18 passed in 0.63s
 EXIT=0
 
 </pre>
