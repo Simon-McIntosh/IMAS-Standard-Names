@@ -3,6 +3,14 @@
   "added_failure_ids": [],
   "completed_at": "2026-12-05T23:48:30.737Z",
   "dispatched_at": "2026-12-05T23:25:45Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "deferred",
+      "recorded_at": "2026-12-05T23:54:14.735430+00:00",
+      "rule": "landing-defers-non-blocking-findings",
+      "run": "r-20261205T201022704840-vocabulary-for-current-gaps-s2"
+    }
+  },
   "findings": [
     {
       "file": "tests/grammar/test_vocabulary_decision_record.py",
