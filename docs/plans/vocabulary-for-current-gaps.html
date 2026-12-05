@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="docs-project" content="imas-standard-names">
+  <meta name="reckon-type" content="plan">
+  <meta name="plan-slug" content="vocabulary-for-current-gaps">
+  <meta name="plan-title" content="The Vocabulary Today's Unnamed Quantities Need">
+  <meta name="plan-summary" content="Check every quantity imas-codex cannot name for want of a word against the existing vocabulary, add only what is missing, and release the grammar.">
+  <meta name="plan-status" content="active">
+  <meta name="plan-roi" content="high">
+  <meta name="plan-effort-hours" content="7">
+  <meta name="plan-capability-version" content="1.0">
+  <meta name="plan-capability-class" content="orchestrator">
+  <meta name="plan-capability-reasoning" content="deep">
+  <meta name="plan-capability-verification" content="strict">
+  <meta name="plan-capability-risk" content="moderate">
+  <meta name="plan-owner" content="Simon McIntosh">
+  <meta name="plan-tags" content="grammar,vocabulary,release">
+  <meta name="plan-blocks" content="imas-codex:decision-reading-lifts-sn-quality">
+  <meta name="plan-after" content="dd-gap-vocabulary">
+  <meta name="plan-section-depends-on" content="{&quot;s3&quot;: [&quot;vocabulary-for-current-gaps#s2&quot;], &quot;s4&quot;: [&quot;vocabulary-for-current-gaps#s3&quot;]}">
+  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;implementable&quot;,&quot;s3&quot;:&quot;implementable&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+  <title>The Vocabulary Today's Unnamed Quantities Need | imas-standard-names</title>
+  <link rel="stylesheet" href="/_shared/foundation.css">
+  <link rel="stylesheet" href="/_shared/dashboard.css">
+<meta name="plan-version" content="1">
+<meta name="plan-modified" content="2026-12-05">
+</head>
+<body>
+  <main class="plan-doc">
+    <h2 id="s1">§1 — Why this release exists</h2>
+    <p>imas-codex's plan <code>decision-reading-lifts-sn-quality</code> §21 drew 885 unnamed DD 4.1.1 paths and composed each. 118 of them ended in a vocabulary gap: the quantity is real, but the grammar has no word for part of it. Separately, the catalog repair under imas-codex's <code>names-follow-the-rules</code> §3 could not apply one required spelling. <code>minor_angle_of_pellet_injector</code> should read as a half opening angle along the minor axis of the injector's elliptical cross-section, and the grammar has no angle base that names an ellipse axis. It already carries <code>major_axis_unit_vector</code> and <code>minor_axis_unit_vector</code> as geometry carriers in <code>geometry_carriers.yml</code>, which is the kind of existing vocabulary that must be reused before anything is added.</p>
+    <p>The lead ruled on 2026-12-05: add the missing vocabulary as needed, check the existing vocabulary first, and release the grammar again. This repository owns the vocabulary and its release. imas-codex owns the pin bump, the graph grammar snapshot and the recomposition of the gap paths, under its own plan.</p>
+
+    <h2 id="s2">§2 — Every current gap is checked against the existing vocabulary</h2>
+    <section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <p>The gaps come from three sources:</p>
+    <ul>
+      <li>the 118 vocabulary-gap paths in imas-codex's coverage record <code>docs/evidence/fragments/decision-reading-lifts-sn-quality/nameable-paths-reach-a-name.json</code>;</li>
+      <li>the grammar-blocked spellings in <code>names-follow-the-rules</code> §3's repair record, the pellet-injector angle among them;</li>
+      <li>the <code>VocabGap</code> graph rows triaged <code>genuine</code> that no later release has resolved.</li>
+    </ul>
+    <p><strong>Done when:</strong></p>
+    <ul>
+      <li>A committed worklist, <code>docs/evidence/vocabulary-for-current-gaps/worklist.json</code>, holds one row per distinct missing concept. Each row has the source paths or names that need it, with the DD path's own description.</li>
+      <li>Each row ends in one of three outcomes:
+        <ul>
+          <li><em>reuse</em>, naming the existing token or composition that already expresses the concept, with a name that parses using it;</li>
+          <li><em>add</em>, giving the segment, a one-sentence definition and one canonical example name;</li>
+          <li><em>reject</em>, with the reason: the concept is not a physical quantity, or it would duplicate an existing spelling.</li>
+        </ul></li>
+      <li>The pellet-injector angle row records whether <code>major_axis</code> and <code>minor_axis</code> exist in any form the angle base can take, and which outcome follows.</li>
+      <li>Every row marked <em>add</em> states which existing tokens were checked and why none serves.</li>
+    </ul>
+    <p><strong>Negative control:</strong> a planted row for a concept the grammar already expresses, for example <code>electron_temperature</code>, must end <em>reuse</em>.</p>
+
+    <h2 id="s3">§3 — The missing vocabulary enters the grammar</h2>
+    <section data-reckon="section" data-id="s3" data-effort-hours="3.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <p><strong>Done when:</strong></p>
+    <ul>
+      <li>Every <em>add</em> row of §2's worklist is present in its declared vocabulary with the worklist's definition, and the grammar build leaves the generated files without drift.</li>
+      <li>A test parses and round-trips the worklist's example name for every added token, and every <em>reuse</em> row's name parses with the existing vocabulary.</li>
+      <li>The pellet-injector spelling the worklist settles parses and round-trips.</li>
+      <li>No <em>reject</em> row's spelling parses, checked by explicit membership tests.</li>
+      <li>The grammar test suite adds no failure against the stated base.</li>
+    </ul>
+    <p><strong>Negative control:</strong> removing any one added token fails its round-trip test.</p>
+
+    <h2 id="s4">§4 — The grammar is released and handed to imas-codex</h2>
+    <section data-reckon="section" data-id="s4" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="orchestrator" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <p><strong>Done when:</strong></p>
+    <ul>
+      <li>A release candidate after <code>v0.12.0rc3</code> is tagged on the primary branch through the repository's release command, and its published package carries every §3 token.</li>
+      <li>The vocabulary contract test covers the release's full vocabulary.</li>
+      <li>The release notes list each added token with its definition and the count of source paths that needed it.</li>
+    </ul>
+    <p><strong>Negative control:</strong> installing the previous release candidate, the contract test fails on the first added token.</p>
+
+    <section data-reckon="followups"></section>
+  </main>
+</body>
+</html>
