@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="vocabulary-for-current-gaps">
+<meta name="node-id" content="vocabulary-for-current-gaps-s2">
+<title>Vocabulary decisions for the current gap worklists</title>
+</head>
+<body>
+<main>
+<h2 id="vocabulary-for-current-gaps-s2-summary">One decision per distinct missing concept</h2>
+<p id="vocabulary-for-current-gaps-s2-counts">
+The record holds <strong>130 decisions</strong> over 128 distinct concepts. Its inputs are the 118 vocabulary-disposition draw gaps and the 132 genuine rows of imas-codex's vocabulary-gap worklist; each draw path and each worklist row is cited exactly once. Outcomes: 25 reuse, 45 add, 46 reject and 14 needing a grammar slot. Two further rows are not counts of a worklist: the pellet-injector angle ruling and the planted negative control.
+</p>
+<p id="vocabulary-for-current-gaps-s2-record">
+The canonical record is <code>docs/evidence/vocabulary-for-current-gaps/decisions.json</code>. This page summarises it; where the two differ, the JSON is authoritative.
+</p>
+<h2 id="vocabulary-for-current-gaps-s2-inputs">Inputs, pinned by digest</h2>
+<table id="vocabulary-for-current-gaps-s2-inputs-table">
+<caption>Each input's digest is recomputed when the record is built; the worklist and its example paths are pinned by a digest over sorted segment:token lines and by the digest of the extracted example set.</caption>
+<thead><tr><th>input</th><th>digest</th><th>role</th></tr></thead><tbody>
+<tr><td><code>s21_batch</code></td><td><code>9c5fef4f6a5d53a2…</code></td><td>seeded draw of DD paths and base dispositions</td></tr>
+<tr><td><code>s21_replay</code></td><td><code>406d589ef03f86f1…</code></td><td>replay dispositions overlaid on the draw</td></tr>
+<tr><td><code>s21_repair</code></td><td><code>00da8e6445da678b…</code></td><td>repair dispositions overlaid on the draw</td></tr>
+<tr><td><code>s21_reask</code></td><td><code>ce19207fbcaab44e…</code></td><td>re-ask dispositions overlaid on the draw</td></tr>
+<tr><td><code>coverage_record</code></td><td><code>dff021bc0edfb103…</code></td><td>draw coverage record; named and vocabulary counts</td></tr>
+<tr><td><code>blocked_repairs</code></td><td><code>b3f89c86c06719ba…</code></td><td>repair rows; the one blocked spelling is the pellet-injector angle</td></tr>
+<tr><td><code>prior_adjudication</code></td><td><code>2ca2bc36f92d114a…</code></td><td>prior editorial decisions used as the graph-row basis</td></tr>
+<tr><td><code>vocabgap_genuine</code></td><td><code>b18c7e9581f43e10…</code></td><td>imas-codex vocabulary-gap worklist; one decision per distinct concept</td></tr>
+<tr><td><code>vocabgap_dd_examples</code></td><td><code>505516e52133723a…</code></td><td>up to three example DD paths with their own documentation, per gap token</td></tr>
+</tbody></table>
+<h2 id="vocabulary-for-current-gaps-s2-outcomes">Outcomes by origin</h2>
+<figure id="vocabulary-for-current-gaps-s2-figure">
+<img src="/imas-standard-names/figures/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s2/decisions-by-outcome.svg" width="1400" height="560" alt="Stacked bars of decision counts for draw-gap concepts and vocabulary worklist concepts">
+<figcaption>Decision counts for the two worklists. Reuse is largest among the worklist rows, while the draw gaps are dominated by additions. The pellet ruling and the planted control are excluded from the bars.</figcaption>
+</figure>
+<h2 id="vocabulary-for-current-gaps-s2-add">Additions</h2>
+<p id="vocabulary-for-current-gaps-s2-add-note">Each row names the segment, the token, a one-sentence definition and one canonical example. Every add row also records the tokens that were checked and why none serves; that argument is in the JSON and is not repeated here.</p>
+<table id="vocabulary-for-current-gaps-s2-add-table">
+<caption>Proposed vocabulary. Adding a token is a separate grammar work item; this record decides only that a token is needed and what it means.</caption>
+<thead><tr><th>segment</th><th>token</th><th>definition</th><th>example</th></tr></thead><tbody>
+<tr><td><code>device</code></td><td><code>beamlet</code></td><td>Elementary beam component of an NBI beamlet group.</td><td><code>radius_of_beamlet</code></td></tr>
+<tr><td><code>geometry_carrier</code></td><td><code>first_grid_coordinate</code></td><td>Coordinate values along the first ordinal axis of a computational grid.</td><td><code>first_grid_coordinate</code></td></tr>
+<tr><td><code>geometry_carrier</code></td><td><code>normalized_volume_coordinate</code></td><td>Radial coordinate equal to the square root of the enclosed volume normalised to the boundary-enclosed volume.</td><td><code>normalized_volume_coordinate</code></td></tr>
+<tr><td><code>geometry_carrier</code></td><td><code>second_grid_coordinate</code></td><td>Coordinate values along the second ordinal axis of a computational grid.</td><td><code>second_grid_coordinate</code></td></tr>
+<tr><td><code>locus</code></td><td><code>annulus_centreline</code></td><td>Centreline of an annular shell, the locus midway between its inner and outer surfaces.</td><td><code>radial_coordinate_of_annulus_centreline</code></td></tr>
+<tr><td><code>locus</code></td><td><code>arc_of_circle_start</code></td><td>Start point of one arc in an arc-of-circle geometry representation.</td><td><code>radial_coordinate_of_arc_of_circle_start</code></td></tr>
+<tr><td><code>locus</code></td><td><code>contour_node</code></td><td>Node of a contour tree built from level sets of a scalar field.</td><td><code>vertical_coordinate_of_contour_node</code></td></tr>
+<tr><td><code>locus</code></td><td><code>fibre_image</code></td><td>Image of an optical fibre formed on a spectrometer focal plane.</td><td><code>radius_of_fibre_image</code></td></tr>
+<tr><td><code>locus</code></td><td><code>field_line_start</code></td><td>Starting point of a traced magnetic field line.</td><td><code>radial_coordinate_of_field_line_start</code></td></tr>
+<tr><td><code>locus</code></td><td><code>flux_limiter</code></td><td>Tabulation grid on which a transport-model flux-limiter coefficient is defined.</td><td><code>radial_coordinate_of_flux_limiter</code></td></tr>
+<tr><td><code>locus</code></td><td><code>levelset</code></td><td>A level-set contour of a scalar field.</td><td><code>vertical_coordinate_of_levelset</code></td></tr>
+<tr><td><code>locus</code></td><td><code>marker_particle</code></td><td>A Monte Carlo marker particle whose phase-space position is stored by a distribution source.</td><td><code>position_of_marker_particle</code></td></tr>
+<tr><td><code>locus</code></td><td><code>oblique_reference_point</code></td><td>Reference point of an oblique geometry representation.</td><td><code>position_of_oblique_reference_point</code></td></tr>
+<tr><td><code>locus</code></td><td><code>orbit</code></td><td>Path traced by a particle marker through phase space.</td><td><code>time_along_orbit</code></td></tr>
+<tr><td><code>locus</code></td><td><code>sphere_center</code></td><td>Centre of the sphere that defines a mirror surface.</td><td><code>vertical_coordinate_of_sphere_center</code></td></tr>
+<tr><td><code>locus</code></td><td><code>thick_line_endpoint</code></td><td>One of the two end points of a thick-line representation of a conductor cross-section.</td><td><code>radial_coordinate_of_thick_line_endpoint</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>flux_expansion</code></td><td>Ratio of magnetic flux density between two nearby points on a divertor target.</td><td><code>flux_expansion</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>greens_function</code></td><td>Unit-impulse transfer kernel of a detector response to a specified event type.</td><td><code>greens_function_of_neutron_detector</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>humidity</code></td><td>Mass concentration of water vapour in air.</td><td><code>humidity</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>latency</code></td><td>Delay between a command and the start of the actuator response.</td><td><code>latency</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>metric_coefficient</code></td><td>Component of the metric tensor of a coordinate system.</td><td><code>ratio_of_metric_coefficient_to_square_of_magnetic_field_magnitude</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>readout_time</code></td><td>Duration required to read out the charge accumulated on a detector array after an exposure.</td><td><code>readout_time</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>ripple_amplitude</code></td><td>Amplitude of the non-axisymmetric magnetic-field ripple.</td><td><code>ripple_amplitude</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>sublimation_energy</code></td><td>Energy required to sublimate one particle of a species.</td><td><code>sublimation_energy</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>threshold_fraction</code></td><td>Fraction of a pre-disruptive reference value at which a decay time is evaluated.</td><td><code>threshold_fraction</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>time_step</code></td><td>Interval between successive stored simulation steps.</td><td><code>time_step</code></td></tr>
+<tr><td><code>physical_base</code></td><td><code>volume_element</code></td><td>Elementary volume of one cell of a computational grid, used for volume-weighted integration.</td><td><code>volume_element</code></td></tr>
+<tr><td><code>process</code></td><td><code>perturbed_electrostatic_potential</code></td><td>Contribution of the perturbed electrostatic potential to a transport flux.</td><td><code>momentum_flux_due_to_perturbed_electrostatic_potential</code></td></tr>
+<tr><td><code>process</code></td><td><code>plasma_current</code></td><td>Attribution of a pressure contribution to the plasma current.</td><td><code>plasma_pressure_due_to_plasma_current</code></td></tr>
+<tr><td><code>process</code></td><td><code>scattering</code></td><td>Attribution of a transport or loss term to scattering.</td><td><code>heat_flux_due_to_scattering</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>electric</code></td><td>Attribution to power carried as electrical energy.</td><td><code>electric_power</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>energy_multiplication</code></td><td>Attribution to the ratio of fusion energy to input energy.</td><td><code>energy_multiplication_factor</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>fluid</code></td><td>Attribution to a model fluid species group.</td><td><code>fluid_count</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>geometric</code></td><td>Attribution to a geometric factor of the owning object.</td><td><code>geometric_factor_of_flux_loop</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>grad_shafranov</code></td><td>Attribution to the Grad-Shafranov equilibrium equation.</td><td><code>grad_shafranov_residual</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>loss</code></td><td>Attribution to power lost from a system.</td><td><code>loss_power</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>maxwell</code></td><td>Attribution to the Maxwell electromagnetic stress.</td><td><code>maxwell_stress</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>numerator</code></td><td>Attribution to the numerator polynomial of a transfer function.</td><td><code>numerator_coefficient_of_filter</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>other_isotope</code></td><td>Attribution to the other isotope of a two-isotope mixture.</td><td><code>ratio_of_neutral_density_to_other_isotope_neutral_density</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>quadrature</code></td><td>Attribution to the quadrature (Q) component of an in-phase/quadrature signal pair.</td><td><code>quadrature_voltage</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>spatial_resolution</code></td><td>Attribution to the spatial resolution of an instrument.</td><td><code>spatial_resolution_width</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>sweep</code></td><td>Attribution to a single frequency sweep of a wave diagnostic.</td><td><code>sweep_duration</code></td></tr>
+<tr><td><code>qualifier</code></td><td><code>zonal</code></td><td>Attribution to the zonal-flow (ky = 0) spectral component.</td><td><code>zonal_electrostatic_potential</code></td></tr>
+<tr><td><code>subject</code></td><td><code>atom</code></td><td>An atom of a chemical element.</td><td><code>atom_count</code></td></tr>
+<tr><td><code>subject</code></td><td><code>photon</code></td><td>A photon of the measured radiation field.</td><td><code>photon_count</code></td></tr>
+</tbody></table>
+<h2 id="vocabulary-for-current-gaps-s2-reuse">Reuses</h2>
+<p id="vocabulary-for-current-gaps-s2-reuse-note">Every name below was re-parsed with <code>parse(name, strict=True)</code> when the record was built and again by the independent check.</p>
+<table id="vocabulary-for-current-gaps-s2-reuse-table">
+<thead><tr><th>concept</th><th>existing tokens</th><th>name</th></tr></thead><tbody>
+<tr><td>horizontal pixel count of a detector</td><td>component horizontal; physical_base count; locus detector_pressure</td><td><code>horizontal_count_of_detector_pixel</code></td></tr>
+<tr><td>radius of the entrance aperture of an IR camera fibre bundle</td><td>physical_base radius; locus fibre_bundle</td><td><code>radius_of_fibre_bundle</code></td></tr>
+<tr><td>normalised velocity-space moment of a perturbed distribution</td><td>operator normalized; operator moment; physical_base distribution</td><td><code>normalized_distribution_moment</code></td></tr>
+<tr><td>toroidal component of the perturbed magnetic vector potential</td><td>component toroidal; operator perturbed; physical_base magnetic_vector_potential</td><td><code>toroidal_perturbed_magnetic_vector_potential</code></td></tr>
+<tr><td>normalised poloidal flux coordinate at a measurement location</td><td>geometry_carrier normalized_poloidal_magnetic_flux; physical_base coordinate</td><td><code>normalized_poloidal_flux_coordinate</code></td></tr>
+<tr><td>total ion energy</td><td>aggregation total; subject ion; physical_base energy</td><td><code>total_ion_energy</code></td></tr>
+<tr><td>toroidal angle of a fibre-bundle centre</td><td>geometry_carrier toroidal_angle; locus fibre_bundle</td><td><code>toroidal_angle_of_fibre_bundle</code></td></tr>
+<tr><td>centre of a rectangular geometry</td><td>locus rectangle_center</td><td><code>position_of_rectangle_center</code></td></tr>
+<tr><td>centre of an annular geometry</td><td>locus annulus_center</td><td><code>position_of_annulus_center</code></td></tr>
+<tr><td>position of a detector</td><td>locus detector; device/object detector</td><td><code>position_of_detector</code></td></tr>
+<tr><td>heat flux</td><td>qualifier heat; physical_base flux</td><td><code>heat_flux</code></td></tr>
+<tr><td>strain tensor</td><td>physical_base strain</td><td><code>strain</code></td></tr>
+<tr><td>spectral intensity</td><td>qualifier spectral; physical_base intensity</td><td><code>spectral_intensity</code></td></tr>
+<tr><td>product of vacuum toroidal magnetic field and major radius</td><td>binary operator product; physical_base toroidal_vacuum_magnetic_field; physical_base major_radius</td><td><code>product_of_toroidal_vacuum_magnetic_field_and_major_radius</code></td></tr>
+<tr><td>current over magnetic field</td><td>binary operator ratio; physical_base current; physical_base magnetic_field_magnitude</td><td><code>ratio_of_current_to_magnetic_field_magnitude</code></td></tr>
+<tr><td>radial pressure gradient squared over magnetic field squared</td><td>operator radial_derivative; operator square; binary operator ratio; physical_base magnetic_field_magnitude</td><td><code>ratio_of_square_of_radial_derivative_of_pressure_to_square_of_magnetic_field_magnitude</code></td></tr>
+<tr><td>rate of change of area with respect to poloidal magnetic flux</td><td>indexed derivative operator</td><td><code>derivative_of_area_with_respect_to_poloidal_magnetic_flux_coordinate</code></td></tr>
+<tr><td>rate of change of pressure with respect to poloidal magnetic flux</td><td>indexed derivative operator</td><td><code>derivative_of_pressure_with_respect_to_poloidal_magnetic_flux_coordinate</code></td></tr>
+<tr><td>rate of change of volume with respect to poloidal magnetic flux</td><td>indexed derivative operator</td><td><code>derivative_of_volume_with_respect_to_poloidal_magnetic_flux_coordinate</code></td></tr>
+<tr><td>line-integrated electron density</td><td>physical_base line_integrated_density</td><td><code>line_integrated_density</code></td></tr>
+<tr><td>distance between the inner and outer separatrix</td><td>physical_base inner_outer_separatrix_distance</td><td><code>inner_outer_separatrix_distance</code></td></tr>
+<tr><td>confinement enhancement factor H98</td><td>physical_base confinement_enhancement_factor</td><td><code>confinement_enhancement_factor</code></td></tr>
+<tr><td>normalised toroidal beta used in MHD</td><td>physical_base normalized_toroidal_beta</td><td><code>normalized_toroidal_beta</code></td></tr>
+<tr><td>poloidal magnetic flux potential</td><td>physical_base poloidal_magnetic_flux</td><td><code>poloidal_magnetic_flux</code></td></tr>
+<tr><td>electron temperature (negative control)</td><td>subject electron; physical_base temperature</td><td><code>electron_temperature</code></td></tr>
+</tbody></table>
+<h2 id="vocabulary-for-current-gaps-s2-slots">Concepts that need a grammar slot</h2>
+<p id="vocabulary-for-current-gaps-s2-slots-note">These are listed for a separate grammar plan. No token is added here, because no single token expresses them.</p>
+<table id="vocabulary-for-current-gaps-s2-slots-table">
+<thead><tr><th>concept</th><th>what is missing</th></tr></thead><tbody>
+<tr><td>separation between sub-collimators of a bolometer camera channel</td><td>The quantity is a thickness between two named sub-features of one assembly. Expressing it needs a multi-locus separation form (distance between feature A and feature B); no single token can state the pair, and the sub-collimator locus itself is not registered.</td></tr>
+<tr><td>dimension coordinate of a detector-local emission grid</td><td>The owning carrier is a detector-local emission grid used by a geometry matrix. Ordinal grid-axis carriers can express the axis but no emission-grid locus exists, and the axis meaning (dimensionless sampling index) is fixed by the sibling geometry matrix. A discretization-frame carrier is required, not a token.</td></tr>
+<tr><td>radial coordinate of interpolation knots of a detector geometry matrix</td><td>The coordinates belong to a set of interpolation knots, not to the detector outline or a line of sight. No locus exists for an interpolation-knot carrier; collapsing to the detector would erase the carrier.</td></tr>
+<tr><td>dimension-dependent measure of a GGD grid object</td><td>The measure is length, area or volume according to the object&#x27;s dimensionality, and it belongs to a GGD object. Physical bases are dimension-fixed, and no GGD object locus exists; both a dimension-polymorphic measure and an object owner are missing grammar forms.</td></tr>
+<tr><td>mixed weighted velocity-space moment of a perturbed particle distribution</td><td>The moment operator exists, but the v_parallel*v_perp^2 weighting that distinguishes this moment from its density, heat-flux, current and temperature siblings has no qualifier or operator form. A weighted velocity-space moment needs a grammar slot.</td></tr>
+<tr><td>relative reconstruction error against a synthetic reference</td><td>The quantity is (reconstructed - reference)/reference for a named profile or integrated power. The ratio operator needs operands, but the provenance words reconstructed/reference/input are not nameable operands, and one channel (DD vs DT) is a further axis. A normalized-reconstruction-error form is missing.</td></tr>
+<tr><td>radial decay length of a physical quantity</td><td>`decay_length` is a registered base, but it cannot take a physical-quantity operand; a compound ion_temperature qualifier would subsume a subject and a base. A derived-quantity operand slot is required.</td></tr>
+<tr><td>path-length variation</td><td>path_length is a geometry carrier, not a physical base, so the variation operator cannot take it; no composed name parses. A variation-of-a-length form is missing.</td></tr>
+<tr><td>detector emission-grid locus</td><td>The DD path is the r coordinate of a detector emission grid. A detector-local sampling grid is a discretization frame, and the grammar has no carrier for one; the axis and grid are set by the sibling geometry matrix.</td></tr>
+<tr><td>discretization-frame grid position</td><td>These tokens name the sampling frame on which an array is tabulated (a GGD subset, a grid, a profile grid). The grammar has no discretization-frame carrier, and the frame&#x27;s axes are set by sibling metadata; a grammar slot for a tabulation grid is required.</td></tr>
+<tr><td>position of the peak heating power deposition</td><td>The quantity is the position of the extremum of a named power-density field. The maximum operator exists but cannot form a position operand, and no argmax-locus form exists.</td></tr>
+<tr><td>conversion coefficient between phase and line-integrated density</td><td>The quantity converts between two named observables (phase and line-integrated density). The binary ratio and coefficient forms cannot name the transformation&#x27;s source and target quantities, so a conversion-coefficient slot is required.</td></tr>
+<tr><td>distribution function derivative product</td><td>The leaf is a product of a distribution function and its derivative with respect to poloidal flux. The derivative operator exists but the product operand and the held-constant flux derivative have no grammar form.</td></tr>
+<tr><td>half-opening angle of the pellet-injector shatter cone in the minor-axis plane</td><td>major_axis and minor_axis exist in no form the angle base can take: they are only unit-vector geometry carriers. The angle base takes the geometric qualifier minor or major (inner/outer), which would misstate the concept, and no half_opening_angle base exists. The concept needs an axis-plane-qualified opening-angle slot.</td></tr>
+</tbody></table>
+<h2 id="vocabulary-for-current-gaps-s2-rejects">Rejections</h2>
+<p id="vocabulary-for-current-gaps-s2-rejects-note">Each rejection carries one of two reasons: the concept is not a physical quantity, or a spelling for it already exists. The detail for each row is in the JSON.</p>
+<table id="vocabulary-for-current-gaps-s2-rejects-table">
+<thead><tr><th>concept</th><th>reason</th></tr></thead><tbody>
+<tr><td>coordinate specification of a pellet ablation-cloud grid</td><td>not a physical quantity</td></tr>
+<tr><td>value of a selected statistical summary</td><td>not a physical quantity</td></tr>
+<tr><td>amplitude multiplier of a linear MHD eigenfunction</td><td>not a physical quantity</td></tr>
+<tr><td>proportional gain of a power-supply current limiter</td><td>not a physical quantity</td></tr>
+<tr><td>bin edges of a probability distribution</td><td>not a physical quantity</td></tr>
+<tr><td>amplitude of an oscillating line-of-sight position parameter</td><td>not a physical quantity</td></tr>
+<tr><td>mtanh alpha shape parameter of a pedestal fit</td><td>not a physical quantity</td></tr>
+<tr><td>indeterminate numerical-solver placeholders</td><td>not a physical quantity</td></tr>
+<tr><td>BRDF model coefficients of a wall surface</td><td>not a physical quantity</td></tr>
+<tr><td>histogram bin boundary</td><td>not a physical quantity</td></tr>
+<tr><td>bounds of a line-of-sight phi error</td><td>not a physical quantity</td></tr>
+<tr><td>selector-encoded grid positions</td><td>not a physical quantity</td></tr>
+<tr><td>sign of the toroidal magnetic field</td><td>not a physical quantity</td></tr>
+<tr><td>current alignment state</td><td>not a physical quantity</td></tr>
+<tr><td>effective helical ripple</td><td>not a physical quantity</td></tr>
+<tr><td>image diameter</td><td>not a physical quantity</td></tr>
+<tr><td>additional power channel</td><td>not a physical quantity</td></tr>
+<tr><td>crushing qualifier</td><td>would duplicate an existing spelling</td></tr>
+<tr><td>beamlet divergence</td><td>not a physical quantity</td></tr>
+<tr><td>exponential decay model</td><td>not a physical quantity</td></tr>
+<tr><td>fibre spelling</td><td>would duplicate an existing spelling</td></tr>
+<tr><td>horizontal qualifier</td><td>would duplicate an existing spelling</td></tr>
+<tr><td>lithium-6 isotope</td><td>would duplicate an existing spelling</td></tr>
+<tr><td>inertial electron response</td><td>not a physical quantity</td></tr>
+<tr><td>internal half width</td><td>not a physical quantity</td></tr>
+<tr><td>low voltage supply</td><td>not a physical quantity</td></tr>
+<tr><td>molecule counting unit</td><td>not a physical quantity</td></tr>
+<tr><td>plateau fit region</td><td>not a physical quantity</td></tr>
+<tr><td>rotation power channel</td><td>not a physical quantity</td></tr>
+<tr><td>beamlet inclination qualifier</td><td>not a physical quantity</td></tr>
+<tr><td>shell sub-object of a pellet</td><td>not a physical quantity</td></tr>
+<tr><td>injection point</td><td>not a physical quantity</td></tr>
+<tr><td>camera dimensions</td><td>not a physical quantity</td></tr>
+<tr><td>empty position token</td><td>not a physical quantity</td></tr>
+<tr><td>gap-scan placeholder token</td><td>not a physical quantity</td></tr>
+<tr><td>electromagnetic super-potential</td><td>not a physical quantity</td></tr>
+<tr><td>diagnostic device storage labels</td><td>not a physical quantity</td></tr>
+<tr><td>plant and supply storage labels</td><td>not a physical quantity</td></tr>
+<tr><td>azimuthal direction qualifier</td><td>would duplicate an existing spelling</td></tr>
+<tr><td>co-injected beam direction</td><td>not a physical quantity</td></tr>
+<tr><td>pellet-injector material qualifiers</td><td>not a physical quantity</td></tr>
+<tr><td>detector image orientation</td><td>not a physical quantity</td></tr>
+<tr><td>mechanical qualifier</td><td>not a physical quantity</td></tr>
+<tr><td>physical storage marker</td><td>not a physical quantity</td></tr>
+<tr><td>relative comparison marker</td><td>not a physical quantity</td></tr>
+<tr><td>open configuration selector</td><td>not a physical quantity</td></tr>
+</tbody></table>
+<h2 id="vocabulary-for-current-gaps-s2-pellet">The pellet-injector angle</h2>
+<p id="vocabulary-for-current-gaps-s2-pellet-source">
+The blocked repair proposed <code>angle_of_pellet_injector</code> for <code>minor_angle_of_pellet_injector</code> at <code>spi/injector/shatter_cone/angle_minor</code>, defined as &ldquo;Half-opening angle of the elliptic fragment-dispersion cone, measured in the plane of the ellipse&#x27;s minor axis.&rdquo;.
+</p>
+<table id="vocabulary-for-current-gaps-s2-pellet-forms">
+<caption>Every form the angle base can take for an axis, and what was found.</caption>
+<thead><tr><th>form</th><th>finding</th></tr></thead><tbody>
+<tr><td><code>major_axis</code></td><td>exists only as the geometry carrier major_axis_unit_vector, a direction vector; no major_axis base or qualifier exists</td></tr>
+<tr><td><code>minor_axis</code></td><td>exists only as the geometry carrier minor_axis_unit_vector, a direction vector; no minor_axis base or qualifier exists</td></tr>
+<tr><td><code>angle_base</code></td><td>angle is a registered physical base; minor_angle_of_pellet_injector parses because minor is the geometric inner qualifier, not a minor-axis plane selector; major_angle_of_pellet_injector parses for the symmetric reason. Neither names the cone half-opening angle.</td></tr>
+<tr><td><code>half_opening_angle</code></td><td>half_opening_angle is not a registered base; half_opening_angle_of_pellet_injector and half_opening_angle_along_minor_axis_of_pellet_injector do not parse</td></tr>
+<tr><td><code>outcome_following</code></td><td>needs a grammar slot: an axis-plane-qualified opening-angle form, listed for a separate grammar plan; no token is added here</td></tr>
+</tbody></table>
+<p id="vocabulary-for-current-gaps-s2-pellet-outcome">Outcome: <code>needs a grammar slot</code>. major_axis and minor_axis exist in no form the angle base can take: they are only unit-vector geometry carriers. The angle base takes the geometric qualifier minor or major (inner/outer), which would misstate the concept, and no half_opening_angle base exists. The concept needs an axis-plane-qualified opening-angle slot.</p>
+<h2 id="vocabulary-for-current-gaps-s2-control">Negative control</h2>
+<p id="vocabulary-for-current-gaps-s2-control-text">
+The planted control is <code>electron_temperature</code>, a concept the grammar already expresses as subject electron + physical_base temperature. It ends <code>reuse</code> with name <code>electron_temperature</code>, which parses. Had the procedure classified it as an addition or a rejection, the record would be reporting decisions the grammar does not support.
+</p>
+<h2 id="vocabulary-for-current-gaps-s2-check">Check that could have failed</h2>
+<p id="vocabulary-for-current-gaps-s2-check-text">The check below is independent of the build script: it re-reads the committed JSON, recomputes coverage against both worklists, re-parses every reuse name and confirms the pellet and control rows. It was run with <code>python -I check_decisions.py</code> against the worktree interpreter.</p>
+<pre id="vocabulary-for-current-gaps-s2-check-log">
+schema vocabulary-decisions/1
+decisions 130
+counts {&quot;by_outcome&quot;: {&quot;add&quot;: 45, &quot;needs a grammar slot&quot;: 14, &quot;reject&quot;: 46, &quot;reuse&quot;: 25}, &quot;decisions_total&quot;: 130, &quot;distinct_concepts&quot;: 128, &quot;distinct_draw_concepts&quot;: 51, &quot;distinct_vocabgap_concepts&quot;: 77, &quot;draw_paths&quot;: 118, &quot;negative_controls&quot;: 1, &quot;vocabgap_genuine_rows&quot;: 132}
+inputs pinned 9
+draw paths covered 118 unique 118 expected 118
+worklist rows covered 132 unique 132 expected 132
+reuse names parse strictly 25
+add rows complete 45
+reject rows have a permitted reason 46
+grammar-slot rows complete 14
+pellet row needs a grammar slot | spi/injector/shatter_cone/angle_minor
+negative control electron_temperature -&gt; reuse
+ALL CHECKS PASSED
+
+</pre>
+</main>
+</body>
+</html>

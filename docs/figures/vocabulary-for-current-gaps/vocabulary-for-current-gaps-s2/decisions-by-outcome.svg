@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-label="Decision outcomes by worklist origin">
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#1a1a1a}.lbl{font-size:16px}.tick{font-size:14px}.leg{font-size:14px}</style>
+<rect width="1400" height="560" fill="#ffffff"/>
+<rect x="330" y="72" width="18" height="18" rx="2" fill="#2e8b57"/>
+<text class="leg" x="356" y="87">reuse</text>
+<rect x="420" y="72" width="18" height="18" rx="2" fill="#2f6fb0"/>
+<text class="leg" x="446" y="87">add</text>
+<rect x="494" y="72" width="18" height="18" rx="2" fill="#7b5ea7"/>
+<text class="leg" x="520" y="87">needs a grammar slot</text>
+<rect x="704" y="72" width="18" height="18" rx="2" fill="#929292"/>
+<text class="leg" x="730" y="87">reject</text>
+<text class="lbl" x="312" y="252.0" text-anchor="end">draw-gap concepts</text>
+<rect x="330.0" y="215" width="88.2" height="62" fill="#2e8b57"/>
+<text class="tick" x="374.1" y="251.0" text-anchor="middle">7</text>
+<rect x="418.2" y="215" width="352.7" height="62" fill="#2f6fb0"/>
+<text class="tick" x="594.5" y="251.0" text-anchor="middle">28</text>
+<rect x="770.9" y="215" width="88.2" height="62" fill="#7b5ea7"/>
+<text class="tick" x="815.0" y="251.0" text-anchor="middle">7</text>
+<rect x="859.1" y="215" width="113.4" height="62" fill="#929292"/>
+<text class="tick" x="915.8" y="251.0" text-anchor="middle">9</text>
+<text class="tick" x="982.5" y="251.0">51</text>
+<text class="lbl" x="312" y="372.0" text-anchor="end">vocabulary-worklist concepts</text>
+<rect x="330.0" y="335" width="214.2" height="62" fill="#2e8b57"/>
+<text class="tick" x="437.1" y="371.0" text-anchor="middle">17</text>
+<rect x="544.2" y="335" width="214.2" height="62" fill="#2f6fb0"/>
+<text class="tick" x="651.2" y="371.0" text-anchor="middle">17</text>
+<rect x="758.3" y="335" width="75.6" height="62" fill="#7b5ea7"/>
+<text class="tick" x="796.1" y="371.0" text-anchor="middle">6</text>
+<rect x="833.9" y="335" width="466.1" height="62" fill="#929292"/>
+<text class="tick" x="1066.9" y="371.0" text-anchor="middle">37</text>
+<text class="tick" x="1310.0" y="371.0">77</text>
+<text class="tick" x="330" y="480">Bars are decision counts; the figure excludes the pellet angle row and the planted control (one each).</text>
+</svg>
