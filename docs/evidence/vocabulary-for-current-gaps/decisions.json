@@ -59,10 +59,42 @@
       "kind": "graph_query",
       "query": "MATCH (v:VocabGap {triage:'genuine'})<-[:HAS_STANDARD_NAME_VOCAB_GAP]-(m) WITH v, collect(CASE WHEN m:IMASNode THEN {kind:'IMASNode', path:m.path, documentation:m.documentation, unit:m.unit, data_type:m.data_type} ELSE {kind:'StandardNameSource', path:m.dd_path, documentation:m.dd_documentation, unit:m.dd_unit, data_type:m.dd_data_type} END)[0..3] AS ex RETURN v.segment AS seg, v.token AS tok, ex",
       "row_count": 94,
+      "path": "~/.config/reckon/crew/runs/r-20261205T201022704840-vocabulary-for-current-gaps-s2/vocabgap_dd_examples.json",
       "sha256": "505516e52133723a4dc152826c82b3e0eeec381fa6c8627ce63cf7311b58b556",
       "role": "up to three example DD paths with their own documentation, per gap token"
     }
   ],
+  "quantity_reject_audit": {
+    "scope": "every reject row whose reason was 'not a physical quantity'",
+    "method": "each row's own DD leaf documentation and unit were re-read; a row was corrected when the leaf documents a measurable quantity rather than a storage label, selector, model coefficient, solver control or binning metadata",
+    "corrected": [
+      {
+        "concept": "beamlet divergence",
+        "was": "reject on quantity grounds",
+        "now": "add the qualifier divergence",
+        "because": "the leaf is a beamlet divergence in radians with a stated beam-density definition"
+      },
+      {
+        "concept": "beamlet inclination qualifier",
+        "was": "reject on quantity grounds",
+        "now": "reuse tilt_angle_of_beamlet_group",
+        "because": "the leaf is an angle between a beamlet centreline and the horizontal plane, which tilt_angle expresses"
+      },
+      {
+        "concept": "internal half width",
+        "was": "reject on quantity grounds",
+        "now": "reuse inner_half_width_of_emissivity_peak",
+        "because": "the leaf is one side's half width of an emissivity peak, and half_width pairs with the inner bound qualifier"
+      },
+      {
+        "concept": "bounds of a line-of-sight phi error",
+        "was": "reject on quantity grounds",
+        "now": "needs a grammar slot",
+        "because": "the leaves are lower and upper angular errors in radians, and the grammar cannot attach an uncertainty to a named quantity"
+      }
+    ],
+    "left_rejected": "the remaining quantity-ground rejections are storage labels, selectors, fit or solver parameters, model coefficients and binning metadata; none documents a measurable quantity of its own"
+  },
   "counts": {
     "draw_paths": 118,
     "distinct_draw_concepts": 51,
@@ -71,10 +103,10 @@
     "distinct_concepts": 128,
     "decisions_total": 130,
     "by_outcome": {
-      "reuse": 25,
-      "add": 45,
-      "reject": 46,
-      "needs a grammar slot": 14
+      "reuse": 27,
+      "add": 46,
+      "reject": 42,
+      "needs a grammar slot": 15
     },
     "negative_controls": 1
   },
@@ -262,7 +294,7 @@
       "existing": [
         "component horizontal",
         "physical_base count",
-        "locus detector_pressure"
+        "locus detector_pixel"
       ],
       "name": "horizontal_count_of_detector_pixel",
       "why": "`horizontal` is a registered component, `count` the count base, and `detector_pixel` a registered locus; the composed name parses."
@@ -3170,9 +3202,8 @@
           ]
         }
       ],
-      "outcome": "reject",
-      "reason": "not a physical quantity",
-      "detail": "The three leaves annotate an uncertainty band of a line-of-sight coordinate; they are error-band metadata, not a self-standing observable."
+      "outcome": "needs a grammar slot",
+      "detail": "The leaves are an uncertainty band on the toroidal angle of a line of sight: an index into the error list plus lower and upper errors in radians. An error bound is a real angular quantity, but the grammar has no base or qualifier that states the uncertainty of another named quantity, and no way to attach a lower/upper pair to the quantity it bounds; this needs a slot, not a token."
     },
     {
       "concept": "selector-encoded grid positions",
@@ -3902,9 +3933,19 @@
           ]
         }
       ],
-      "outcome": "reject",
-      "reason": "not a physical quantity",
-      "detail": "divergence names a beamlet-group property whose axis is supplied by the sibling component; the token alone is a modifier, not a self-standing observable."
+      "outcome": "add",
+      "segment": "qualifier",
+      "token": "divergence",
+      "definition": "Angular spread of a beam about its central direction, measured as the e-folding half-angle of the beam density.",
+      "example": "divergence_angle_of_beamlet_group",
+      "tokens_checked": [
+        "angle",
+        "tilt_angle",
+        "pitch_angle",
+        "solid_angle",
+        "second_inclination"
+      ],
+      "why_none_serves": "`angle` names an orientation, not a spread; `tilt_angle`, `pitch_angle` and `second_inclination` each select one orientation of an object or an edge; no registered token denotes the angular spread of a beam about its axis, and `divergence` decomposes into no registered token."
     },
     {
       "concept": "exponential decay model",
@@ -4081,9 +4122,14 @@
           ]
         }
       ],
-      "outcome": "reject",
-      "reason": "not a physical quantity",
-      "detail": "A qualifier selecting an internal half width of an emissivity profile; it names no observable on its own."
+      "outcome": "reuse",
+      "existing": [
+        "physical_base half_width",
+        "locus_qualifier inner",
+        "object emissivity_peak"
+      ],
+      "name": "inner_half_width_of_emissivity_peak",
+      "why": "The DD leaf is the half width of an emissivity peak on the side facing the magnetic axis, in normalised toroidal flux. `half_width` is the registered base for one side of a peaked profile and pairs with a bound qualifier naming that side; `inner` is the registered locus qualifier for the magnetic-axis side; `emissivity_peak` is a registered object. The composed name parses."
     },
     {
       "concept": "low voltage supply",
@@ -4215,9 +4261,13 @@
           ]
         }
       ],
-      "outcome": "reject",
-      "reason": "not a physical quantity",
-      "detail": "A beamlet-angle modifier; the underlying angle quantity carries the observable."
+      "outcome": "reuse",
+      "existing": [
+        "physical_base tilt_angle",
+        "device beamlet_group"
+      ],
+      "name": "tilt_angle_of_beamlet_group",
+      "why": "The DD leaf is the angle between a beamlet centreline and the horizontal plane. `tilt_angle` is the registered base for the angle between a line and a reference plane, and `beamlet_group` is the registered object; the composed name parses."
     },
     {
       "concept": "shell sub-object of a pellet",
@@ -4837,6 +4887,8 @@
         "half_opening_angle": "half_opening_angle is not a registered base; half_opening_angle_of_pellet_injector and half_opening_angle_along_minor_axis_of_pellet_injector do not parse",
         "outcome_following": "needs a grammar slot: an axis-plane-qualified opening-angle form, listed for a separate grammar plan; no token is added here"
       },
+      "slot_missing": "A plane selector for an opening angle: a qualifier that states which plane of an elliptic cross-section an angle is measured in, attaching to a registered half-opening-angle base.",
+      "why_no_composition": "The registered angle bases are angle, tilt_angle, pitch_angle and solid_angle. Each composes with an object or geometric qualifier: angle_of_pellet_injector and minor_angle_of_pellet_injector both parse, but the first names an orientation of the injector and the second uses minor as the geometric inner qualifier, so neither names a cone half-opening angle. major_axis and minor_axis exist only as the geometry carriers major_axis_unit_vector and minor_axis_unit_vector, which are direction vectors and cannot qualify an angle. No registered base carries a half-opening sense: half_opening_angle and opening_angle are absent, and half_opening_angle_of_pellet_injector and half_opening_angle_along_minor_axis_of_pellet_injector do not parse. No composition of an existing angle base with major_axis or minor_axis therefore yields the cone half-opening angle in the minor-axis plane.",
       "detail": "major_axis and minor_axis exist in no form the angle base can take: they are only unit-vector geometry carriers. The angle base takes the geometric qualifier minor or major (inner/outer), which would misstate the concept, and no half_opening_angle base exists. The concept needs an axis-plane-qualified opening-angle slot."
     },
     {

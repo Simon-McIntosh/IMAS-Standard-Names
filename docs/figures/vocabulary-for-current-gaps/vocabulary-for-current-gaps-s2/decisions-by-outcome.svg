@@ -20,14 +20,14 @@
 <text class="tick" x="915.8" y="251.0" text-anchor="middle">9</text>
 <text class="tick" x="982.5" y="251.0">51</text>
 <text class="lbl" x="312" y="372.0" text-anchor="end">vocabulary-worklist concepts</text>
-<rect x="330.0" y="335" width="214.2" height="62" fill="#2e8b57"/>
-<text class="tick" x="437.1" y="371.0" text-anchor="middle">17</text>
-<rect x="544.2" y="335" width="214.2" height="62" fill="#2f6fb0"/>
-<text class="tick" x="651.2" y="371.0" text-anchor="middle">17</text>
-<rect x="758.3" y="335" width="75.6" height="62" fill="#7b5ea7"/>
-<text class="tick" x="796.1" y="371.0" text-anchor="middle">6</text>
-<rect x="833.9" y="335" width="466.1" height="62" fill="#929292"/>
-<text class="tick" x="1066.9" y="371.0" text-anchor="middle">37</text>
+<rect x="330.0" y="335" width="239.4" height="62" fill="#2e8b57"/>
+<text class="tick" x="449.7" y="371.0" text-anchor="middle">19</text>
+<rect x="569.4" y="335" width="226.8" height="62" fill="#2f6fb0"/>
+<text class="tick" x="682.7" y="371.0" text-anchor="middle">18</text>
+<rect x="796.1" y="335" width="88.2" height="62" fill="#7b5ea7"/>
+<text class="tick" x="840.2" y="371.0" text-anchor="middle">7</text>
+<rect x="884.3" y="335" width="415.7" height="62" fill="#929292"/>
+<text class="tick" x="1092.1" y="371.0" text-anchor="middle">33</text>
 <text class="tick" x="1310.0" y="371.0">77</text>
 <text class="tick" x="330" y="480">Bars are decision counts; the figure excludes the pellet angle row and the planted control (one each).</text>
 </svg>
