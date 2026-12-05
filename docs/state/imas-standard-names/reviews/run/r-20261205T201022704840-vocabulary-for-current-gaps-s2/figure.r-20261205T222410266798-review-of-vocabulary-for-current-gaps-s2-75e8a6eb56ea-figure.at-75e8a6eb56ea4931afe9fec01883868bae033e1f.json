@@ -1,0 +1,38 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "completed_at": "2026-12-05T22:31:52.600Z",
+  "dispatched_at": "2026-12-05T22:24:26Z",
+  "findings": [
+    {
+      "file": "docs/figures/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s2/decisions-by-outcome.svg",
+      "line": null,
+      "severity": "blocking",
+      "summary": "The rendered figure has no readable text: the legend's four swatches are unlabelled and neither bar has an axis label, tick label or worklist label. A reader sees only four coloured blocks and two bars of relative length, and cannot map a colour to a decision outcome (reuse, add, ...) or a bar to its worklist, so the figure communicates a proportion with no identity."
+    },
+    {
+      "file": "docs/figures/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s2/decisions-by-outcome.svg",
+      "line": null,
+      "severity": "non-blocking",
+      "summary": "The data is a small count matrix (two worklists across four outcomes) rendered as stacked bars with no numeric values. As a table it would be read exactly; as an unlabelled chart it conveys only that one bar is longer than the other."
+    }
+  ],
+  "project": "imas-standard-names",
+  "review_run_id": "r-20261205T222410266798-review-of-vocabulary-for-current-gaps-s2-75e8a6eb56ea-figure",
+  "reviewed_base_sha": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+  "reviewed_head_sha": "75e8a6eb56ea4931afe9fec01883868bae033e1f",
+  "reviewed_run_id": "r-20261205T201022704840-vocabulary-for-current-gaps-s2",
+  "rubric": "figure",
+  "rubric_items": {
+    "contrast": "not assessable as rendered: no text is drawn anywhere in the image (zero near-black pixels), so there is no text to clear contrast against its background; the missing text is the blocking legibility defect.",
+    "data_ink": "passes: the solid coloured bars carry essentially all the visual weight; no gradients, hatching or decorative fills are present.",
+    "decoration": "passes: white background, no gradient, no background fill and no decorative styling beyond the solid bar rectangles and the four legend swatches.",
+    "label_collision": "no label is clipped, overlapping another, or over the data, because no label is rendered; the absence of labels is recorded under legibility.",
+    "legibility": "fails: the rendered PNG carries no text at all. The legend row shows four colour swatches with no labels, and the two stacked bars have no axis labels, tick labels or row labels, so a reader cannot tell which colour is which decision outcome nor which bar is which worklist.",
+    "table_form": "depicts a two-worklist by four-outcome count matrix, which is naturally a table; the bars show only relative proportions and omit every count, while the page's surrounding tables already carry the numbers."
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-05T22:34:00.935363+00:00",
+  "total": null
+}
