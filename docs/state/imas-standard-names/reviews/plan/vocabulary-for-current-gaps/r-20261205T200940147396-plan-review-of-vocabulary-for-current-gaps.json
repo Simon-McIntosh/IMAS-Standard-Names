@@ -1,0 +1,121 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-05T20:21:20.838Z",
+  "dispatched_at": "2026-12-05T20:09:57Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/.config/reckon/crew/reports/imas-standard-names/plan-review/vocabulary-for-current-gaps/r-20261205T200940147396-plan-review-of-vocabulary-for-current-gaps/plan.html:41",
+      "id": "anchors_resolve-1",
+      "reason": "\u00a72's whole deliverable is a per-path decision record, and its declared input has no resolvable path list, so the node is blocked or must guess a different source at dispatch.",
+      "text": "\u00a72 declares its first input as \"the 118 vocabulary-gap paths in imas-codex's coverage record `docs/evidence/fragments/decision-reading-lifts-sn-quality/nameable-paths-reach-a-name.json`\", but that record is 5,027 bytes of counts (`draw_size` 886, `coverage.vocabulary... vocabulary_gaps` 118, `coverage.dispositions` = {dropped: 490, named: 261, vocabulary: 118, refused: 17}) with no per-path strings, so the cited anchor cannot supply the paths the section delivers a decision for",
+      "type": "anchors_resolve",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/.config/reckon/crew/reports/imas-standard-names/plan-review/vocabulary-for-current-gaps/r-20261205T200940147396-plan-review-of-vocabulary-for-current-gaps/plan.html:43",
+      "id": "reasoning-1",
+      "reason": "the third of \u00a72's three sources selects nothing until the plan names the actual disposition (`add`) or category (`absent`), and a node would otherwise silently work from two sources.",
+      "text": "\u00a72's third input is \"the `VocabGap` graph rows triaged `genuine`\", but imas-codex defines no such value: `VocabGapDisposition` is `add`/`fold`/`reject` (`iter_codex/graph/models.py:803-815`) and the gap observation categories are `absent`, `decomposable`, `ambiguous_known_token`, `wrong_slot_placement`, `false_positive`, `invalid_segment`, `open_segment`, `reuse`, `rule_violation` (`iter_codex/standard_names/segments.py:569-628`), so a node searching for genuine-triaged rows finds none",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/.config/reckon/crew/reports/imas-standard-names/plan-review/vocabulary-for-current-gaps/r-20261205T200940147396-plan-review-of-vocabulary-for-current-gaps/plan.html:34",
+      "id": "reasoning-2",
+      "reason": "the figure is contextual prose inherited from imas-codex \u00a721/\u00a724 and no node's input, measure or negative control turns on one path.",
+      "text": "\u00a71 states \u00a721 \"drew\" nothing else; sentence reads \"\u00a721 drew 885 unnamed DD 4.1.1 paths\", while the cited record's `draw_size` is 886 (and its own `coverage.drawn` is 886), so the prose count is one short of the record it cites",
+      "type": "reasoning",
+      "would_change": false
+    }
+  ],
+  "plan_commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+  "plan_fingerprint": "252c1d0fed3a5a691b87ecb9e2b8a2b2965655d2d06182cfdb684288cd231efb",
+  "plan_slug": "vocabulary-for-current-gaps",
+  "plan_version": 2,
+  "project": "imas-standard-names",
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+      "commit_basis": "edit",
+      "finding": "anchors_resolve-1",
+      "note": "\u00a72 now reads the 118 gap paths from the s21 run's compose and re-ask receipts (absolute path named), checked against the coverage record's count of 118 (v3).",
+      "reason": "",
+      "when": "2026-12-05T20:25:08.259103+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "The value is stored data, not a code enum: a live query on 2026-12-05 returned 132 VocabGap rows whose triage property reads genuine (beside retired_stale 250, composable 87, rule_violation 49, reuse 10). \u00a72 now says it selects on the stored triage property and gives the count (v3).",
+      "reason": "",
+      "when": "2026-12-05T20:25:09.866978+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+      "commit_basis": "edit",
+      "finding": "reasoning-2",
+      "note": "\u00a71 now reads 885 unnamed paths plus one planted control, matching the record's draw of 886 (v3).",
+      "reason": "",
+      "when": "2026-12-05T20:25:11.503342+00:00"
+    }
+  ],
+  "responses": {
+    "anchors_resolve-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+      "commit_basis": "edit",
+      "note": "\u00a72 now reads the 118 gap paths from the s21 run's compose and re-ask receipts (absolute path named), checked against the coverage record's count of 118 (v3).",
+      "reason": "",
+      "when": "2026-12-05T20:25:08.259103+00:00"
+    },
+    "reasoning-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+      "commit_basis": "edit",
+      "note": "The value is stored data, not a code enum: a live query on 2026-12-05 returned 132 VocabGap rows whose triage property reads genuine (beside retired_stale 250, composable 87, rule_violation 49, reuse 10). \u00a72 now says it selects on the stored triage property and gives the count (v3).",
+      "reason": "",
+      "when": "2026-12-05T20:25:09.866978+00:00"
+    },
+    "reasoning-2": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+      "commit_basis": "edit",
+      "note": "\u00a71 now reads 885 unnamed paths plus one planted control, matching the record's draw of 886 (v3).",
+      "reason": "",
+      "when": "2026-12-05T20:25:11.503342+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/.config/reckon/crew/reviews/imas-standard-names/plan-vocabulary-for-current-gaps.v2.json",
+  "review_run_id": "r-20261205T200940147396-plan-review-of-vocabulary-for-current-gaps",
+  "reviewed_blob_sha": "187798fd3f6828fdd3e45a3426eed30e06abaf9e",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "a finding \u2014 the plan's \u00a72 first source cites `nameable-paths-reach-a-name.json` for \"the 118 vocabulary-gap paths\", and that file exists but carries counts only, no paths.",
+    "done_when": "pass \u2014 each of \u00a72/\u00a73/\u00a74 carries a stated negative control that can fail (planted `electron_temperature` row must decide reuse; removing an added token must fail its round-trip test; the named-token test must fail on every added token against the previous candidate, with the enumerating test explicitly excluded).",
+    "evidence_paths": "pass \u2014 the decision record is a committed repository path (`docs/evidence/vocabulary-for-current-gaps/decisions.json`) and the release evidence attaches to the tag; no gate log is placed in a scratchpad or node-local path.",
+    "naming": "pass \u2014 no plan label, stage name, ticket number or version tag reaches code or a symbol; the release tag `v0.12.0rc3` appears only as a plan-document anchor.",
+    "reasoning": "a finding \u2014 the \u00a72 third source names a triage value (`genuine`) that the cited system does not define. The other two checks hold: the 118-of-885 root cause matches \u00a721/\u00a725's own text, the endpoints are checkable, and no section prescribes a code path, step sequence, formula or function.",
+    "single_goal": "pass \u2014 \u00a72 delivers one decision record, \u00a73 one grammar addition, \u00a74 one tagged release; \u00a74's handoff is its downstream consequence, not a second deliverable.",
+    "wiring": "pass \u2014 `plan-section-depends-on` declares s3\u2190s2 and s4\u2190s3, both sections exist in the snapshot, `plan-after` names the existing `dd-gap-vocabulary` plan, and `plan-blocks` names `imas-codex:decision-reading-lifts-sn-quality`, whose \u00a725 consumes this plan's \u00a74."
+  },
+  "section_digests": {
+    "_document": "b093a6aae3bb87bb08d0d1057dbafb400ec99fec959717f057fff8e2669a51d4",
+    "s1": "ae850a3746e1c7b7dfcdc1737f68276d0e4441984c6ee04f3893a2b4cc0bc02b",
+    "s2": "d1a504c422c39ab76c54ea5cc35f80d6f9c9ed83b8d686009d4845042f488f74",
+    "s3": "2e9f5c7ef658f9adaaa9e8ebcbd6b22208d5116885ebbfdea0ebb4b70ebde0aa",
+    "s4": "7fc8ead73368866cff2f6314c89685173b8e6d1397cf93721a1da8adce86a036"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-05T20:22:27.218662+00:00",
+  "total": null
+}
