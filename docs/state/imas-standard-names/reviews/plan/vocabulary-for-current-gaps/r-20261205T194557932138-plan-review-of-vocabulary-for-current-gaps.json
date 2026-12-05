@@ -41,7 +41,30 @@
   "plan_slug": "vocabulary-for-current-gaps",
   "plan_version": 1,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "finding": "thin_wrapper-1",
+      "note": "\u00a72's record is now a decision record that takes imas-codex's vocabulary-gap worklist as input pinned by sha256 and holds only the reuse/add/reject/needs-a-slot decisions, not a restatement.",
+      "reason": "",
+      "when": "2026-12-05T20:07:14.981133+00:00"
+    }
+  ],
+  "responses": {
+    "thin_wrapper-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "note": "\u00a72's record is now a decision record that takes imas-codex's vocabulary-gap worklist as input pinned by sha256 and holds only the reuse/add/reject/needs-a-slot decisions, not a restatement.",
+      "reason": "",
+      "when": "2026-12-05T20:07:14.981133+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/vocabulary-for-current-gaps/r-20261205T194557932138-plan-review-of-vocabulary-for-current-gaps.json",
   "review_run_id": "r-20261205T194557932138-plan-review-of-vocabulary-for-current-gaps",
   "reviewed_blob_sha": "1d6d93b479e85956276787d6dfb84680eb706a5d",
   "rubric": "design",
