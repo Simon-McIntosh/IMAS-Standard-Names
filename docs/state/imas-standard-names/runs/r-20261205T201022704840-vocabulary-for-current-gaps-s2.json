@@ -93,6 +93,25 @@
     "reason": "corrective-run:resume",
     "verdict": "exempt"
   },
+  "integrated_gate_check": {
+    "base_verdict": "passed",
+    "exit_status": 0,
+    "failure_ids": [],
+    "finding": null,
+    "gate_command": "/home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -I -m pytest -q -p no:cacheprovider tests/grammar/test_vocabulary_decision_record.py",
+    "integrated_revision": "5caecc9b39a30a3b01f6ec39121c9700bffabc4e",
+    "integrated_verdict": "passed",
+    "log_path": "/home/ITER/mcintos/.config/reckon/crew/archive/runs/r-20261205T201022704840-vocabulary-for-current-gaps-s2/review-landing/gate-5caecc9b39a30a3b01f6ec39121c9700bffabc4e.log",
+    "measure_partition": "all_debug",
+    "ok": true,
+    "ran": true,
+    "reason": "",
+    "replayed_command": "sh -c './.venv/bin/python -I -m pytest -q -p no:cacheprovider tests/grammar/test_vocabulary_decision_record.py'",
+    "timed_out": false,
+    "worktree_roots_rewritten": [
+      "/home/ITER/mcintos/Code/imas-standard-names"
+    ]
+  },
   "lane": "clive",
   "lane_advisory": {
     "backend": "clive",
