@@ -205,21 +205,14 @@ The blocked repair proposed <code>angle_of_pellet_injector</code> for <code>mino
 The planted control is <code>electron_temperature</code>, a concept the grammar already expresses as subject electron + physical_base temperature. It ends <code>reuse</code> with name <code>electron_temperature</code>, which parses. Had the procedure classified it as an addition or a rejection, the record would be reporting decisions the grammar does not support.
 </p>
 <h2 id="vocabulary-for-current-gaps-s2-check">Check that could have failed</h2>
-<p id="vocabulary-for-current-gaps-s2-check-text">The check below is independent of the build script: it re-reads the committed JSON, recomputes coverage against both worklists, re-parses every reuse name and confirms the pellet and control rows. It was run with <code>python -I check_decisions.py</code> against the worktree interpreter.</p>
+<p id="vocabulary-for-current-gaps-s2-check-text">The check below is independent of the build script: it re-reads the committed JSON, recomputes coverage against both worklists, re-parses every reuse name and confirms the pellet and control rows. Run against revision <code>901f36d2a390ee4570464365de42216065582f0a</code>, the gate reported <code>10 passed in 2.60s</code>. It was run with <code>python -I -m pytest -q test_decisions_record.py</code> against the worktree interpreter, and its full output follows.</p>
 <pre id="vocabulary-for-current-gaps-s2-check-log">
-schema vocabulary-decisions/1
-decisions 130
-counts {&quot;by_outcome&quot;: {&quot;add&quot;: 45, &quot;needs a grammar slot&quot;: 14, &quot;reject&quot;: 46, &quot;reuse&quot;: 25}, &quot;decisions_total&quot;: 130, &quot;distinct_concepts&quot;: 128, &quot;distinct_draw_concepts&quot;: 51, &quot;distinct_vocabgap_concepts&quot;: 77, &quot;draw_paths&quot;: 118, &quot;negative_controls&quot;: 1, &quot;vocabgap_genuine_rows&quot;: 132}
-inputs pinned 9
-draw paths covered 118 unique 118 expected 118
-worklist rows covered 132 unique 132 expected 132
-reuse names parse strictly 25
-add rows complete 45
-reject rows have a permitted reason 46
-grammar-slot rows complete 14
-pellet row needs a grammar slot | spi/injector/shatter_cone/angle_minor
-negative control electron_temperature -&gt; reuse
-ALL CHECKS PASSED
+# revision: 901f36d2a390ee4570464365de42216065582f0a
+# tree: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/vocabulary-for-current-gaps-s2
+# command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -I -m pytest -q -p no:cacheprovider test_decisions_record.py
+..........                                                               [100%]
+10 passed in 2.60s
+EXIT=0
 
 </pre>
 </main>
