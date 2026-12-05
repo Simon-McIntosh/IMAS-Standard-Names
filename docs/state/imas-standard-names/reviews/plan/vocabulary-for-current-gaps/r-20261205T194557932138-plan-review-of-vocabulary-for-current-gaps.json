@@ -51,9 +51,28 @@
       "note": "\u00a72's record is now a decision record that takes imas-codex's vocabulary-gap worklist as input pinned by sha256 and holds only the reuse/add/reject/needs-a-slot decisions, not a restatement.",
       "reason": "",
       "when": "2026-12-05T20:07:14.981133+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "finding": "duplicate_owner-2",
+      "note": "\u00a74 now requires a named-token test listing every added token, and its negative control is that test failing against the previous release; it states that an installed-vocabulary enumeration cannot serve as the control.",
+      "reason": "",
+      "when": "2026-12-05T20:07:16.709343+00:00"
     }
   ],
   "responses": {
+    "duplicate_owner-2": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "note": "\u00a74 now requires a named-token test listing every added token, and its negative control is that test failing against the previous release; it states that an installed-vocabulary enumeration cannot serve as the control.",
+      "reason": "",
+      "when": "2026-12-05T20:07:16.709343+00:00"
+    },
     "thin_wrapper-1": {
       "action": "acted",
       "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
