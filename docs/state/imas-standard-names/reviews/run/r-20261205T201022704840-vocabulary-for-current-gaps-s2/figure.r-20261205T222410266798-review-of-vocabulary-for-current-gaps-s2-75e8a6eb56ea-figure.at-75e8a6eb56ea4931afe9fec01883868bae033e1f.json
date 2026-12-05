@@ -3,6 +3,13 @@
   "added_failure_ids": [],
   "completed_at": "2026-12-05T22:31:52.600Z",
   "dispatched_at": "2026-12-05T22:24:26Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "folded",
+      "node": "vocabulary-for-current-gaps-s2",
+      "recorded_at": "2026-12-05T23:14:42.184974+00:00"
+    }
+  },
   "findings": [
     {
       "file": "docs/figures/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s2/decisions-by-outcome.svg",
