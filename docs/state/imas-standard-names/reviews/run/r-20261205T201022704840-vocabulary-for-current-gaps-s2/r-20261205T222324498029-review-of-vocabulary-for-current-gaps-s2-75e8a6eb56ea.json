@@ -1,0 +1,59 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "completed_at": "2026-12-05T22:40:01.921Z",
+  "dispatched_at": "2026-12-05T22:23:44Z",
+  "findings": [
+    {
+      "file": "docs/evidence/vocabulary-for-current-gaps/decisions.json",
+      "line": 265,
+      "severity": "non-blocking",
+      "summary": "The reuse row for 'horizontal pixel count of a detector' cites 'locus detector_pressure' as an existing token, but `grep -rn detector_pressure` over imas_standard_names/grammar/vocabularies returns nothing: no such locus is registered. The composed name resolves its locus as detector_pixel (locus_registry.yml:568), which is what the same row's `why` field says (build_decisions.py:163). The decision is sound but the record's citation of the existing vocabulary, which is the clause the done_when requires, names a token that does not exist."
+    },
+    {
+      "file": "docs/evidence/vocabulary-for-current-gaps/decisions.json",
+      "line": 3886,
+      "severity": "non-blocking",
+      "summary": "The row for 'beamlet divergence' is rejected with reason 'not a physical quantity', yet its own source documentation (line 3899) describes a real observable ('the horizontal beamlet divergence of the component', an angle with an explicit definition). The detail field actually argues a different thing (the bare token is a modifier, not self-standing), so the stored reason mislabels a physical quantity; a reader of the record takes the reason literally and the done_when permits only the two recorded reasons."
+    },
+    {
+      "file": "/home/ITER/mcintos/.config/reckon/crew/runs/r-20261205T201022704840-vocabulary-for-current-gaps-s2/test_decisions_record.py",
+      "line": 45,
+      "severity": "non-blocking",
+      "summary": "The gate's sha256-pin test asserts only `len(digest) == 64`; it never recomputes a digest, so any 64-character string passes and a pin that assertion guards cannot fail. This is the assertion backing the done_when's strongest clause ('pinned by sha256'). The pins are in fact correct (all seven file digests recomputed and matched, and the worklist digest recomputes to b18c7e9581f43e10...), but the guard itself is shape-only."
+    },
+    {
+      "file": "/home/ITER/mcintos/.config/reckon/crew/runs/r-20261205T201022704840-vocabulary-for-current-gaps-s2/test_decisions_record.py",
+      "line": 36,
+      "severity": "non-blocking",
+      "summary": "The gate lives only in the run directory and is not committed with the repository, so nothing in the repo re-checks the record after it lands. The record is an evidence artefact that \u00a73 will consume; a later edit to decisions.json (including the detector_pressure citation above) would be caught by no CI test. Durability of the deliverable rests on a script that dies with the run."
+    }
+  ],
+  "notes": {
+    "independent_checks_run": [
+      "recomputed sha256 for all seven file-pinned inputs: 7/7 match decisions.json",
+      "recomputed the vocabgap_genuine digest over sorted 'segment:token' lines: b18c7e9581f43e102d5cd5e65e056ad81fe6e762a78e843b7ce4001efc8ffee0 matches",
+      "re-parsed all 25 reuse names with parse(name, strict=True): 0 failures",
+      "checked all 45 add tokens against SEGMENT_TOKEN_MAP: none already registered",
+      "rendered docs/figures/.../decisions-by-outcome.svg at 1400px and inspected it: all four legend labels, both row labels and every count label render legibly, no clipping or overlap"
+    ],
+    "source_suites": "The reviewed manifest records baseline_suite/after_suite empty (no armed suite); its gate log shows '10 passed' with EXIT=0 at revision 901f36d2, so added_failure_count is 0 with no added failure ids."
+  },
+  "project": "imas-standard-names",
+  "review_run_id": "r-20261205T222324498029-review-of-vocabulary-for-current-gaps-s2-75e8a6eb56ea",
+  "reviewed_base_sha": "10e55eaa1bb3c9363e7b31152133bed6c89ca1b5",
+  "reviewed_head_sha": "75e8a6eb56ea4931afe9fec01883868bae033e1f",
+  "reviewed_run_id": "r-20261205T201022704840-vocabulary-for-current-gaps-s2",
+  "scores": {
+    "durability": 11,
+    "evidence": 15,
+    "fit": 17,
+    "goal_fidelity": 16,
+    "reuse": 20,
+    "scope_discipline": 17
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-05T22:40:08.434984+00:00",
+  "total": 96
+}
