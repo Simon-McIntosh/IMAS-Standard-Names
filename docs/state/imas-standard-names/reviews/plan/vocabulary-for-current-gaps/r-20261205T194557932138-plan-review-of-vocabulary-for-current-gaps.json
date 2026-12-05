@@ -1,0 +1,66 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-05T20:00:49.061Z",
+  "dispatched_at": "2026-12-05T19:46:05Z",
+  "findings": [
+    {
+      "anchor": "plan.html:47",
+      "id": "reuse_search-1",
+      "reason": "\u00a72 should name the existing inventory and missing-token model as the mechanism it extends, so the node brief hands the worker the owner rather than a second detector.",
+      "text": "\u00a72's \"check every gap against the existing vocabulary\" would be built as a new triage feeding a new worklist schema, but the repository already owns the two mechanisms it needs: `SEGMENT_TOKEN_MAP` (`imas_standard_names/grammar/constants.py:50`) is the authoritative segment\u2192token inventory across all 24 segments, and `VocabularyAuditor.check_name()` (`imas_standard_names/vocabulary/audit.py:158`) with `MissingToken`/`AuditResult` (`imas_standard_names/vocabulary/vocab_models.py:76`) is the existing missing-token detector and result model. The auditor is not a drop-in (its `frequency_threshold` is `ge=2` and its `_get_current_vocabularies` covers 6 of the ~24 segments), so the honest change is to extend it with a single-name mode and read `SEGMENT_TOKEN_MAP` for the full inventory, rather than define a parallel triage and schema",
+      "type": "reuse_search",
+      "would_change": true
+    },
+    {
+      "anchor": "plan.html:64",
+      "id": "duplicate_owner-1",
+      "reason": "the brief should direct the node to extend `CASES` and fold the parallel list into it, not add a third owner.",
+      "text": "\u00a73's \"a test parses and round-trips the worklist's example name for every added token\" and \"No reject row's spelling parses, checked by explicit membership tests\" are already owned by `tests/grammar/test_dd_gap_vocabulary.py:31`, whose `CASES` table carries token, segment, vocabulary filename, definition, canonical name, DD source path, expected spelling and independently authored expected IR, asserted by `test_source_quantity_round_trips`, `test_token_keeps_its_source_definition`, `test_rejected_spelling_is_not_registered` (`:721`) and `test_reused_token_keeps_exact_registrations` (`:733`). The census of the same defect: `tests/grammar/test_vocab_additions_round_trip.py:29` holds a second parallel round-trip list, so a third test family in \u00a73 would be the third owner of one contract",
+      "type": "duplicate_owner",
+      "would_change": true
+    },
+    {
+      "anchor": "plan.html:76",
+      "id": "duplicate_owner-2",
+      "reason": "\u00a74's negative control must rest on the named-token table, or it passes against the previous release and records no control at all.",
+      "text": "\u00a74 asks that \"the vocabulary contract test covers the release's full vocabulary\" and (plan.html:79) that installing the previous release candidate makes it fail on the existing owner: `tests/grammar/test_round_trip.py:186` (`test_round_trip_quantity_bases`) and `:202` (`test_round_trip_geometry_carriers`) already iterate every base and carrier, but their fixture is `load_default_vocabularies()` (`:58`), so they enumerate the installed package's own vocabulary and pass against the previous RC \u2014 the declared negative control cannot fire. Only a named-token assertion (the `CASES` table above) fails on a token the previous release lacks, so \u00a74's two bullets require different owners and its negative control names the wrong one",
+      "type": "duplicate_owner",
+      "would_change": true
+    },
+    {
+      "anchor": "plan.html:47",
+      "id": "thin_wrapper-1",
+      "reason": "\u00a72 should consume imas-codex's worklist and commit only the reuse/add/reject decisions against it, which is both the thinner design and the boundary the project's AGENTS.md declares.",
+      "text": "the committed `worklist.json` is a second record of the same token/segment/definition/name/source-path facts that `VocabularyCase` already holds, and \u00a72 gives no reason the existing table cannot be extended; the gap-producing side is likewise owned downstream \u2014 `tests/grammar/test_vocab_gap_contract.py:3` documents imas-codex's `write_vocab_gaps()` as the producer, and the immediately preceding plan (`dd-gap-vocabulary`) consumed that producer's `sib-vocab-worklist.json` and pinned it by sha256 in `docs/evidence/fragments/dd-gap-vocabulary/doubtful-rework.json:10` rather than committing a second producer in this repository",
+      "type": "thin_wrapper",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "12d87589cea89165e607b62bb15d5e56f3275b4a",
+  "plan_fingerprint": "8cf32eb05246135ef3c3c4f1555d9b5b4be25a7820659f1ca4c651a95d51bfab",
+  "plan_slug": "vocabulary-for-current-gaps",
+  "plan_version": 1,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261205T194557932138-plan-review-of-vocabulary-for-current-gaps",
+  "reviewed_blob_sha": "1d6d93b479e85956276787d6dfb84680eb706a5d",
+  "rubric": "design",
+  "rubric_items": {
+    "deep_module": "pass \u2014 the endpoint is vocabulary data plus one test family; it is consumed by the existing loader, parser and codegen, and no new module is proposed whose interface could be shallower than the behaviour it hides.",
+    "duplicate_owner": "a finding \u2014 \u00a73's round-trip and rejected-spelling tests duplicate `tests/grammar/test_dd_gap_vocabulary.py:31` (40 `VocabularyCase` rows, 10 rejected spellings, four tests) and \u00a74's full-vocabulary contract test duplicates `tests/grammar/test_round_trip.py:186`.",
+    "interface_budget": "pass \u2014 public_definitions 0, cli_options 0, mcp_views 0, refusal_families 0; the plan adds to none of these four families (grammar vocabulary tokens are a separate segment-token family), and \u00a72's explicit reuse/reject outcomes are the merge/retirement accounting for that family.",
+    "reuse_search": "a finding \u2014 the \u00a72 triage rebuilds an inventory and missing-token model the repository already owns in `imas_standard_names/grammar/constants.py:50` (`SEGMENT_TOKEN_MAP`), `imas_standard_names/vocabulary/audit.py:54` (`VocabularyAuditor`) and `imas_standard_names/vocabulary/vocab_models.py:76` (`MissingToken`).",
+    "thin_wrapper": "a finding \u2014 \u00a72 adds `docs/evidence/vocabulary-for-current-gaps/worklist.json` as a thin parallel record over the `VocabularyCase` table the repository already holds, without stating why the existing owner cannot be extended; the gap producer it duplicates is imas-codex's `write_vocab_gaps()`, for which this repository already carries the contract test at `tests/grammar/test_vocab_gap_contract.py:3`."
+  },
+  "section_digests": {
+    "_document": "b093a6aae3bb87bb08d0d1057dbafb400ec99fec959717f057fff8e2669a51d4",
+    "s1": "68921ee544c73a2e37654b7d44858384836b0048c84a9b6839a379f9cee59393",
+    "s2": "40af9555d3bdb631ad187b01eac8ed41f192af907149c9ca3a47c13a257f47eb",
+    "s3": "03ef4a29bcd3a8d67c8c872e6c6f7b8254a4dfbe3fa2acd2740b5cdbe26d7cd4",
+    "s4": "f1ff8dc20e363f66c2bd4307e889a9572ed3af546865ddb5908bfb273d419686"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-05T20:00:59.328415+00:00",
+  "total": null
+}
