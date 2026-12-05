@@ -1,0 +1,131 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-05T20:04:22.906Z",
+  "dispatched_at": "2026-12-05T19:45:46Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/vocabulary-for-current-gaps.html:42",
+      "id": "reasoning-1",
+      "reason": "without a scope exclusion or a fourth outcome the worklist either misfiles 25 real quantities or a later node ships tokens that still cannot spell the names, and the peer plan's followup is left unowned.",
+      "text": "s2 takes \"the grammar-blocked spellings in `names-follow-the-rules` \u00a73's repair record\" as a whole, but that record's `transfer` list holds 25 names whose reason is a missing grammar slot, not a missing token (14 say so explicitly, e.g. \"the donor qualifier has no donor slot in this grammar\"), and `names-follow-the-rules` \u00a73's own followup asks for a new grammar plan \"seeded with \u00a73's transfer list\"; s2's three outcomes (reuse, add, reject) have no correct value for such a row and s3's token addition cannot express a donor+recipient slot, so a node either invents a token that cannot name the quantity or rejects a real quantity",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/vocabulary-for-current-gaps.html:35",
+      "id": "wiring-1",
+      "reason": "s4's handoff has no declared consumer, so the release can be tagged with nothing in the plan system that waits on it, and the blocks relation either delays a finished plan or is never checked.",
+      "text": "s1 says \"imas-codex owns the pin bump, the graph grammar snapshot and the recomposition of the gap paths, under its own plan\", and the plan declares `plan-blocks: imas-codex:decision-reading-lifts-sn-quality`, but that plan's \u00a721 is `done`, the plan never mentions imas-standard-names, and it has neither a declared dependency on this release nor any section that recomposes the gap paths after the vocabulary lands",
+      "type": "wiring",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/vocabulary-for-current-gaps.html:67",
+      "id": "done_when-1",
+      "reason": "reckon's dispatch records the base revision on the node, so the gate stays measurable and the wording costs nothing at implementation.",
+      "text": "s3 says the grammar suite \"adds no failure against the stated base\" while the plan states no base revision",
+      "type": "done_when",
+      "would_change": false
+    }
+  ],
+  "plan_commit": "12d87589cea89165e607b62bb15d5e56f3275b4a",
+  "plan_fingerprint": "8cf32eb05246135ef3c3c4f1555d9b5b4be25a7820659f1ca4c651a95d51bfab",
+  "plan_slug": "vocabulary-for-current-gaps",
+  "plan_version": 1,
+  "project": "imas-standard-names",
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "\u00a72 now excludes names-follow-the-rules \u00a73's transfer list (25 names needing a grammar slot) and adds a fourth outcome, needs a grammar slot, listed for a separate grammar plan with no token here.",
+      "reason": "",
+      "when": "2026-12-05T20:07:10.595137+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "finding": "wiring-1",
+      "note": "\u00a71 now names the consumer: imas-codex decision-reading-lifts-sn-quality \u00a725 (added at v193/v194) pins the release, syncs the snapshot and recomposes the gap paths, and declares a section wait on vocabulary-for-current-gaps#s4.",
+      "reason": "",
+      "when": "2026-12-05T20:07:12.044727+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "finding": "done_when-1",
+      "note": "\u00a73's suite delta is now measured against the base revision the node is dispatched on.",
+      "reason": "",
+      "when": "2026-12-05T20:07:13.501400+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "finding": "done_when-1",
+      "note": "\u00a73's suite delta is now measured against the base revision the node is dispatched on.",
+      "reason": "",
+      "when": "2026-12-05T20:07:27.237595+00:00"
+    }
+  ],
+  "responses": {
+    "done_when-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "note": "\u00a73's suite delta is now measured against the base revision the node is dispatched on.",
+      "reason": "",
+      "when": "2026-12-05T20:07:27.237595+00:00"
+    },
+    "reasoning-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "note": "\u00a72 now excludes names-follow-the-rules \u00a73's transfer list (25 names needing a grammar slot) and adds a fourth outcome, needs a grammar slot, listed for a separate grammar plan with no token here.",
+      "reason": "",
+      "when": "2026-12-05T20:07:10.595137+00:00"
+    },
+    "wiring-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "4b2eb0c16176066c744b9dad08181d470768b2ec",
+      "commit_basis": "edit",
+      "note": "\u00a71 now names the consumer: imas-codex decision-reading-lifts-sn-quality \u00a725 (added at v193/v194) pins the release, syncs the snapshot and recomposes the gap paths, and declares a section wait on vocabulary-for-current-gaps#s4.",
+      "reason": "",
+      "when": "2026-12-05T20:07:12.044727+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/.config/reckon/crew/reviews/imas-standard-names/plan-vocabulary-for-current-gaps.v1.json",
+  "review_run_id": "r-20261205T194538366881-plan-review-of-vocabulary-for-current-gaps",
+  "reviewed_blob_sha": "1d6d93b479e85956276787d6dfb84680eb706a5d",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 `geometry_carriers.yml` carries both `major_axis_unit_vector` and `minor_axis_unit_vector` (lines 144, 146), `v0.12.0rc3` is the latest tag, `dd-gap-vocabulary` exists and is shipped, and `nameable-paths-reach-a-name.json` resolves in the imas-codex checkout it is attributed to.",
+    "done_when": "pass \u2014 every section states a measurable outcome with a negative control (s2 rejects a planted already-expressible row, s3 fails a round-trip on a removed token, s4 fails the contract test on the previous RC); s3's \"the stated base\" is loose but the dispatch records the base revision, so the gate still measures.",
+    "evidence_paths": "pass \u2014 the worklist is committed at `docs/evidence/vocabulary-for-current-gaps/worklist.json` under `docs/`, which survives the run and is openable by a later reader.",
+    "naming": "pass \u2014 no plan label, stage name, ticket number or version tag is carried into a symbol or a file name; the only version string in the plan is the release threshold `v0.12.0rc3`, which the release workflow itself is keyed on.",
+    "reasoning": "a finding \u2014 s2 (line 42) sources the worklist from the whole of `names-follow-the-rules` \u00a73's repair record, whose `transfer` list is blocked on a grammar form rather than a word; s1's claim about the pellet injector is supported exactly by that record's ruling text, and both of s2's other sources are quantified correctly in `nameable-paths-reach-a-name.json` (draw 886, `fresh_pool_size` 885, `coverage.vocabulary_gaps` 118).",
+    "single_goal": "pass \u2014 s2 delivers the worklist, s3 delivers the tokens and their round-trip tests, s4 delivers the tagged release with its notes; each is one verdict.",
+    "wiring": "a finding \u2014 s1 (line 35) and the `plan-blocks: imas-codex:decision-reading-lifts-sn-quality` meta name a consumer that declares no dependency on this release and has no section that recomposes the gap paths."
+  },
+  "section_digests": {
+    "_document": "b093a6aae3bb87bb08d0d1057dbafb400ec99fec959717f057fff8e2669a51d4",
+    "s1": "68921ee544c73a2e37654b7d44858384836b0048c84a9b6839a379f9cee59393",
+    "s2": "40af9555d3bdb631ad187b01eac8ed41f192af907149c9ca3a47c13a257f47eb",
+    "s3": "03ef4a29bcd3a8d67c8c872e6c6f7b8254a4dfbe3fa2acd2740b5cdbe26d7cd4",
+    "s4": "f1ff8dc20e363f66c2bd4307e889a9572ed3af546865ddb5908bfb273d419686"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-05T20:00:59.260666+00:00",
+  "total": null
+}
