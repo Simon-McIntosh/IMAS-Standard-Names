@@ -7,8 +7,8 @@
   "dimension_dispositions": {
     "goal_fidelity": {
       "kind": "exempted",
-      "reason": "the tag and published-package check are the coordinator's recorded step: the worker fence mounts the shared git directory read-only, which I verified from mount and from release-command.log's EROFS. The coordinator cuts v0.12.0rc4 from the main checkout after landing and verifies the wheel with the named-token test",
-      "recorded_at": "2026-12-06T06:52:00+00:00"
+      "reason": "the tag and wheel check are the coordinator's step; the coordinator cuts v0.12.0rc4 from the main checkout immediately after this lands and verifies the published package",
+      "recorded_at": "2026-12-06T06:52:57.271346+00:00"
     },
     "reuse": {
       "kind": "folded",
