@@ -9,6 +9,12 @@
       "recorded_at": "2026-12-06T05:05:58.747461+00:00",
       "rule": "landing-defers-non-blocking-findings",
       "run": "r-20261205T201025620891-vocabulary-for-current-gaps-s3"
+    },
+    "1": {
+      "kind": "deferred",
+      "recorded_at": "2026-12-06T05:05:58.747461+00:00",
+      "rule": "landing-defers-non-blocking-findings",
+      "run": "r-20261205T201025620891-vocabulary-for-current-gaps-s3"
     }
   },
   "findings": [
