@@ -50,7 +50,11 @@ and an example standard name, and asserts against the installed package that the
 example parses strictly, round-trips, and the token sits in its declared
 segment. The manifest is not derived from the vocabulary, so it can show that a
 package is missing a token; a list computed from the package cannot. One further
-case pins the manifest at 46 entries and rejects a duplicate.
+case pins the manifest at 46 entries and rejects a duplicate. The role-to-segment
+mapping is not restated in the test: it is read from
+<code>tests/grammar/test_dd_gap_vocabulary.py</code>, the vocabulary test that
+already applies it, so the two tests cannot disagree about which segment a role
+registers under.
 </p>
 
 <h3 id="vocabulary-for-current-gaps-s4-test-table-heading">The manifest, by segment</h3>
@@ -71,17 +75,18 @@ names that need them. Counts per segment sum to 46.</caption>
 </table>
 
 <p id="vocabulary-for-current-gaps-s4-test-head">
-At the release commit the suite reports <code>47 passed in 0.61s</code> and exits
+At the release commit the suite reports <code>47 passed in 0.64s</code> and exits
 0 (<code>named-token-head.log</code>). The module imported for that run resolves
-to the worktree at revision <code>99630b73</code>, stated on the log's header
+to the worktree at revision <code>8597145e</code>, stated on the log's header
 lines.
 </p>
 
 <h2 id="vocabulary-for-current-gaps-s4-control">The control fails on every added token</h2>
 
 <p id="vocabulary-for-current-gaps-s4-control-run">
-The same test file, unchanged, was copied beside the wheel of
-<code>v0.12.0rc3</code> downloaded from its GitHub release and run with
+The same test file, unchanged, was copied with the vocabulary test module it
+reads its role map from into a repository-shaped directory, beside the wheel of
+<code>v0.12.0rc3</code> downloaded from its GitHub release, and run with
 <code>imas_standard_names</code> imported from that installed wheel
 (<code>version: 0.12.0rc3</code>, module path inside the scratch venv; both on
 the log's header lines). It reports 46 failed, 1 passed, exits 1, and the 46
@@ -94,21 +99,25 @@ manifest-integrity case, which does not touch the installed vocabulary.
 # module.__file__: .../rc3-control/venv/lib/python3.13/site-packages/imas_standard_names/__init__.py
 # version: 0.12.0rc3
 .FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
-46 failed, 1 passed in 0.75s
+46 failed, 1 passed in 0.80s
 EXIT=1
 </pre>
 
 <h2 id="vocabulary-for-current-gaps-s4-notes">Release notes are prepared, not yet applied</h2>
 
 <p id="vocabulary-for-current-gaps-s4-notes-body">
-<code>release-notes-body.md</code> in the run directory lists every added token
-with its definition, an example name and the number of source paths that needed
-it, grouped by segment, and names the per-segment and total counts. It is ready
-to become the GitHub release body for the candidate. It has not been applied
-because the release does not exist yet.
+<code>docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-body.md</code>,
+committed beside this page, lists every added token with its definition, an
+example name and the number of source paths that needed it, grouped by segment,
+and names the per-segment and total counts. It is ready to become the GitHub
+release body for the candidate. It has not been applied because the release does
+not exist yet.
 <code>docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-check.py</code>
 reads a release body and asserts the token, definition and source count for all
 46 rows, so applying the body and checking it are separate verifiable steps.
+Both release-notes checkers read the body through the one
+<code>docs/evidence/fragments/release_notes.py</code>, so neither owns a private
+copy of the release lookup.
 </p>
 
 <h2 id="vocabulary-for-current-gaps-s4-handoff">Handoff</h2>
@@ -141,9 +150,12 @@ GIT_CONFIG_GLOBAL=&lt;a config that includes ~/.gitconfig and adds
 Once <code>v0.12.0rc4</code> exists, verification is: download its wheel from
 the fork's release, install it in a scratch venv, run
 <code>tests/grammar/test_released_token_manifest.py</code> against it and require
-47 passed; then apply <code>release-notes-body.md</code> with
+47 passed; then apply
+<code>docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-body.md</code>
+with
 <code>gh release edit v0.12.0rc4 --repo Simon-McIntosh/IMAS-Standard-Names
---notes-file release-notes-body.md</code> and run
+--notes-file docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-body.md</code>
+and run
 <code>release-notes-check.py</code> requiring <code>release_notes_check: PASS</code>.
 </p>
 
