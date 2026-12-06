@@ -116,6 +116,8 @@ class Subject(StrEnum):
     METHANE_CARBON_13 = "methane_carbon_13"
     DEUTERATED_METHANE = "deuterated_methane"
     LITHIUM_6 = "lithium_6"
+    ATOM = "atom"
+    PHOTON = "photon"
 
 
 class ChargeClass(StrEnum):
@@ -305,6 +307,20 @@ class Qualifier(StrEnum):
     TANGENCY = "tangency"
     SOURCED = "sourced"
     EQUIVALENT_ELECTRON = "equivalent_electron"
+    ELECTRIC = "electric"
+    GRAD_SHAFRANOV = "grad_shafranov"
+    ZONAL = "zonal"
+    GEOMETRIC = "geometric"
+    FLUID = "fluid"
+    NUMERATOR = "numerator"
+    SWEEP = "sweep"
+    QUADRATURE = "quadrature"
+    OTHER_ISOTOPE = "other_isotope"
+    MAXWELL = "maxwell"
+    SPATIAL_RESOLUTION = "spatial_resolution"
+    LOSS = "loss"
+    ENERGY_MULTIPLICATION = "energy_multiplication"
+    DIVERGENCE = "divergence"
 
 
 class ChannelQualifier(StrEnum):
@@ -413,6 +429,9 @@ class Process(StrEnum):
     TRITIUM_DECAY = "tritium_decay"
     FRAGMENTATION = "fragmentation"
     SUBLIMATION = "sublimation"
+    PERTURBED_ELECTROSTATIC_POTENTIAL = "perturbed_electrostatic_potential"
+    PLASMA_CURRENT = "plasma_current"
+    SCATTERING = "scattering"
 
 
 class GenericPhysicalBase(StrEnum):
@@ -564,6 +583,9 @@ class Object(StrEnum):
     GRATING = "grating"
     SHUNT = "shunt"
     VALVE = "valve"
+    MARKER_PARTICLE = "marker_particle"
+    FLUX_LIMITER = "flux_limiter"
+    BEAMLET = "beamlet"
 
 
 class Position(StrEnum):
@@ -649,6 +671,16 @@ class Position(StrEnum):
     ACTIVE_SPATIAL_RESOLUTION_ZONE = "active_spatial_resolution_zone"
     ACTIVE_WALL_POINT = "active_wall_point"
     BEAM_PATH = "beam_path"
+    THICK_LINE_ENDPOINT = "thick_line_endpoint"
+    SPHERE_CENTER = "sphere_center"
+    LEVELSET = "levelset"
+    CONTOUR_NODE = "contour_node"
+    ARC_OF_CIRCLE_START = "arc_of_circle_start"
+    FIELD_LINE_START = "field_line_start"
+    ORBIT = "orbit"
+    FIBRE_IMAGE = "fibre_image"
+    ANNULUS_CENTRELINE = "annulus_centreline"
+    OBLIQUE_REFERENCE_POINT = "oblique_reference_point"
 
 
 class GeometricBase(StrEnum):
@@ -691,6 +723,9 @@ class GeometricBase(StrEnum):
     )
     IMAGE = "image"
     GRID = "grid"
+    FIRST_GRID_COORDINATE = "first_grid_coordinate"
+    SECOND_GRID_COORDINATE = "second_grid_coordinate"
+    NORMALIZED_VOLUME_COORDINATE = "normalized_volume_coordinate"
 
 
 class Transformation(StrEnum):

@@ -125,6 +125,13 @@ _KNOWN_IRREDUCIBLE_COMPOUNDS = frozenset(
         # longest-base-match; the qualifier coexists for the suffixed forms.
         "kinetic_energy",
         "surface_area",
+        # photon is registered as a subject so radiation populations can be
+        # named, but photon_energy and photon_radiance are atomic radiometric
+        # quantities, not [photon] + [energy/radiance]: the particle is the
+        # carrier of the quantity, not a qualifier on it. Longest-base-match
+        # keeps both forms atomic.
+        "photon_energy",
+        "photon_radiance",
     }
 )
 

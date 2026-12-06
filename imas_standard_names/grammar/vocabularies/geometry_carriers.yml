@@ -155,3 +155,15 @@ carriers:
   grid:
     aliases: []
     definition: A set of spatial sampling points on which a physical field or distribution is represented, with coordinates and connectivity specified independently.
+
+  # Computational-grid coordinates and the normalised-volume radial
+  # coordinate.
+  first_grid_coordinate:
+    aliases: []
+    definition: Coordinate values along the first ordinal axis of a computational grid.
+  second_grid_coordinate:
+    aliases: []
+    definition: Coordinate values along the second ordinal axis of a computational grid.
+  normalized_volume_coordinate:
+    aliases: []
+    definition: Radial coordinate equal to the square root of the enclosed volume normalised to the boundary-enclosed volume.
