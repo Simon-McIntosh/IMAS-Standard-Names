@@ -1,0 +1,76 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "added_failure_note": "The reviewed run's manifest (and its asdelivered and attempt manifests) records no baseline_suite or after_suite field, and its stored run row carries no suite delta, so there is no suite pair to difference; the zero is the absence of a pair, not a measured clean one. What the run does record I read: named-token-head.log (revision 8597145e, 47 passed, EXIT=0) and named-token-negative-control.log (module.__file__ inside the v0.12.0rc3 scratch venv, version 0.12.0rc3: 46 failed, 1 passed, EXIT=1, and the 46 failing ids are exactly the 46 manifest tokens). I reproduced the head arm from a neutral cwd at the reviewed head worktree (rev 9b34796, module.__file__ resolving to that worktree, 47 passed, EXIT=0; log /home/ITER/mcintos/.config/reckon/crew/runs/r-20261206T063003538141-review-of-vocabulary-for-current-gaps-s4-9b347961a77c/review-head-arm.log). The rc3 control venv has been cleaned up and could not be re-run.",
+  "call_sites": "docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-check.py:read_release, docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py:read_release; no library runtime code in imas_standard_names reaches the change",
+  "completed_at": "2026-12-06T06:47:53.264Z",
+  "dimension_dispositions": {
+    "goal_fidelity": {
+      "kind": "exempted",
+      "reason": "the tag and published-package check are the coordinator's recorded step: the worker fence mounts the shared git directory read-only, which I verified from mount and from release-command.log's EROFS. The coordinator cuts v0.12.0rc4 from the main checkout after landing and verifies the wheel with the named-token test",
+      "recorded_at": "2026-12-06T06:52:00+00:00"
+    },
+    "reuse": {
+      "kind": "folded",
+      "node": "vocabulary-for-current-gaps-s4",
+      "recorded_at": "2026-12-06T06:52:00+00:00"
+    }
+  },
+  "dispatched_at": "2026-12-06T06:30:12Z",
+  "findings": [
+    {
+      "disposition": null,
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html",
+      "line": 16,
+      "severity": "non-blocking",
+      "text": "non-blocking: section 4's first done_when bullet (a candidate after v0.12.0rc3 tagged through the release command whose published package carries every token) is still unmeasured; release-command.log ends with EROFS on refs/tags/v0.12.0rc4.lock, so no tag and no wheel check exist. I verified the read-only mount claim directly (mount reports the shared checkout ro) and the reviewed run's manifest records the coordinator ruling that cutting the tag is the coordinator's step. Carried forward from the prior review at 3b76e53 and still standing."
+    },
+    {
+      "disposition": null,
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html",
+      "line": 63,
+      "severity": "non-blocking",
+      "text": "non-blocking: the manifest table's caption says each row carries three example names, but the Subjects row carries two (atom, photon) and the Devices row one (beamlet); five of seven rows carry three. The table's other claims check out: per-segment counts 11+14+12+3+3+2+1 = 46 and 46 rows in the committed manifest."
+    },
+    {
+      "disposition": null,
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html",
+      "line": 78,
+      "severity": "non-blocking",
+      "text": "non-blocking: the fragment quotes the head arm's revision and module.__file__ but not that the same log's '# version: 0.9.4.dev2+ge93fe6286' line reports the editable install's stale distribution metadata, not the source under test; a reader comparing the two arms (head 0.9.4.dev2, control 0.12.0rc3) can read the head arm as a different package. The head arm is valid - module.__file__ proves the worktree source was imported, and I re-ran it at 47 passed - but the version line measures install provenance rather than the code that ran."
+    },
+    {
+      "disposition": null,
+      "file": "docs/evidence/fragments/release_notes.py",
+      "line": 1,
+      "severity": "non-blocking",
+      "text": "non-blocking: this module becomes the Python owner of reading a release body and both Python checkers now extend it, which removes the duplication the prior review named; the third implementation of the same capability, docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh:18, still calls gh release view itself and was not migrated. That is a shell gate for a different release and is outside this node's change, but the repository now holds two release readers rather than one."
+    }
+  ],
+  "item_verdicts": {
+    "diff": "read commit by commit against 99630b73 and, for the gained work, 3b76e53..9b34796. The two gained commits replace the test's private role-to-segment map with the existing owner in tests/grammar/test_dd_gap_vocabulary.py:37, route both release-notes checkers through the new docs/evidence/fragments/release_notes.py:16, commit the release-notes body, and update the fragment's claims to the logs regenerated at 8597145. Blob hashes for the test and the checker are identical at 8597145 and at head 9b34796, and the only delta between them is the fragment, so the recorded gate applies to the reviewed head.",
+    "done_when": "two of the three bullets are measured and recorded: tests/grammar/test_released_token_manifest.py enumerates all 46 tokens with segment and example (named-token-head.log: 47 passed, EXIT=0, which I reproduced at 47 passed against head 9b34796), and docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-body.md lists all 46 tokens with definition and per-token source count (I recomputed 46 rows and 103 source paths, and every token, definition and 'Needed by N source path(s).' string matches docs/evidence/vocabulary-for-current-gaps/decisions.json). The first bullet's tag and published package remain unmeasured at release-command.log.",
+    "goal": "the goal is section 4 - the grammar released and handed to imas-codex: a candidate after v0.12.0rc3 tagged through the release command whose published package carries every added token, a named-token test, and release notes. The commits gained since the prior review repair the reuse findings and refresh the fragment; the tag, the wheel check and the imas-codex handoff are still absent, which the reviewed run's coordinator ruling assigns to the coordinator.",
+    "manifest": "read; status complete, five commits 61880d7 94ad58a 3b76e53 8597145 9b34796, absolute log paths that all resolve on disk, and every measurement it records reconciles with those logs. It states plainly that the tag was not cut and records the coordinator ruling for that step.",
+    "write_paths": "the declared paths are docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html and docs/figures/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4/; the fragment is inside them and no figure directory is touched (the node's done_when states no measure a figure would carry) while the other five changed files are mergeable source and evidence files, not exclusive paths, and are implied by the section's named-token test and release notes or by the prior review's reuse repair."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the goal is section 4 - the grammar released and handed to imas-codex: a candidate after v0.12.0rc3 tagged through the release command whose published package carries every added token, plus a named-token test and release notes. The commits gained since the prior review repair the reuse findings and refresh docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html, but the tag, the wheel check and the imas-codex handoff are still absent.\nVERDICT done_when: two of three bullets are measured and recorded - tests/grammar/test_released_token_manifest.py enumerates all 46 tokens with segment and example (named-token-head.log: 47 passed, EXIT=0, which I reproduced independently at 47 passed against head 9b34796), and docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-body.md carries all 46 definitions and source counts (I recomputed 46 rows and 103 paths, all matching docs/evidence/vocabulary-for-current-gaps/decisions.json); the first bullet's tag and published package are unmeasured at release-command.log.\nVERDICT write_paths: the declared paths are the s4 fragment and docs/figures/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4/; the fragment is inside them and no figure is touched, while the other five changed files (the test, the notes body, the two checkers and the shared release reader) are mergeable source and evidence files implied by the section's done_when or by the prior review's directed reuse repair.\nVERDICT manifest: read; status complete, commits 61880d7 94ad58a 3b76e53 8597145 9b34796, every absolute log path resolves, and each recorded measurement reconciles with the log it cites.\nVERDICT diff: read commit by commit against 99630b73 and 3b76e53..9b34796; the gained commits replace the test's private role-segment map with tests/grammar/test_dd_gap_vocabulary.py:37, route both checkers through docs/evidence/fragments/release_notes.py:16, commit the notes body, and update the fragment to the logs regenerated at 8597145, whose test and checker blobs are byte-identical at head 9b34796.\nCALL_SITES: docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-check.py:read_release, docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py:read_release; no library runtime code in imas_standard_names reaches the change\nSCORE goal_fidelity: 8\nJUSTIFICATION goal_fidelity: vocabulary-for-current-gaps-s4.html:16 records v0.12.0rc4 as computed but untagged, and release-command.log ends in EROFS on refs/tags/v0.12.0rc4.lock, so the section's headline deliverable is absent.\nOWNER goal_fidelity: coordinator\nSCORE evidence: 13\nJUSTIFICATION evidence: named-token-head.log records 47 passed / EXIT=0, and named-token-negative-control.log records module.__file__ in the v0.12.0rc3 scratch venv with version 0.12.0rc3 and 46 failed / EXIT=1, both read and the head arm reproduced; no published-package evidence exists.\nOWNER evidence: coordinator\nSCORE scope_discipline: 18\nJUSTIFICATION scope_discipline: every changed path is the s4 fragment, the named-token test, the release-notes body and the release-notes checkers plus the shared reader the prior review directed, with no plan, state or generated-file edit and no path outside docs/evidence and tests/grammar.\nOWNER scope_discipline: worker\nSCORE durability: 18\nJUSTIFICATION durability: tests/grammar/test_released_token_manifest.py:132 and :137 fail when a token leaves SEGMENT_TOKEN_MAP or its literal example stops parsing, and the rc3 control shows exactly those 46 failures; the len(tokens)==46 case at :123 is structural only and cannot redden on a vocabulary regression.\nOWNER durability: worker\nSCORE fit: 17\nJUSTIFICATION fit: docs/evidence/fragments/release_notes.py:16 follows the standalone-script idiom of the fragments directory and the test follows the parametrised case-table idiom of tests/grammar/test_dd_gap_vocabulary.py, though the module-level sys.path insert and by-path exec_module are a mild departure from ordinary imports.\nOWNER fit: worker\nSCORE reuse: 18\nJUSTIFICATION reuse: test_released_token_manifest.py:25 now reads the role-to-segment map from tests/grammar/test_dd_gap_vocabulary.py:37 instead of restating it, and both Python checkers call docs/evidence/fragments/release_notes.py:16 rather than each carrying a gh invocation; only the shell gate docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh:18 still reads a release on its own.\nOWNER reuse: worker\nFINDING docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html:16 non-blocking: section 4's first done_when bullet is still unmeasured - release-command.log ends with EROFS on refs/tags/v0.12.0rc4.lock, so neither the tag nor a published-package check exists; the manifest's coordinator ruling assigns the tag step to the coordinator, which I verified by the ro mount and the log.\nFINDING docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html:63 non-blocking: the table caption claims three example names per row, while the Subjects row carries two and the Devices row one.\nFINDING docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html:78 non-blocking: the fragment omits that named-token-head.log's '# version: 0.9.4.dev2+ge93fe6286' line reports stale editable-install metadata rather than the source under test, so a reader comparing the arms can mistake the head arm for a different package, although module.__file__ proves the worktree source ran.\nFINDING docs/evidence/fragments/release_notes.py:1 non-blocking: the new Python owner consolidates two copies of the release read, but docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh:18 remains a third implementation the change did not migrate.\n",
+  "review_run_id": "r-20261206T063003538141-review-of-vocabulary-for-current-gaps-s4-9b347961a77c",
+  "reviewed_base_sha": "99630b73e5adf732b8c02656fd7237f526a620c5",
+  "reviewed_head_sha": "9b347961a77c42f11de2b9048aa322ac6d1e1dc8",
+  "reviewed_run_id": "r-20261205T201026462518-vocabulary-for-current-gaps-s4",
+  "rubric": "landed-node",
+  "scores": {
+    "durability": 18,
+    "evidence": 13,
+    "fit": 17,
+    "goal_fidelity": 8,
+    "reuse": 18,
+    "scope_discipline": 18
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-06T06:52:00+00:00",
+  "total": 92
+}
