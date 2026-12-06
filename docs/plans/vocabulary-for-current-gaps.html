@@ -21,11 +21,11 @@
   <meta name="plan-blocks" content="imas-codex:decision-reading-lifts-sn-quality">
   <meta name="plan-after" content="dd-gap-vocabulary">
   <meta name="plan-section-depends-on" content="{&quot;s3&quot;: [&quot;vocabulary-for-current-gaps#s2&quot;], &quot;s4&quot;: [&quot;vocabulary-for-current-gaps#s3&quot;]}">
-  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;implementable&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;done&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
   <title>The Vocabulary Today's Unnamed Quantities Need | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="11">
+<meta name="plan-version" content="12">
 <meta name="plan-modified" content="2026-12-06">
 </head>
 <body>
@@ -57,7 +57,7 @@
     <p><strong>Negative control:</strong> a planted row for a concept the grammar already expresses, for example <code>electron_temperature</code>, must end <em>reuse</em>.</p>
 
     <h2 id="s3">§3 — The missing vocabulary enters the grammar</h2>
-    <section data-reckon="section" data-id="s3" data-effort-hours="3.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <section data-reckon="section" data-id="s3" data-effort-hours="3.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="done" data-links=""></section>
     <p><strong>Done when:</strong></p>
     <ul>
       <li>Every <em>add</em> row of §2's worklist is present in its declared vocabulary with the worklist's definition, and the grammar build leaves the generated files without drift.</li>
@@ -102,7 +102,10 @@
     <div class="r-comment-body"><p>Stored the parsed independent review of r-20261205T201025620891-vocabulary-for-current-gaps-s3 covering the commits gained since its prior review, anchored base 81f3166312cba97ea58a33248ec8cf50f6747593 head 1a2542ea2a3868748306d5e0811d62d9c7d5644d; scores goal 18 / evidence 17 / scope 18 / durability 18 / fit 18 / reuse 12, four non-blocking findings and added_failure_count 0.</p></div>
 </div>
 <div class="r-comment" data-section="s3" data-id="c-run-r-20261205T201025620891-vocabulary-for-current-gaps-s3" data-who="reckon-build" data-when="2026-12-06T03:24:02Z">
-    <div class="r-comment-body"><p>Registered the 46 worklist tokens across seven grammar segments (14 qualifiers, 11 physical bases, 12 loci, 3 geometry carriers, 3 processes, 2 subjects, 1 device) with their worklist definitions and regenerated grammar types. The gate is four existing parametrised tests, extended rather than paralleled: test_source_quantity_round_trips round-trips each added example and asserts its token sits in its declared segment, test_reused_token_keeps_exact_registrations round-trips all 27 reuse names and pins each resolvable token&#x27;s exact segment set, test_rejected_spelling_is_not_registered checks all 42 rejected spellings from the record&#x27;s own spellings field, and a record-integrity test fails if a reject row omits its spellings or the derived count drifts from 49. Removing any added token kills its round trip (46 of 46, per-token log in the run directory); the grammar suite reports 0 failed at base and head; the pellet half-opening angle remains the worklist&#x27;s deferred grammar slot.</p></div>
+    <div class="r-comment-body"><p>Registered the 46 worklist tokens across seven grammar segments (14 qualifiers, 11 physical bases, 12 loci, 3 geometry carriers, 3 processes, 2 subjects, 1 device) with their worklist definitions and regenerated grammar types. The gate is four existing parametrised tests, extended rather than paralleled: test_source_quantity_round_trips round-trips each added example and asserts its token sits in its declared segment, test_reused_token_keeps_exact_registrations round-trips all 27 reuse names and pins each resolvable token's exact segment set, test_rejected_spelling_is_not_registered checks all 42 rejected spellings from the record's own spellings field, and a record-integrity test fails if a reject row omits its spellings or the derived count drifts from 49. Removing any added token kills its round trip (46 of 46, per-token log in the run directory); the grammar suite reports 0 failed at base and head; the pellet half-opening angle remains the worklist's deferred grammar slot.</p></div>
+</div>
+<div class="r-comment" data-section="s3" data-id="c-close-s3" data-who="reckon-build" data-when="2026-12-06T05:05:34.469586+00:00">
+    <div class="r-comment-body"><p>Landed r-20261205T201025620891-vocabulary-for-current-gaps-s3 on the measured suite pair; <a href="/imas-standard-names/evidence/archive/vocabulary-for-current-gaps-landed.html#vocabulary-for-current-gaps-s3">evidence</a></p></div>
 </div>
 </section>
 </main>
