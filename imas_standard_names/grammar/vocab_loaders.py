@@ -3,6 +3,8 @@
 Each loader reads the corresponding YAML under
 ``imas_standard_names/grammar/vocabularies/`` and validates it with
 strict Pydantic models (``extra='forbid'``).
+Parsed YAML is retained per resolved file path for the process lifetime;
+loaders validate independent copies so callers cannot mutate the cache.
 
 Public API::
 
@@ -14,7 +16,10 @@ Public API::
 """
 
 import typing
+from copy import deepcopy
+from functools import cache
 from pathlib import Path
+from threading import RLock
 
 import yaml
 from pydantic import BaseModel, Field, ValidationError, model_validator
@@ -33,6 +38,25 @@ def _load_yaml(filename: str, directory: Path | None = None) -> dict:
     path = (directory or _VOCAB_DIR) / filename
     with path.open(encoding="utf-8") as fh:
         return yaml.safe_load(fh) or {}
+
+
+_REGISTRY_LOCK = RLock()
+
+
+@cache
+def _cached_yaml(path: Path) -> dict | list:
+    """Retain each directory's parsed registry for the process lifetime."""
+    return _load_yaml(path.name, path.parent)
+
+
+def _registry_data(filename: str, directory: Path | None = None) -> dict | list:
+    """Return independent data without exposing the cached mutable tree."""
+    path = ((directory or _VOCAB_DIR) / filename).resolve()
+    # Serialize cache misses too: functools.cache can otherwise read twice
+    # when concurrent callers request the same file before its first read ends.
+    with _REGISTRY_LOCK:
+        data = _cached_yaml(path)
+    return deepcopy(data)
 
 
 # ---------------------------------------------------------------------------
@@ -54,7 +78,7 @@ class CoordinateAxesRegistry(BaseModel, extra="forbid"):
 
 def load_coordinate_axes() -> CoordinateAxesRegistry:
     """Load and validate ``coordinate_axes.yml``."""
-    data = _load_yaml("coordinate_axes.yml")
+    data = _registry_data("coordinate_axes.yml")
     # YAML may contain entries as None (bare key) — normalise to empty dict
     raw_axes = data.get("axes") or {}
     normalised = {k: (v or {}) for k, v in raw_axes.items()}
@@ -106,7 +130,7 @@ class LocusRegistry(BaseModel, extra="forbid"):
 
 def load_locus_registry() -> LocusRegistry:
     """Load and validate ``locus_registry.yml``."""
-    data = _load_yaml("locus_registry.yml")
+    data = _registry_data("locus_registry.yml")
     return LocusRegistry(**data)
 
 
@@ -156,7 +180,7 @@ class OperatorRegistry(BaseModel, extra="forbid"):
 
 def load_operators() -> OperatorRegistry:
     """Load and validate ``operators.yml``."""
-    data = _load_yaml("operators.yml")
+    data = _registry_data("operators.yml")
     return OperatorRegistry(**data)
 
 
@@ -203,7 +227,7 @@ class PhysicalBasesRegistry(BaseModel, extra="forbid"):
 
 def load_physical_bases() -> PhysicalBasesRegistry:
     """Load and validate ``physical_bases.yml``."""
-    data = _load_yaml("physical_bases.yml")
+    data = _registry_data("physical_bases.yml")
     # YAML may contain entries as None (bare key) — normalise to empty dict
     raw_bases = data.get("bases") or {}
     normalised = {k: (v or {}) for k, v in raw_bases.items()}
@@ -240,7 +264,7 @@ class GeometryCarriersRegistry(BaseModel, extra="forbid"):
 
 def load_geometry_carriers() -> GeometryCarriersRegistry:
     """Load and validate ``geometry_carriers.yml``."""
-    data = _load_yaml("geometry_carriers.yml")
+    data = _registry_data("geometry_carriers.yml")
     # YAML may contain entries as None (bare key) — normalise to empty dict
     raw_carriers = data.get("carriers") or {}
     normalised = {k: (v or {}) for k, v in raw_carriers.items()}
@@ -259,9 +283,7 @@ def load_qualifiers() -> frozenset[str]:
     comments). Returns the set of modifier qualifiers; the parser unions
     these with Subject enum tokens to form the full qualifier vocabulary.
     """
-    path = _VOCAB_DIR / "qualifiers.yml"
-    with path.open(encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
+    data = _registry_data("qualifiers.yml")
     if not data:
         return frozenset()
     if isinstance(data, list):
@@ -282,7 +304,7 @@ def load_qualifier_categories() -> dict[str, str]:
     malformed file yields an empty dict so callers degrade gracefully.
     """
     try:
-        data = _load_yaml("qualifier_categories.yml")
+        data = _registry_data("qualifier_categories.yml")
     except Exception:
         return {}
     sections = data.get("qualifier_categories") if isinstance(data, dict) else None
@@ -403,7 +425,7 @@ def load_subject_entries() -> dict[str, SubjectEntry]:
     an entry that states the charge classes it may take; a recorded class must
     exist in ``charge_classes.yml``.
     """
-    data = _load_yaml("subjects.yml")
+    data = _registry_data("subjects.yml")
     if not isinstance(data, dict):
         raise ValueError("subjects.yml must map each subject token to its record")
     entries = {
@@ -469,8 +491,7 @@ def load_zones() -> tuple[str, ...]:
     path = _VOCAB_DIR / "zones.yml"
     if not path.exists():
         return ()
-    with path.open(encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
+    data = _registry_data("zones.yml")
     if not data:
         return ()
     if isinstance(data, list):
@@ -498,8 +519,7 @@ def load_channels() -> tuple[str, ...]:
     path = _VOCAB_DIR / "channels.yml"
     if not path.exists():
         return ()
-    with path.open(encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
+    data = _registry_data("channels.yml")
     if not data:
         return ()
     if isinstance(data, list):
@@ -525,8 +545,7 @@ def load_channel_qualifiers() -> tuple[str, ...]:
     path = _VOCAB_DIR / "channel_qualifiers.yml"
     if not path.exists():
         return ()
-    with path.open(encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
+    data = _registry_data("channel_qualifiers.yml")
     if not data:
         return ()
     if isinstance(data, list):
@@ -542,8 +561,7 @@ def _load_flat_token_list(filename: str, dict_key: str) -> frozenset[str]:
     path = _VOCAB_DIR / filename
     if not path.exists():
         return frozenset()
-    with path.open(encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
+    data = _registry_data(filename)
     if not data:
         return frozenset()
     if isinstance(data, list):
@@ -570,9 +588,7 @@ def load_scoping_qualifiers() -> frozenset[str]:
     zone, orbit, population, subject, and the channel pair). Every other
     qualifier token is kind-forming and stays glued to the base.
     """
-    path = _VOCAB_DIR / "scoping_qualifiers.yml"
-    with path.open(encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
+    data = _registry_data("scoping_qualifiers.yml")
     if not data:
         return frozenset()
     if isinstance(data, dict) and "scoping_qualifiers" in data:
@@ -589,9 +605,7 @@ def load_normalizing_qualifiers() -> frozenset[str]:
     ``qualifiers.yml``) that indicate the quantity has been normalized
     to dimensionless form (e.g. gyrokinetic normalization).
     """
-    path = _VOCAB_DIR / "normalizing_qualifiers.yml"
-    with path.open(encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
+    data = _registry_data("normalizing_qualifiers.yml")
     if not data:
         return frozenset()
     if isinstance(data, list):
@@ -815,7 +829,7 @@ def _entry_definitions(filename: str, dict_key: str) -> dict[str, str]:
     path = _VOCAB_DIR / filename
     if not path.exists():
         return {}
-    data = _load_yaml(filename, _VOCAB_DIR)
+    data = _registry_data(filename, _VOCAB_DIR)
     if not isinstance(data, dict):
         return {}
     entries = data.get(dict_key) if dict_key in data else data
@@ -878,7 +892,7 @@ def load_concepts(directory: Path | None = None) -> ConceptsRegistry:
     entry already holds. ``directory`` overrides the conventions directory (for
     a scratch copy).
     """
-    data = _load_yaml("concepts.yml", directory or _CONVENTIONS_DIR)
+    data = _registry_data("concepts.yml", directory or _CONVENTIONS_DIR)
     raw = data.get("concepts") or {}
     known = _known_grammar_tokens()
     definitions = _vocabulary_definitions()
@@ -908,7 +922,7 @@ def load_notation(directory: Path | None = None) -> NotationRegistry:
     registered aliases or abbreviations. ``directory`` overrides the
     conventions directory (for a scratch copy).
     """
-    data = _load_yaml("notation.yml", directory or _CONVENTIONS_DIR)
+    data = _registry_data("notation.yml", directory or _CONVENTIONS_DIR)
     raw = data.get("notation") or {}
     known = _known_grammar_tokens()
     registered = _token_registered_aliases()
@@ -941,7 +955,7 @@ def load_templates(directory: Path | None = None) -> TemplatesRegistry:
     have. ``directory`` overrides the conventions directory (for a scratch
     copy).
     """
-    data = _load_yaml("templates.yml", directory or _CONVENTIONS_DIR)
+    data = _registry_data("templates.yml", directory or _CONVENTIONS_DIR)
     raw = data.get("templates") or []
     known = _known_grammar_tokens()
     entries: list[TemplateEntry] = []
