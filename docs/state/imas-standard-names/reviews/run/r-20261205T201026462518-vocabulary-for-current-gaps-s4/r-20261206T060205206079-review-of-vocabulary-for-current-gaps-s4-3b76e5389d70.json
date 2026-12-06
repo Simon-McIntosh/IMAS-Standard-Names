@@ -1,0 +1,78 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "added_failure_note": "The reviewed run's manifest records baseline_suite: null and after_suite: null, so no suite pair exists to difference; the zero is the absence of a suite pair, not a measured clean pair. Its gate log named-token-head.log records 47 passed / EXIT=0 for the targeted test and named-token-negative-control.log records 46 failed / 1 passed / EXIT=1, which I independently reproduced (47 passed) against the base worktree source.",
+  "call_sites": "none",
+  "completed_at": "2026-12-06T06:15:08.181Z",
+  "dimension_dispositions": {
+    "goal_fidelity": {
+      "kind": "exempted",
+      "reason": "the tag and wheel check are the coordinator's step by design: the worker fence makes the shared git directory read-only. The coordinator cuts v0.12.0rc4 from the main checkout after landing, and verifies the published package carries every added token",
+      "recorded_at": "2026-12-06T06:15:38.728326+00:00"
+    },
+    "reuse": {
+      "kind": "folded",
+      "node": "vocabulary-for-current-gaps-s4",
+      "recorded_at": "2026-12-06T06:15:39.932870+00:00"
+    }
+  },
+  "dispatched_at": "2026-12-06T06:02:12Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html",
+      "line": 16,
+      "severity": "non-blocking",
+      "text": "non-blocking: section 4's done_when requires a release candidate after v0.12.0rc3 tagged through the release command whose published package carries every token; release-command.log ends with EROFS on refs/tags/v0.12.0rc4.lock, so neither the tag nor a wheel check exists and the section's headline measure is unmeasured. The manifest's recorded coordinator ruling makes cutting the tag the coordinator's step."
+    },
+    {
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html",
+      "line": 107,
+      "severity": "non-blocking",
+      "text": "non-blocking: the release-notes body that would satisfy done_when bullet 3 exists only as run-directory release-notes-body.md and is neither committed nor applied; the committed artefact is release-notes-check.py, a checker, not the notes themselves, so the notes' own content is not reviewable from the landed tree."
+    },
+    {
+      "file": "tests/grammar/test_released_token_manifest.py",
+      "line": 94,
+      "severity": "non-blocking",
+      "text": "non-blocking: _ROLE_SEGMENTS duplicates the role-to-segment-map key mapping owned by tests/grammar/test_dd_gap_vocabulary.py:37 (_SEGMENT_MAP_KEYS) verbatim; the addition duplicates rather than extends or wraps that owner."
+    },
+    {
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-check.py",
+      "line": 1,
+      "severity": "non-blocking",
+      "text": "non-blocking: this script re-implements the release-body read-and-presence-check plumbing owned by docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py and docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh rather than extending either owner; it does add a new definition/source-count assertion the owners lack."
+    },
+    {
+      "file": "tests/grammar/test_released_token_manifest.py",
+      "line": 16,
+      "severity": "non-blocking",
+      "text": "non-blocking: the module imports from __future__ import annotations, which the repository style guide forbids; 103 existing modules already carry the pattern, so the rule and the tree disagree, but the file adds another instance."
+    }
+  ],
+  "item_verdicts": {
+    "diff": "read commit by commit against 99630b73; three files and 363 added lines, no plan or state edit, and every claim in the fragment reconciles with git and the run-directory logs.",
+    "done_when": "partial - two of three bullets are measured: the named-token test enumerates all 46 tokens with segment and example (47 passed), and the notes body is prepared; the first bullet's tag/package is blocked at release-command.log and the notes are not applied.",
+    "goal": "partial - the goal is a release candidate after v0.12.0rc3 tagged through the release command whose published package carries every section-3 token, plus a named-token test and release notes; the named-token test is delivered and exact, but no tag exists and no published package was verified.",
+    "manifest": "read - status complete, commits 61880d7 94ad58a 3b76e53, absolute log paths that resolve, and every recorded measurement reconciles with the committed logs.",
+    "write_paths": "partial - the declared paths are the fragment html and a figures directory; the delivered fragment is inside them, while the test file and release-notes-check.py lie outside but are mergeable source/evidence files, not exclusive paths."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the goal is a release candidate after v0.12.0rc3 tagged through the release command whose published package carries every section-3 token, plus a named-token test and release notes; the named-token test is delivered and exact, but no tag exists and no published package was verified (docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html:16).\nVERDICT done_when: two of three bullets are measured: tests/grammar/test_released_token_manifest.py enumerates all 46 tokens with segment and example and reports 47 passed, and release-notes-body.md is prepared; the first bullet's tag/package is blocked at release-command.log and the notes are not applied.\nVERDICT write_paths: the declared paths are the fragment html and docs/figures/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4; the fragment is inside them, while tests/grammar/test_released_token_manifest.py and docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-check.py lie outside but are mergeable source/evidence files, not exclusive paths.\nVERDICT manifest: read; status complete, commits 61880d7 94ad58a 3b76e53, absolute log paths that resolve, and every recorded measurement reconciles with the committed logs.\nVERDICT diff: read commit by commit against 99630b73; three files and 363 added lines, no plan or state edit, and every claim in the fragment reconciles with git and the run-directory logs.\nCALL_SITES: none\nSCORE goal_fidelity: 8\nJUSTIFICATION goal_fidelity: vocabulary-for-current-gaps-s4.html:16 records v0.12.0rc4 as computed but untagged, and release-command.log ends in EROFS on refs/tags/v0.12.0rc4.lock, so the section's headline deliverable is absent.\nOWNER goal_fidelity: coordinator\nSCORE evidence: 12\nJUSTIFICATION evidence: named-token-head.log records 47 passed / EXIT=0 and named-token-negative-control.log records 46 failed / 1 passed / EXIT=1 against the rc3 wheel, which I reproduced as 47 passed, while no published-package evidence exists.\nOWNER evidence: coordinator\nSCORE scope_discipline: 16\nJUSTIFICATION scope_discipline: the three diff paths are the named-token test, the evidence fragment and its notes checker, all implied by the goal, with no plan or state edit.\nOWNER scope_discipline: worker\nSCORE durability: 16\nJUSTIFICATION durability: tests/grammar/test_released_token_manifest.py:115 fails when a token leaves SEGMENT_TOKEN_MAP or its example stops parsing, which named-token-negative-control.log shows failing on all 46 tokens at v0.12.0rc3.\nOWNER durability: worker\nSCORE fit: 15\nJUSTIFICATION fit: tests/grammar/test_released_token_manifest.py:94 follows the parametrised case-table idiom of tests/grammar/test_dd_gap_vocabulary.py, though its __future__ import at line 16 conflicts with the stated style rule.\nOWNER fit: worker\nSCORE reuse: 5\nJUSTIFICATION reuse: tests/grammar/test_released_token_manifest.py:94 duplicates tests/grammar/test_dd_gap_vocabulary.py:37, and release-notes-check.py:1 duplicates the release-body checker owned by species-charge-class-repairs, without extending either owner.\nOWNER reuse: worker\nFINDING docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html:16 non-blocking: section 4's done_when requires a tagged release candidate whose published package carries every token; release-command.log ends with EROFS on refs/tags/v0.12.0rc4.lock, so neither the tag nor a wheel check exists and the section's headline measure is unmeasured. The manifest's recorded coordinator ruling makes cutting the tag the coordinator's step.\nFINDING docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s4.html:107 non-blocking: the release-notes body that would satisfy done_when bullet 3 exists only as run-directory release-notes-body.md and is neither committed nor applied; the committed artefact is release-notes-check.py, a checker, not the notes themselves, so the notes' own content is not reviewable from the landed tree.\nFINDING tests/grammar/test_released_token_manifest.py:94 non-blocking: _ROLE_SEGMENTS duplicates the role-to-segment-map key mapping owned by tests/grammar/test_dd_gap_vocabulary.py:37 (_SEGMENT_MAP_KEYS) verbatim; the addition duplicates rather than extends or wraps that owner.\nFINDING docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-check.py:1 non-blocking: this script re-implements the release-body read-and-presence-check plumbing owned by docs/evidence/fragments/species-charge-class-repairs/release-notes-check.py and docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh rather than extending either owner; it does add a new definition/source-count assertion the owners lack.\nFINDING tests/grammar/test_released_token_manifest.py:16 non-blocking: the module imports from __future__ import annotations, which the repository style guide forbids; 103 existing modules already carry the pattern, so the rule and the tree disagree, but the file adds another instance.",
+  "review_run_id": "r-20261206T060205206079-review-of-vocabulary-for-current-gaps-s4-3b76e5389d70",
+  "reviewed_base_sha": "99630b73e5adf732b8c02656fd7237f526a620c5",
+  "reviewed_head_sha": "3b76e5389d7075968cbe7526d7c3365d742227ed",
+  "reviewed_run_id": "r-20261205T201026462518-vocabulary-for-current-gaps-s4",
+  "rubric": "landed-node",
+  "scores": {
+    "durability": 16,
+    "evidence": 12,
+    "fit": 15,
+    "goal_fidelity": 8,
+    "reuse": 5,
+    "scope_discipline": 16
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-06T07:20:00+00:00",
+  "total": 72
+}
