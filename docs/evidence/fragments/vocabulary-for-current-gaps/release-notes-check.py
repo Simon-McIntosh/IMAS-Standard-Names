@@ -14,26 +14,18 @@ must fail.
 """
 
 import json
-import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from release_notes import read_release  # noqa: E402
 
 DEFAULT_RECORD = (
     Path(__file__).resolve().parents[2]
     / "vocabulary-for-current-gaps"
     / "decisions.json"
 )
-
-
-def _release_body(repo: str, tag: str) -> str:
-    result = subprocess.run(
-        ["gh", "release", "view", tag, "--repo", repo, "--json", "body"],
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode != 0:
-        raise SystemExit(f"release_not_readable: {result.stderr.strip()}")
-    return json.loads(result.stdout).get("body") or ""
 
 
 def main() -> int:
@@ -45,7 +37,7 @@ def main() -> int:
     record = json.loads(record_path.read_text())
     adds = [row for row in record["decisions"] if row["outcome"] == "add"]
 
-    body = _release_body(repo, tag)
+    body = read_release(repo, tag).get("body") or ""
     print(f"release_source: gh release view {tag} --repo {repo}")
     print(f"release_body_length: {len(body)}")
     print(f"tokens_expected: {len(adds)}")

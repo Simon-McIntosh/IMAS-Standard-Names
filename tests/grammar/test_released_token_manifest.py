@@ -13,17 +13,37 @@ vocabulary: a list computed from the package cannot show that the package is
 missing something.
 """
 
-from __future__ import annotations
+import importlib.util
+from pathlib import Path
 
 import pytest
 
 from imas_standard_names import ParseError, compose, parse
 from imas_standard_names.grammar.constants import SEGMENT_TOKEN_MAP
 
-# (token, declared segment, example standard name). The declared segment is the
-# worklist's name for the role; a locus registers under the segment-map keys
-# that carry positions, paths, regions and objects, and a geometry carrier
-# registers as a geometric base.
+
+def _segment_map_keys() -> dict[str, tuple[str, ...]]:
+    """Return the role-to-segment map the vocabulary tests apply.
+
+    The vocabulary test module is loaded from its file path because ``tests``
+    has no ``__init__.py``: a package import resolves to whichever ``tests``
+    package comes first on ``sys.path``, which need not be this repository.
+    """
+    path = Path(__file__).with_name("test_dd_gap_vocabulary.py")
+    spec = importlib.util.spec_from_file_location("_dd_gap_vocabulary", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module._SEGMENT_MAP_KEYS
+
+
+_SEGMENT_MAP_KEYS = _segment_map_keys()
+
+# The declared segment is the worklist's name for the role; a locus registers
+# under the segment-map keys that carry positions, paths, regions and objects,
+# and a geometry carrier registers as a geometric base. The role-to-key mapping
+# is the one the vocabulary tests already apply.
 ADDED_TOKENS: tuple[tuple[str, str, str], ...] = (
     ("electric", "qualifier", "electric_power"),
     ("first_grid_coordinate", "geometry_carrier", "first_grid_coordinate"),
@@ -89,16 +109,9 @@ ADDED_TOKENS: tuple[tuple[str, str, str], ...] = (
     ("scattering", "process", "heat_flux_due_to_scattering"),
 )
 
-# A locus token is carried as a position, a path, a region and an object; the
-# segment map files it under each of those roles.
-_ROLE_SEGMENTS: dict[str, tuple[str, ...]] = {
-    "locus": ("position", "geometry", "path", "object", "device"),
-    "geometry_carrier": ("geometric_base",),
-}
-
 
 def _segments_for(declared: str) -> tuple[str, ...]:
-    return _ROLE_SEGMENTS.get(declared, (declared,))
+    return _SEGMENT_MAP_KEYS.get(declared, (declared,))
 
 
 def _ids() -> list[str]:
