@@ -9,9 +9,12 @@ complained. Spellings given after the tag replace the default list, which lets
 a control run require a spelling the notes do not carry.
 """
 
-import json
-import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from release_notes import read_release  # noqa: E402
 
 SPELLINGS = [
     "ratio_of_ion_to_electron_density",
@@ -26,28 +29,7 @@ def main() -> int:
         return 2
     repo, tag = sys.argv[1], sys.argv[2]
     spellings = sys.argv[3:] or SPELLINGS
-    result = subprocess.run(
-        [
-            "gh",
-            "release",
-            "view",
-            tag,
-            "--repo",
-            repo,
-            "--json",
-            "tagName,isPrerelease,isDraft,name,body",
-        ],
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode != 0:
-        print(f"release_not_readable: {result.stderr.strip()}")
-        return 1
-    try:
-        data = json.loads(result.stdout)
-    except json.JSONDecodeError as exc:
-        print(f"release_not_json: {exc}")
-        return 1
+    data = read_release(repo, tag)
 
     body = data.get("body") or ""
     print(f"release_source: gh release view {tag} --repo {repo}")
