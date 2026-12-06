@@ -1,0 +1,67 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "completed_at": "2026-12-06T02:00:19.735Z",
+  "dimension_dispositions": {
+    "reuse": {
+      "kind": "folded",
+      "node": "vocabulary-for-current-gaps-s3",
+      "recorded_at": "2026-12-06T02:01:06.115620+00:00"
+    }
+  },
+  "dispatched_at": "2026-12-06T01:36:15Z",
+  "findings": [
+    {
+      "file": "tests/grammar/test_dd_gap_vocabulary.py",
+      "line": 1268,
+      "severity": "non-blocking",
+      "summary": "test_gap_reject_token_is_unregistered re-implements the existing test_rejected_spelling_is_not_registered (line 1178) with an identical body instead of extending its parametrize list; test_gap_addition_round_trips and test_gap_reuse_name_round_trips likewise parallel test_source_quantity_round_trips / test_reused_token_keeps_exact_registrations rather than folding the 46 add and 49 reject rows into the existing CASES table, contrary to the dispatch instruction to add cases to CASES rather than a parallel family."
+    },
+    {
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s3.html",
+      "line": 108,
+      "severity": "non-blocking",
+      "summary": "The gate note states both arms ran at the dispatch base revision ceba765, but the head arm reports 1711 tests against the base's 1496 and ran in the worktree at the additions commit ac3d470; the after-grammar-suite.log header likewise names ceba765. The head evidence is real but its recorded revision mislabels it as the base, so the receipt's provenance does not tie to the head commit."
+    },
+    {
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s3.html",
+      "line": 66,
+      "severity": "non-blocking",
+      "summary": "The page says '42 rejected spellings are asserted absent' but the membership test asserts 49 token/segment pairs (42 concepts expanding to 49 spellings, cooling_loop tested under two segments); the reject set is literal in the test with no mechanical derivation from decisions.json, whose reject rows carry no token field, so an omitted reject spelling would go undetected."
+    },
+    {
+      "file": "imas_standard_names/grammar/vocabularies/locus_registry.yml",
+      "line": 990,
+      "severity": "non-blocking",
+      "summary": "The section comments 'Added for ...' (also geometry_carriers.yml:159, physical_bases.yml:1004, processes.yml:147, qualifiers.yml:328, subjects.yml:210) are changelog prose naming a past change rather than stating the mechanism, which the repository naming and comment hygiene rules ask to be rewritten as the rule itself."
+    }
+  ],
+  "notes": {
+    "independent_checks_run": [
+      "matched all 46 GAP_ADDITIONS rows (token, declared segment, definition, example) against docs/evidence/vocabulary-for-current-gaps/decisions.json: 0 token/definition/example mismatches",
+      "matched GAP_REUSE 27 against the decisions reuse names: exact set match",
+      "matched GAP_REJECT 49 token/segment pairs to the 42 reject concepts: every reject concept is represented",
+      "ran build-grammar --check in the delivered worktree: in sync, EXIT=0",
+      "re-ran tests/grammar/test_dd_gap_vocabulary.py at the delivered worktree: 340 passed, EXIT=0",
+      "read baseline-grammar-suite.log 1496 passed EXIT=0, after-grammar-suite.log 1711 passed EXIT=0, negative-control-round-trip.log 3 failed EXIT=1"
+    ],
+    "negative_control": "Read, not re-run: removing zonal reddens its round-trip test EXIT=1; the all-tokens log is a 46/46 summary, corroborative only."
+  },
+  "project": "imas-standard-names",
+  "review_run_id": "r-20261206T013430470700-review-of-vocabulary-for-current-gaps-s3-81f3166312cb",
+  "reviewed_base_sha": "ceba7653efcd34e2b2c83d464194048081edc6f2",
+  "reviewed_head_sha": "81f3166312cba97ea58a33248ec8cf50f6747593",
+  "reviewed_run_id": "r-20261205T201025620891-vocabulary-for-current-gaps-s3",
+  "scores": {
+    "durability": 17,
+    "evidence": 16,
+    "fit": 16,
+    "goal_fidelity": 18,
+    "reuse": 5,
+    "scope_discipline": 18
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-06T01:56:13.287395+00:00",
+  "total": 90
+}
