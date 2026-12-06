@@ -1,0 +1,62 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "completed_at": "2026-12-06T03:46:14.351Z",
+  "dispatched_at": "2026-12-06T03:25:53Z",
+  "findings": [
+    {
+      "file": "tests/grammar/test_dd_gap_vocabulary.py",
+      "line": 1150,
+      "severity": "non-blocking",
+      "summary": "_RECORD_PATH and _decisions (line 1164) re-implement RECORD_PATH and by_outcome in tests/grammar/test_vocabulary_decision_record.py:19,42. The record-reading capability already has an owner in the same test package; the worklist test forks it instead of sharing it."
+    },
+    {
+      "file": "tests/grammar/test_dd_gap_vocabulary.py",
+      "line": 653,
+      "severity": "non-blocking",
+      "summary": "The 46 add rows are hand-copied literals from decisions.json, while the reuse and reject sets are derived from the record. No test reads _decisions(\"add\") or compares the CASES add rows to the record, so an edit to an add row's definition or example in decisions.json would leave the suite green even though the record and the grammar test then disagree."
+    },
+    {
+      "file": "docs/evidence/fragments/vocabulary-for-current-gaps/vocabulary-for-current-gaps-s3.html",
+      "line": 66,
+      "severity": "non-blocking",
+      "summary": "The page says '42 rejected spellings are asserted absent'; the record declares 49 token/segment spellings across 42 reject concepts and the test asserts 49. The prior review recorded this and it survives unchanged at the head."
+    },
+    {
+      "file": "tests/grammar/test_dd_gap_vocabulary.py",
+      "line": 1225,
+      "severity": "non-blocking",
+      "summary": "REUSE_REGISTRATIONS silently drops any record token absent from _PINNED_SEGMENTS, and test_every_reused_token_is_pinned skips a token once _segment_set(token) is empty, so a reuse token removed from the grammar loses its registration assertion instead of failing. Only the name round-trip remains to catch it."
+    }
+  ],
+  "notes": {
+    "independent_checks_run": [
+      "matched all 46 add rows against decisions.json token/segment/definition/example: 0 mismatches",
+      "confirmed decisions.json holds 46 add, 27 reuse, 42 reject (49 declared spellings) and 15 grammar-slot rows",
+      "confirmed every reject row declares a spellings field and the count is 49; the test pins _REJECT_SPELLING_COUNT = 49",
+      "confirmed the reuse parametrisation is derived from the record's 27 reuse names and the pinned segment table is literal, independent of SEGMENT_TOKEN_MAP",
+      "confirmed the delta's tree at 0f0ac42 matches the head tree for the test file, vocabularies and generated model_types.py: the three later commits touch only the evidence fragment",
+      "read baseline-grammar-suite.log (1496 passed, EXIT=0 at ceba7653) and after-grammar-suite.log (1667 passed, EXIT=0 at 0f0ac42)",
+      "read negative-control-all-tokens.log: 46 of 46 added tokens fail their round-trip case when removed at 4c89bc5, with 46 passed as the restored positive control"
+    ],
+    "negative_control": "Read, not re-run: removing the zonal qualifier reddens test_source_quantity_round_trips[zonal:zonal_electrostatic_potential] EXIT=1; the head revision of this delta carried the same per-token sweep.",
+    "reviewed_diff": "81f3166312cba97ea58a33248ec8cf50f6747593..1a2542ea2a3868748306d5e0811d62d9c7d5644d (4 commits: 0f0ac42, d9d8c47, 4c89bc5, 1a2542e), the commits gained since the prior review at 81f3166"
+  },
+  "project": "imas-standard-names",
+  "review_run_id": "r-20261206T032427874080-review-of-vocabulary-for-current-gaps-s3-1a2542ea2a38",
+  "reviewed_base_sha": "81f3166312cba97ea58a33248ec8cf50f6747593",
+  "reviewed_head_sha": "1a2542ea2a3868748306d5e0811d62d9c7d5644d",
+  "reviewed_run_id": "r-20261205T201025620891-vocabulary-for-current-gaps-s3",
+  "scores": {
+    "durability": 18,
+    "evidence": 17,
+    "fit": 18,
+    "goal_fidelity": 18,
+    "reuse": 12,
+    "scope_discipline": 18
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-06T04:40:00.000000+00:00",
+  "total": 101
+}
