@@ -1000,3 +1000,60 @@ bases:
     kind: tensor
     inherently_dimensional: true
     definition: A rank-two tensor whose contraction with a surface normal gives force per unit area transmitted across that surface.
+
+  # Added for DD quantities with no irreducible registered base.
+  readout_time:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: true
+    definition: Duration required to read out the charge accumulated on a detector array after an exposure.
+  volume_element:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: true
+    definition: Elementary volume of one cell of a computational grid, used for volume-weighted integration.
+  greens_function:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: false
+    definition: Unit-impulse transfer kernel of a detector response to a specified event type.
+  latency:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: true
+    definition: Delay between a command and the start of the actuator response.
+  threshold_fraction:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: false
+    definition: Fraction of a pre-disruptive reference value at which a decay time is evaluated.
+  time_step:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: true
+    definition: Interval between successive stored simulation steps.
+  metric_coefficient:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: false
+    definition: Component of the metric tensor of a coordinate system.
+  sublimation_energy:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: true
+    definition: Energy required to sublimate one particle of a species.
+  flux_expansion:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: false
+    definition: Ratio of magnetic flux density between two nearby points on a divertor target.
+  ripple_amplitude:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: true
+    definition: Amplitude of the non-axisymmetric magnetic-field ripple.
+  humidity:
+    aliases: []
+    kind: scalar
+    inherently_dimensional: false
+    definition: Mass concentration of water vapour in air.

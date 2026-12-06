@@ -6,7 +6,7 @@ from importlib.resources import files
 import pytest
 import yaml
 
-from imas_standard_names import compose, parse
+from imas_standard_names import ParseError, compose, parse
 from imas_standard_names.grammar.constants import SEGMENT_TOKEN_MAP
 from imas_standard_names.grammar.ir import StandardNameIR
 
@@ -641,6 +641,463 @@ CASES = [
 ]
 
 
+# --- Worklist additions ---------------------------------
+
+"""Token / example rows from the committed vocabulary-gap worklist.
+
+Each ``add`` decision in the committed vocabulary-gap worklist
+contributes one row: the token, the vocabulary file and segment-map key it
+lands in, its definition, and the worklist example name the grammar must
+parse and round-trip. ``GAP_REUSE`` lists the worklist reuse spellings and
+``GAP_REJECT`` the tokens the worklist rejected, by the segment they were
+proposed for.
+"""
+
+
+GAP_ADDITIONS = [
+    (
+        "electric",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to power carried as electrical energy.",
+        "electric_power",
+    ),
+    (
+        "first_grid_coordinate",
+        "geometric_base",
+        "geometry_carriers.yml",
+        "Coordinate values along the first ordinal axis of a computational grid.",
+        "first_grid_coordinate",
+    ),
+    (
+        "second_grid_coordinate",
+        "geometric_base",
+        "geometry_carriers.yml",
+        "Coordinate values along the second ordinal axis of a computational grid.",
+        "second_grid_coordinate",
+    ),
+    (
+        "readout_time",
+        "physical_base",
+        "physical_bases.yml",
+        "Duration required to read out the charge accumulated on a detector array after an exposure.",
+        "readout_time",
+    ),
+    (
+        "thick_line_endpoint",
+        "position",
+        "locus_registry.yml",
+        "One of the two end points of a thick-line representation of a conductor cross-section.",
+        "radial_coordinate_of_thick_line_endpoint",
+    ),
+    (
+        "volume_element",
+        "physical_base",
+        "physical_bases.yml",
+        "Elementary volume of one cell of a computational grid, used for volume-weighted integration.",
+        "volume_element",
+    ),
+    (
+        "marker_particle",
+        "object",
+        "locus_registry.yml",
+        "A Monte Carlo marker particle whose phase-space position is stored by a distribution source.",
+        "position_of_marker_particle",
+    ),
+    (
+        "sphere_center",
+        "position",
+        "locus_registry.yml",
+        "Centre of the sphere that defines a mirror surface.",
+        "vertical_coordinate_of_sphere_center",
+    ),
+    (
+        "flux_limiter",
+        "object",
+        "locus_registry.yml",
+        "Tabulation grid on which a transport-model flux-limiter coefficient is defined.",
+        "radial_coordinate_of_flux_limiter",
+    ),
+    (
+        "levelset",
+        "geometry",
+        "locus_registry.yml",
+        "A level-set contour of a scalar field.",
+        "vertical_coordinate_of_levelset",
+    ),
+    (
+        "contour_node",
+        "position",
+        "locus_registry.yml",
+        "Node of a contour tree built from level sets of a scalar field.",
+        "vertical_coordinate_of_contour_node",
+    ),
+    (
+        "grad_shafranov",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to the Grad-Shafranov equilibrium equation.",
+        "grad_shafranov_residual",
+    ),
+    (
+        "normalized_volume_coordinate",
+        "geometric_base",
+        "geometry_carriers.yml",
+        "Radial coordinate equal to the square root of the enclosed volume normalised to the boundary-enclosed volume.",
+        "normalized_volume_coordinate",
+    ),
+    (
+        "arc_of_circle_start",
+        "position",
+        "locus_registry.yml",
+        "Start point of one arc in an arc-of-circle geometry representation.",
+        "radial_coordinate_of_arc_of_circle_start",
+    ),
+    (
+        "perturbed_electrostatic_potential",
+        "process",
+        "processes.yml",
+        "Contribution of the perturbed electrostatic potential to a transport flux.",
+        "momentum_flux_due_to_perturbed_electrostatic_potential",
+    ),
+    (
+        "zonal",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to the zonal-flow (ky = 0) spectral component.",
+        "zonal_electrostatic_potential",
+    ),
+    (
+        "geometric",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to a geometric factor of the owning object.",
+        "geometric_factor_of_flux_loop",
+    ),
+    (
+        "fluid",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to a model fluid species group.",
+        "fluid_count",
+    ),
+    (
+        "greens_function",
+        "physical_base",
+        "physical_bases.yml",
+        "Unit-impulse transfer kernel of a detector response to a specified event type.",
+        "greens_function_of_neutron_detector",
+    ),
+    (
+        "numerator",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to the numerator polynomial of a transfer function.",
+        "numerator_coefficient_of_filter",
+    ),
+    (
+        "field_line_start",
+        "position",
+        "locus_registry.yml",
+        "Starting point of a traced magnetic field line.",
+        "radial_coordinate_of_field_line_start",
+    ),
+    (
+        "sweep",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to a single frequency sweep of a wave diagnostic.",
+        "sweep_duration",
+    ),
+    (
+        "quadrature",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to the quadrature (Q) component of an in-phase/quadrature signal pair.",
+        "quadrature_voltage",
+    ),
+    (
+        "orbit",
+        "position",
+        "locus_registry.yml",
+        "Path traced by a particle marker through phase space.",
+        "time_along_orbit",
+    ),
+    (
+        "fibre_image",
+        "geometry",
+        "locus_registry.yml",
+        "Image of an optical fibre formed on a spectrometer focal plane.",
+        "radius_of_fibre_image",
+    ),
+    (
+        "latency",
+        "physical_base",
+        "physical_bases.yml",
+        "Delay between a command and the start of the actuator response.",
+        "latency",
+    ),
+    (
+        "threshold_fraction",
+        "physical_base",
+        "physical_bases.yml",
+        "Fraction of a pre-disruptive reference value at which a decay time is evaluated.",
+        "threshold_fraction",
+    ),
+    (
+        "time_step",
+        "physical_base",
+        "physical_bases.yml",
+        "Interval between successive stored simulation steps.",
+        "time_step",
+    ),
+    (
+        "annulus_centreline",
+        "geometry",
+        "locus_registry.yml",
+        "Centreline of an annular shell, the locus midway between its inner and outer surfaces.",
+        "radial_coordinate_of_annulus_centreline",
+    ),
+    (
+        "oblique_reference_point",
+        "position",
+        "locus_registry.yml",
+        "Reference point of an oblique geometry representation.",
+        "position_of_oblique_reference_point",
+    ),
+    (
+        "other_isotope",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to the other isotope of a two-isotope mixture.",
+        "ratio_of_neutral_density_to_other_isotope_neutral_density",
+    ),
+    (
+        "metric_coefficient",
+        "physical_base",
+        "physical_bases.yml",
+        "Component of the metric tensor of a coordinate system.",
+        "ratio_of_metric_coefficient_to_square_of_magnetic_field_magnitude",
+    ),
+    (
+        "beamlet",
+        "device",
+        "locus_registry.yml",
+        "Elementary beam component of an NBI beamlet group.",
+        "radius_of_beamlet",
+    ),
+    (
+        "sublimation_energy",
+        "physical_base",
+        "physical_bases.yml",
+        "Energy required to sublimate one particle of a species.",
+        "sublimation_energy",
+    ),
+    (
+        "flux_expansion",
+        "physical_base",
+        "physical_bases.yml",
+        "Ratio of magnetic flux density between two nearby points on a divertor target.",
+        "flux_expansion",
+    ),
+    (
+        "ripple_amplitude",
+        "physical_base",
+        "physical_bases.yml",
+        "Amplitude of the non-axisymmetric magnetic-field ripple.",
+        "ripple_amplitude",
+    ),
+    (
+        "maxwell",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to the Maxwell electromagnetic stress.",
+        "maxwell_stress",
+    ),
+    (
+        "atom",
+        "subject",
+        "subjects.yml",
+        "An atom of a chemical element.",
+        "atom_count",
+    ),
+    (
+        "photon",
+        "subject",
+        "subjects.yml",
+        "A photon of the measured radiation field.",
+        "photon_count",
+    ),
+    (
+        "spatial_resolution",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to the spatial resolution of an instrument.",
+        "spatial_resolution_width",
+    ),
+    (
+        "loss",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to power lost from a system.",
+        "loss_power",
+    ),
+    (
+        "humidity",
+        "physical_base",
+        "physical_bases.yml",
+        "Mass concentration of water vapour in air.",
+        "humidity",
+    ),
+    (
+        "energy_multiplication",
+        "qualifier",
+        "qualifiers.yml",
+        "Attribution to the ratio of fusion energy to input energy.",
+        "energy_multiplication_factor",
+    ),
+    (
+        "divergence",
+        "qualifier",
+        "qualifiers.yml",
+        "Angular spread of a beam about its central direction, measured as the e-folding half-angle of the beam density.",
+        "divergence_angle_of_beamlet_group",
+    ),
+    (
+        "plasma_current",
+        "process",
+        "processes.yml",
+        "Attribution of a pressure contribution to the plasma current.",
+        "plasma_pressure_due_to_plasma_current",
+    ),
+    (
+        "scattering",
+        "process",
+        "processes.yml",
+        "Attribution of a transport or loss term to scattering.",
+        "heat_flux_due_to_scattering",
+    ),
+]
+
+GAP_REUSE = [
+    "horizontal_count_of_detector_pixel",
+    "radius_of_fibre_bundle",
+    "normalized_distribution_moment",
+    "toroidal_perturbed_magnetic_vector_potential",
+    "normalized_poloidal_flux_coordinate",
+    "total_ion_energy",
+    "toroidal_angle_of_fibre_bundle",
+    "position_of_rectangle_center",
+    "position_of_annulus_center",
+    "position_of_detector",
+    "heat_flux",
+    "strain",
+    "spectral_intensity",
+    "product_of_toroidal_vacuum_magnetic_field_and_major_radius",
+    "ratio_of_current_to_magnetic_field_magnitude",
+    "ratio_of_square_of_radial_derivative_of_pressure_to_square_of_magnetic_field_magnitude",
+    "derivative_of_area_with_respect_to_poloidal_magnetic_flux_coordinate",
+    "derivative_of_pressure_with_respect_to_poloidal_magnetic_flux_coordinate",
+    "derivative_of_volume_with_respect_to_poloidal_magnetic_flux_coordinate",
+    "line_integrated_density",
+    "inner_outer_separatrix_distance",
+    "confinement_enhancement_factor",
+    "normalized_toroidal_beta",
+    "inner_half_width_of_emissivity_peak",
+    "tilt_angle_of_beamlet_group",
+    "poloidal_magnetic_flux",
+    "electron_temperature",
+]
+
+GAP_REJECT = [
+    ("position", "bin"),
+    ("position", "townsend_or_closed_grid_position"),
+    ("position", "townsend_or_closed_position"),
+    ("physical_base", "sign"),
+    ("physical_base", "current_alignment"),
+    ("physical_base", "effective_helical_ripple"),
+    ("physical_base", "image_diameter"),
+    ("qualifier", "additional"),
+    ("qualifier", "crushing"),
+    ("qualifier", "exponential"),
+    ("qualifier", "fiber"),
+    ("qualifier", "horizontal"),
+    ("qualifier", "lithium_6"),
+    ("qualifier", "inertial"),
+    ("qualifier", "low"),
+    ("qualifier", "molecule"),
+    ("qualifier", "plateau"),
+    ("qualifier", "rotation"),
+    ("position", "pellet_shell"),
+    ("position", "injection_point"),
+    ("position", "camera_dimensions"),
+    ("physical_base", "vocab_gap"),
+    ("physical_base", "electromagnetic_super_potential"),
+    ("device", "channel"),
+    ("device", "diagnostic_channel"),
+    ("device", "interferometer_channel"),
+    ("device", "ece_diagnostic"),
+    ("device", "polychromator"),
+    ("device", "spectrometer_x_ray_crystal_channel"),
+    ("device", "faraday_angle_constraint"),
+    ("device", "focs"),
+    ("device", "circuit"),
+    ("device", "cooling_loop"),
+    ("object", "cooling_loop"),
+    ("device", "supply"),
+    ("device", "power_supply"),
+    ("device", "pf_power_supply"),
+    ("qualifier", "azimuthal"),
+    ("qualifier", "co_injected"),
+    ("qualifier", "fragmentation_gas"),
+    ("qualifier", "propellant"),
+    ("qualifier", "propellant_gas"),
+    ("qualifier", "shattering"),
+    ("qualifier", "shell"),
+    ("qualifier", "image_up"),
+    ("qualifier", "mechanical"),
+    ("qualifier", "physical"),
+    ("qualifier", "relative"),
+    ("qualifier", "open"),
+]
+
+
+# Earlier worklist tokens whose example names must keep round-tripping.
+ROUND_TRIP = [
+    "photon_energy",
+    "lower_bound_photon_energy",
+    "upper_bound_photon_energy",
+    "vacuum_wavelength_of_polarimeter_beam",
+    "current_density_due_to_avalanche",
+    "particle_flux_due_to_first_orbit_loss",
+    "power_due_to_line_radiation",
+    "power_due_to_synchrotron_radiation",
+    "faraday_angle",
+    "ordinary_mode_temperature",
+    "extraordinary_mode_temperature",
+    "motional_stark_angle",
+    "straight_field_line_angle",
+    "reynolds_pressure",
+    "implicit_source",
+    "explicit_source",
+    "back_surface_temperature",
+    "front_surface_temperature",
+    "radiance",
+    "brightness",
+    "instrument_function",
+    "rotational_transform",
+    "psi_star",
+    "ionisation_potential",
+    "current_of_conductor",
+    "current_of_coil_conductor",
+    "position_of_coil_conductor_element",
+    "area_of_conductor_cross_section",
+    "radius_of_aperture",
+    "curvature_of_filter_window",
+    "width_of_fibre_bundle",
+]
+
+
 @pytest.fixture(scope="module")
 def vocabulary_sources() -> dict[str, str]:
     root = files("imas_standard_names.grammar") / "vocabularies"
@@ -734,3 +1191,111 @@ def test_reused_token_keeps_exact_registrations(token: str, segments: set[str]) 
     assert {
         segment for segment, tokens in SEGMENT_TOKEN_MAP.items() if token in tokens
     } == segments
+
+
+@pytest.fixture(scope="module")
+def gap_worklist_sources() -> dict[str, tuple[str, object]]:
+    root = files("imas_standard_names.grammar") / "vocabularies"
+    sources: dict[str, tuple[str, object]] = {}
+    for _, _, filename, _, _ in GAP_ADDITIONS:
+        if filename not in sources:
+            text = (root / filename).read_text()
+            sources[filename] = (text, yaml.safe_load(text))
+    return sources
+
+
+@pytest.mark.parametrize(
+    ("token", "segment", "filename", "definition", "example"),
+    GAP_ADDITIONS,
+    ids=[f"{row[0]}:{row[4]}" for row in GAP_ADDITIONS],
+)
+def test_gap_addition_round_trips(
+    token: str, segment: str, filename: str, definition: str, example: str
+) -> None:
+    result = parse(example, strict=True)
+    assert compose(result.ir) == example
+    assert parse(compose(result.ir), strict=True).ir == result.ir
+
+
+@pytest.mark.parametrize(
+    ("token", "segment"),
+    [(row[0], row[1]) for row in GAP_ADDITIONS],
+    ids=[f"{row[0]}:{row[1]}" for row in GAP_ADDITIONS],
+)
+def test_gap_addition_token_is_registered(token: str, segment: str) -> None:
+    assert token in SEGMENT_TOKEN_MAP[segment]
+
+
+@pytest.mark.parametrize(
+    ("token", "segment", "filename", "definition", "example"),
+    GAP_ADDITIONS,
+    ids=[f"{row[0]}:{row[2]}" for row in GAP_ADDITIONS],
+)
+def test_gap_addition_definition_is_in_source(
+    token: str,
+    segment: str,
+    filename: str,
+    definition: str,
+    example: str,
+    gap_worklist_sources: dict[str, tuple[str, object]],
+) -> None:
+    text, data = gap_worklist_sources[filename]
+    if filename in ("qualifiers.yml", "processes.yml"):
+        assert f"- {token}  # {definition}" in text
+    elif filename == "physical_bases.yml":
+        assert data["bases"][token]["definition"] == definition
+    elif filename == "geometry_carriers.yml":
+        assert data["carriers"][token]["definition"] == definition
+    elif filename == "subjects.yml":
+        assert data[token]["definition"] == definition
+    elif filename == "locus_registry.yml":
+        assert data["loci"][token]["definition"] == definition
+    else:  # pragma: no cover - defensive: a new file needs its own branch
+        raise AssertionError(f"no definition lookup for {filename}")
+
+
+@pytest.mark.parametrize("name", GAP_REUSE, ids=lambda name: name)
+def test_gap_reuse_name_round_trips(name: str) -> None:
+    result = parse(name, strict=True)
+    assert compose(result.ir) == name
+
+
+@pytest.mark.parametrize(
+    ("segment", "token"),
+    GAP_REJECT,
+    ids=[f"{row[1]}:{row[0]}" for row in GAP_REJECT],
+)
+def test_gap_reject_token_is_unregistered(segment: str, token: str) -> None:
+    assert token not in SEGMENT_TOKEN_MAP.get(segment, ())
+
+
+def test_pellet_injector_settled_spelling_round_trips() -> None:
+    """The worklist settles the expressible pellet-injector spellings.
+
+    The required ``half_opening_angle_along_minor_axis_of_pellet_injector``
+    states an axis-plane-qualified opening angle, which the worklist records as
+    a missing grammar slot and adds no token for; the spellings it settles as
+    expressible with the existing vocabulary must parse and round-trip.
+    """
+    required = "half_opening_angle_along_minor_axis_of_pellet_injector"
+    with pytest.raises(ParseError):
+        parse(required, strict=True)
+    for name in ("angle_of_pellet_injector", "minor_angle_of_pellet_injector"):
+        result = parse(name, strict=True)
+        assert compose(result.ir) == name
+
+
+@pytest.mark.parametrize("name", ROUND_TRIP)
+def test_worklist_vocabulary_round_trips(name: str) -> None:
+    """Round-trip coverage for tokens registered before this worklist."""
+    assert compose(parse(name, strict=True).ir) == name
+
+
+def test_lower_bound_renders_as_leading_qualifier() -> None:
+    """``lower_bound`` is a prefix qualifier like ``upper_bound``.
+
+    The trailing ``<base>_lower_bound`` form is not canonical and must not
+    round-trip.
+    """
+    with pytest.raises(ParseError):
+        parse("photon_energy_lower_bound", strict=True)

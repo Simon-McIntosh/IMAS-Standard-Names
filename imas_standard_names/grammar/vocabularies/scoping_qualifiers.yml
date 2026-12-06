@@ -62,3 +62,4 @@ scoping_qualifiers:
   - linear # linear(-phase) <X> (linear plasma decay time)
   - stray # stray <X> (stray magnetic field)
   - sourced # the additive source contribution to the whole physical quantity
+  - other_isotope # the other isotope of a two-isotope mixture — scopes the species phrase (other_isotope_neutral_density)

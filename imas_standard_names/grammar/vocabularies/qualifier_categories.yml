@@ -22,6 +22,7 @@ qualifier_categories:
     - slow_wave
     - sonic
     - wave
+    - zonal
 
   # Source / drive mechanism and material
   source:
@@ -61,6 +62,8 @@ qualifier_categories:
     - surface
     - tangency
     - volumetric
+    - geometric
+    - divergence
 
   # State, condition, mode, and named-physics qualifiers
   state:
@@ -88,6 +91,8 @@ qualifier_categories:
     - transient
     - upper_bound
     - vacuum
+    - grad_shafranov
+    - maxwell
 
   # Energy type and power/flux direction
   energy:
@@ -105,6 +110,9 @@ qualifier_categories:
     - radiated
     - rotational
     - stored
+    - electric
+    - loss
+    - energy_multiplication
 
   # Measurement, diagnostic method, and signal qualifiers
   diagnostic:
@@ -135,6 +143,9 @@ qualifier_categories:
     - trigger
     - twist
     - viewing
+    - sweep
+    - quadrature
+    - spatial_resolution
 
   # Wave polarization and sign/polarity
   # Handedness convention: rotation sense of the wave E-field about the
@@ -172,6 +183,8 @@ qualifier_categories:
     # NOTE: 'plasma' moved to channel_qualifiers.yml (binds to the transport
     # channel: plasma_momentum_flux). It is no longer a base-binding qualifier.
     - slow
+    - fluid
+    - other_isotope
 
   # Engineering subsystem and numerical-split qualifiers
   engineering:
@@ -181,6 +194,7 @@ qualifier_categories:
     - implicit
     - prefill
     - requested
+    - numerator
 
   # Fusion reaction channel (reactant pair; dual-role with subjects.yml).
   # Routed to the qualifier segment only when a product subject follows.

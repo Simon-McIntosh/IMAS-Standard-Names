@@ -324,3 +324,19 @@
 
 # Unit convention; its definition is held in conventions/concepts.yml.
 - equivalent_electron
+
+# Added for quantities that had no registered modifier.
+- electric  # Attribution to power carried as electrical energy.
+- grad_shafranov  # Attribution to the Grad-Shafranov equilibrium equation.
+- zonal  # Attribution to the zonal-flow (ky = 0) spectral component.
+- geometric  # Attribution to a geometric factor of the owning object.
+- fluid  # Attribution to a model fluid species group.
+- numerator  # Attribution to the numerator polynomial of a transfer function.
+- sweep  # Attribution to a single frequency sweep of a wave diagnostic.
+- quadrature  # Attribution to the quadrature (Q) component of an in-phase/quadrature signal pair.
+- other_isotope  # Attribution to the other isotope of a two-isotope mixture.
+- maxwell  # Attribution to the Maxwell electromagnetic stress.
+- spatial_resolution  # Attribution to the spatial resolution of an instrument.
+- loss  # Attribution to power lost from a system.
+- energy_multiplication  # Attribution to the ratio of fusion energy to input energy.
+- divergence  # Angular spread of a beam about its central direction, measured as the e-folding half-angle of the beam density.

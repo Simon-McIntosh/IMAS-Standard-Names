@@ -986,3 +986,57 @@ loci:
     type: region
     allowed_relations: [over]
     definition: The spatial region enclosed by the vacuum-vessel boundary.
+
+  # Added for physical objects and geometry loci that had no registered token.
+  thick_line_endpoint:
+    type: position
+    allowed_relations: [at, of, along]
+    definition: One of the two end points of a thick-line representation of a conductor cross-section.
+  marker_particle:
+    type: entity
+    allowed_relations: [of]
+    definition: A Monte Carlo marker particle whose phase-space position is stored by a distribution source.
+  sphere_center:
+    type: position
+    allowed_relations: [at, of, along]
+    definition: Centre of the sphere that defines a mirror surface.
+  flux_limiter:
+    type: entity
+    allowed_relations: [of]
+    definition: Tabulation grid on which a transport-model flux-limiter coefficient is defined.
+  levelset:
+    type: geometry
+    allowed_relations: [at, of, over]
+    definition: A level-set contour of a scalar field.
+  contour_node:
+    type: position
+    allowed_relations: [at, of, along]
+    definition: Node of a contour tree built from level sets of a scalar field.
+  arc_of_circle_start:
+    type: position
+    allowed_relations: [at, of, along]
+    definition: Start point of one arc in an arc-of-circle geometry representation.
+  field_line_start:
+    type: position
+    allowed_relations: [at, of, along]
+    definition: Starting point of a traced magnetic field line.
+  orbit:
+    type: position
+    allowed_relations: [at, of, along]
+    definition: Path traced by a particle marker through phase space.
+  fibre_image:
+    type: geometry
+    allowed_relations: [at, of, over]
+    definition: Image of an optical fibre formed on a spectrometer focal plane.
+  annulus_centreline:
+    type: geometry
+    allowed_relations: [at, of, over]
+    definition: Centreline of an annular shell, the locus midway between its inner and outer surfaces.
+  oblique_reference_point:
+    type: position
+    allowed_relations: [at, of, along]
+    definition: Reference point of an oblique geometry representation.
+  beamlet:
+    type: entity
+    allowed_relations: [of]
+    definition: Elementary beam component of an NBI beamlet group.
