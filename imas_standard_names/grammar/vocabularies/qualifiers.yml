@@ -325,7 +325,8 @@
 # Unit convention; its definition is held in conventions/concepts.yml.
 - equivalent_electron
 
-# Added for quantities that had no registered modifier.
+# Prefix modifiers that attribute a quantity to a mechanism, a component
+# or a model role.
 - electric  # Attribution to power carried as electrical energy.
 - grad_shafranov  # Attribution to the Grad-Shafranov equilibrium equation.
 - zonal  # Attribution to the zonal-flow (ky = 0) spectral component.

@@ -1001,7 +1001,8 @@ bases:
     inherently_dimensional: true
     definition: A rank-two tensor whose contraction with a surface normal gives force per unit area transmitted across that surface.
 
-  # Added for DD quantities with no irreducible registered base.
+  # Irreducible scalar bases for detector readout, grid cells, transfer
+  # kernels, model coefficients and material properties.
   readout_time:
     aliases: []
     kind: scalar

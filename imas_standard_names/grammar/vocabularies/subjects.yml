@@ -207,7 +207,7 @@ lithium_6:
   definition: >-
     The lithium isotope with mass number six, whose abundance is measured
     relative to total lithium in the blanket.
-# Added for species that had no subject token.
+# Particle species and populations that act as the subject of a quantity.
 atom:
   charge_classes: []
   definition: An atom of a chemical element.

@@ -614,7 +614,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "The DD leaf is a variable-shape geometry container whose axis count, unit and meaning are set by the sibling geometry_content/object type. It states no single physical observable, so no standard name is owed for the container itself."
+      "detail": "The DD leaf is a variable-shape geometry container whose axis count, unit and meaning are set by the sibling geometry_content/object type. It states no single physical observable, so no standard name is owed for the container itself.",
+      "spellings": []
     },
     {
       "concept": "dimension-dependent measure of a GGD grid object",
@@ -771,7 +772,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "The leaf is a dimensionless value selected by a sibling statistics_type and applied to a parent quantity; neither the statistic nor the underlying quantity is fixed by the leaf, so it names no observable."
+      "detail": "The leaf is a dimensionless value selected by a sibling statistics_type and applied to a parent quantity; neither the statistic nor the underlying quantity is fixed by the leaf, so it names no observable.",
+      "spellings": []
     },
     {
       "concept": "coordinate of the transport flux-limiter grid",
@@ -1370,7 +1372,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A dimensionless numerical scale that maps an arbitrary-amplitude eigenfunction to a saturated amplitude; it is a model normalisation constant, not a measured or modelled physical observable."
+      "detail": "A dimensionless numerical scale that maps an arbitrary-amplitude eigenfunction to a saturated amplitude; it is a model normalisation constant, not a measured or modelled physical observable.",
+      "spellings": []
     },
     {
       "concept": "toroidal component of the perturbed magnetic vector potential",
@@ -1466,7 +1469,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A controller model coefficient whose meaning is fixed by the supply circuit model; it is not a plasma, machine or measurement observable."
+      "detail": "A controller model coefficient whose meaning is fixed by the supply circuit model; it is not a plasma, machine or measurement observable.",
+      "spellings": []
     },
     {
       "concept": "numerator coefficients of a transfer function",
@@ -1579,7 +1583,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "Histogram bin boundaries are binning metadata whose unit follows the sampled quantity; they are not a plasma or geometric observable."
+      "detail": "Histogram bin boundaries are binning metadata whose unit follows the sampled quantity; they are not a plasma or geometric observable.",
+      "spellings": [
+        {
+          "segment": "position",
+          "token": "bin"
+        }
+      ]
     },
     {
       "concept": "total ion energy",
@@ -1698,7 +1708,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A dimensionless line-of-sight position parameter used by a moving-mode spectrometer model; it is a model parameter rather than a geometric coordinate or physical observable."
+      "detail": "A dimensionless line-of-sight position parameter used by a moving-mode spectrometer model; it is a model parameter rather than a geometric coordinate or physical observable.",
+      "spellings": []
     },
     {
       "concept": "toroidal angle of a fibre-bundle centre",
@@ -1873,7 +1884,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A fitted mtanh shape coefficient; it is a fit parameter, not a physical quantity, and the registered qualifier `alpha` denotes alpha particles rather than a fit exponent."
+      "detail": "A fitted mtanh shape coefficient; it is a fit parameter, not a physical quantity, and the registered qualifier `alpha` denotes alpha particles rather than a fit exponent.",
+      "spellings": []
     },
     {
       "concept": "radial decay length of a physical quantity",
@@ -1964,7 +1976,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "The DD leaves are generic solver control parameters or the solver's unnamed primary quantity; the physical meaning is supplied by an unstated sibling identifier, so no fixed observable is stated."
+      "detail": "The DD leaves are generic solver control parameters or the solver's unnamed primary quantity; the physical meaning is supplied by an unstated sibling identifier, so no fixed observable is stated.",
+      "spellings": []
     },
     {
       "concept": "BRDF model coefficients of a wall surface",
@@ -1981,7 +1994,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "Parameterised bidirectional-reflectance model coefficients whose meaning is set by the sibling BRDF model; reflectivity is a settled different quantity, so no single optical observable is owed."
+      "detail": "Parameterised bidirectional-reflectance model coefficients whose meaning is set by the sibling BRDF model; reflectivity is a settled different quantity, so no single optical observable is owed.",
+      "spellings": []
     },
     {
       "concept": "centre of a rectangular geometry",
@@ -3009,7 +3023,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A bin boundary is binning metadata for an instrument function, not a geometric coordinate."
+      "detail": "A bin boundary is binning metadata for an instrument function, not a geometric coordinate.",
+      "spellings": []
     },
     {
       "concept": "discretization-frame grid position",
@@ -3256,7 +3271,17 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "The token encodes a storage selection between two position arrays in its spelling; the stored values are ordinary position coordinates, and the selection belongs in metadata."
+      "detail": "The token encodes a storage selection between two position arrays in its spelling; the stored values are ordinary position coordinates, and the selection belongs in metadata.",
+      "spellings": [
+        {
+          "segment": "position",
+          "token": "townsend_or_closed_grid_position"
+        },
+        {
+          "segment": "position",
+          "token": "townsend_or_closed_position"
+        }
+      ]
     },
     {
       "concept": "beamlet of a neutral-beam unit",
@@ -3801,7 +3826,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A mathematical sign selector for the toroidal field direction; it encodes orientation in metadata, not a physical observable."
+      "detail": "A mathematical sign selector for the toroidal field direction; it encodes orientation in metadata, not a physical observable.",
+      "spellings": [
+        {
+          "segment": "physical_base",
+          "token": "sign"
+        }
+      ]
     },
     {
       "concept": "current alignment state",
@@ -3817,7 +3848,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A storage label for an alignment state, not a self-standing observable."
+      "detail": "A storage label for an alignment state, not a self-standing observable.",
+      "spellings": [
+        {
+          "segment": "physical_base",
+          "token": "current_alignment"
+        }
+      ]
     },
     {
       "concept": "effective helical ripple",
@@ -3833,7 +3870,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "The token compounds a reduction with a ripple quantity and has no registered decomposition; the underlying ripple amplitude has its own decision."
+      "detail": "The token compounds a reduction with a ripple quantity and has no registered decomposition; the underlying ripple amplitude has its own decision.",
+      "spellings": [
+        {
+          "segment": "physical_base",
+          "token": "effective_helical_ripple"
+        }
+      ]
     },
     {
       "concept": "image diameter",
@@ -3849,7 +3892,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A diameter of a detector image, a geometry of the image carrier; no image locus exists, and the token as posed is a storage label."
+      "detail": "A diameter of a detector image, a geometry of the image carrier; no image locus exists, and the token as posed is a storage label.",
+      "spellings": [
+        {
+          "segment": "physical_base",
+          "token": "image_diameter"
+        }
+      ]
     },
     {
       "concept": "additional power channel",
@@ -3880,7 +3929,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A storage label distinguishing an additional power channel; it names no observable."
+      "detail": "A storage label distinguishing an additional power channel; it names no observable.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "additional"
+        }
+      ]
     },
     {
       "concept": "crushing qualifier",
@@ -3911,7 +3966,13 @@
       ],
       "outcome": "reject",
       "reason": "would duplicate an existing spelling",
-      "detail": "compressive is the registered qualifier for a force defined as positive in compression."
+      "detail": "compressive is the registered qualifier for a force defined as positive in compression.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "crushing"
+        }
+      ]
     },
     {
       "concept": "beamlet divergence",
@@ -3976,7 +4037,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A fit-model selector for a decay time, not a physical quantity."
+      "detail": "A fit-model selector for a decay time, not a physical quantity.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "exponential"
+        }
+      ]
     },
     {
       "concept": "fibre spelling",
@@ -4014,7 +4081,13 @@
       ],
       "outcome": "reject",
       "reason": "would duplicate an existing spelling",
-      "detail": "The repository spelling is fibre, registered in the fibre-bundle and optical-fibre tokens."
+      "detail": "The repository spelling is fibre, registered in the fibre-bundle and optical-fibre tokens.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "fiber"
+        }
+      ]
     },
     {
       "concept": "horizontal qualifier",
@@ -4052,7 +4125,13 @@
       ],
       "outcome": "reject",
       "reason": "would duplicate an existing spelling",
-      "detail": "horizontal is registered in the component segment and composes with a base there."
+      "detail": "horizontal is registered in the component segment and composes with a base there.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "horizontal"
+        }
+      ]
     },
     {
       "concept": "lithium-6 isotope",
@@ -4076,7 +4155,13 @@
       ],
       "outcome": "reject",
       "reason": "would duplicate an existing spelling",
-      "detail": "lithium_6 is registered as a subject; a qualifier spelling would duplicate it."
+      "detail": "lithium_6 is registered as a subject; a qualifier spelling would duplicate it.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "lithium_6"
+        }
+      ]
     },
     {
       "concept": "inertial electron response",
@@ -4100,7 +4185,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A modifier selecting the inertial electron response; it names no observable on its own."
+      "detail": "A modifier selecting the inertial electron response; it names no observable on its own.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "inertial"
+        }
+      ]
     },
     {
       "concept": "internal half width",
@@ -4153,7 +4244,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A storage label distinguishing a low-voltage supply rail; it names no observable on its own."
+      "detail": "A storage label distinguishing a low-voltage supply rail; it names no observable on its own.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "low"
+        }
+      ]
     },
     {
       "concept": "molecule counting unit",
@@ -4177,7 +4274,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A counting-unit modifier; the observable is the atom count, which has its own decision."
+      "detail": "A counting-unit modifier; the observable is the atom count, which has its own decision.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "molecule"
+        }
+      ]
     },
     {
       "concept": "plateau fit region",
@@ -4201,7 +4304,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A fitted-profile region selector, not a physical quantity."
+      "detail": "A fitted-profile region selector, not a physical quantity.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "plateau"
+        }
+      ]
     },
     {
       "concept": "rotation power channel",
@@ -4239,7 +4348,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A storage label for a rotation-related power channel; it names no observable on its own."
+      "detail": "A storage label for a rotation-related power channel; it names no observable on its own.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "rotation"
+        }
+      ]
     },
     {
       "concept": "beamlet inclination qualifier",
@@ -4291,7 +4406,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A structural sub-object label; the stored observable is the shell's atom count, not the shell as a position."
+      "detail": "A structural sub-object label; the stored observable is the shell's atom count, not the shell as a position.",
+      "spellings": [
+        {
+          "segment": "position",
+          "token": "pellet_shell"
+        }
+      ]
     },
     {
       "concept": "injection point",
@@ -4307,7 +4428,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "An underspecified storage location label; the DD path does not state which injection system or quantity is meant."
+      "detail": "An underspecified storage location label; the DD path does not state which injection system or quantity is meant.",
+      "spellings": [
+        {
+          "segment": "position",
+          "token": "injection_point"
+        }
+      ]
     },
     {
       "concept": "camera dimensions",
@@ -4323,7 +4450,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A compound of horizontal and vertical pixel counts, not one observable; the counts have their own decision."
+      "detail": "A compound of horizontal and vertical pixel counts, not one observable; the counts have their own decision.",
+      "spellings": [
+        {
+          "segment": "position",
+          "token": "camera_dimensions"
+        }
+      ]
     },
     {
       "concept": "empty position token",
@@ -4347,7 +4480,8 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "An empty token: a storage-label artefact that names no concept."
+      "detail": "An empty token: a storage-label artefact that names no concept.",
+      "spellings": []
     },
     {
       "concept": "gap-scan placeholder token",
@@ -4363,7 +4497,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A placeholder artefact of the gap scan, not a proposed vocabulary token."
+      "detail": "A placeholder artefact of the gap scan, not a proposed vocabulary token.",
+      "spellings": [
+        {
+          "segment": "physical_base",
+          "token": "vocab_gap"
+        }
+      ]
     },
     {
       "concept": "poloidal magnetic flux potential",
@@ -4422,7 +4562,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A gauge potential of the electromagnetic field, defined only up to a gauge transformation; it is not a measurable quantity of the plasma or machine."
+      "detail": "A gauge potential of the electromagnetic field, defined only up to a gauge transformation; it is not a measurable quantity of the plasma or machine.",
+      "spellings": [
+        {
+          "segment": "physical_base",
+          "token": "electromagnetic_super_potential"
+        }
+      ]
     },
     {
       "concept": "diagnostic device storage labels",
@@ -4549,7 +4695,41 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "These tokens name diagnostic devices, channels or instrument constraints. A device is not a quantity, and the DD values under them are ordinary measured quantities already nameable by their physical bases."
+      "detail": "These tokens name diagnostic devices, channels or instrument constraints. A device is not a quantity, and the DD values under them are ordinary measured quantities already nameable by their physical bases.",
+      "spellings": [
+        {
+          "segment": "device",
+          "token": "channel"
+        },
+        {
+          "segment": "device",
+          "token": "diagnostic_channel"
+        },
+        {
+          "segment": "device",
+          "token": "interferometer_channel"
+        },
+        {
+          "segment": "device",
+          "token": "ece_diagnostic"
+        },
+        {
+          "segment": "device",
+          "token": "polychromator"
+        },
+        {
+          "segment": "device",
+          "token": "spectrometer_x_ray_crystal_channel"
+        },
+        {
+          "segment": "device",
+          "token": "faraday_angle_constraint"
+        },
+        {
+          "segment": "device",
+          "token": "focs"
+        }
+      ]
     },
     {
       "concept": "plant and supply storage labels",
@@ -4683,7 +4863,33 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "Circuit, cooling-loop and supply are plant sub-assemblies. Their stored values are currents, voltages or flow quantities already nameable by those bases; the assembly itself is not an observable."
+      "detail": "Circuit, cooling-loop and supply are plant sub-assemblies. Their stored values are currents, voltages or flow quantities already nameable by those bases; the assembly itself is not an observable.",
+      "spellings": [
+        {
+          "segment": "device",
+          "token": "circuit"
+        },
+        {
+          "segment": "device",
+          "token": "cooling_loop"
+        },
+        {
+          "segment": "object",
+          "token": "cooling_loop"
+        },
+        {
+          "segment": "device",
+          "token": "supply"
+        },
+        {
+          "segment": "device",
+          "token": "power_supply"
+        },
+        {
+          "segment": "device",
+          "token": "pf_power_supply"
+        }
+      ]
     },
     {
       "concept": "azimuthal direction qualifier",
@@ -4699,7 +4905,13 @@
       ],
       "outcome": "reject",
       "reason": "would duplicate an existing spelling",
-      "detail": "The repository's toroidal direction token already denotes the azimuthal direction."
+      "detail": "The repository's toroidal direction token already denotes the azimuthal direction.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "azimuthal"
+        }
+      ]
     },
     {
       "concept": "co-injected beam direction",
@@ -4715,7 +4927,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "An injection-direction label; the quantity it modifies is supplied by the DD parent, so the token names no observable on its own."
+      "detail": "An injection-direction label; the quantity it modifies is supplied by the DD parent, so the token names no observable on its own.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "co_injected"
+        }
+      ]
     },
     {
       "concept": "pellet-injector material qualifiers",
@@ -4759,7 +4977,29 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "These are pellet-injector model labels for gas, shattering or shell conditions; the observable is the gas density or pressure and is nameable by that base."
+      "detail": "These are pellet-injector model labels for gas, shattering or shell conditions; the observable is the gas density or pressure and is nameable by that base.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "fragmentation_gas"
+        },
+        {
+          "segment": "qualifier",
+          "token": "propellant"
+        },
+        {
+          "segment": "qualifier",
+          "token": "propellant_gas"
+        },
+        {
+          "segment": "qualifier",
+          "token": "shattering"
+        },
+        {
+          "segment": "qualifier",
+          "token": "shell"
+        }
+      ]
     },
     {
       "concept": "detector image orientation",
@@ -4775,7 +5015,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A detector image orientation label; it names no observable on its own."
+      "detail": "A detector image orientation label; it names no observable on its own.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "image_up"
+        }
+      ]
     },
     {
       "concept": "mechanical qualifier",
@@ -4791,7 +5037,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A load-type modifier; the observable is the stress or force it qualifies."
+      "detail": "A load-type modifier; the observable is the stress or force it qualifies.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "mechanical"
+        }
+      ]
     },
     {
       "concept": "physical storage marker",
@@ -4807,7 +5059,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A storage marker distinguishing real-valued from complex-valued arrays; it is metadata."
+      "detail": "A storage marker distinguishing real-valued from complex-valued arrays; it is metadata.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "physical"
+        }
+      ]
     },
     {
       "concept": "relative comparison marker",
@@ -4823,7 +5081,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A comparison-form marker; a relative deviation needs both operands and is not a standalone observable."
+      "detail": "A comparison-form marker; a relative deviation needs both operands and is not a standalone observable.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "relative"
+        }
+      ]
     },
     {
       "concept": "open configuration selector",
@@ -4839,7 +5103,13 @@
       ],
       "outcome": "reject",
       "reason": "not a physical quantity",
-      "detail": "A configuration selector for an open or closed model choice; it names no observable."
+      "detail": "A configuration selector for an open or closed model choice; it names no observable.",
+      "spellings": [
+        {
+          "segment": "qualifier",
+          "token": "open"
+        }
+      ]
     },
     {
       "concept": "scattering process",

@@ -156,7 +156,8 @@ carriers:
     aliases: []
     definition: A set of spatial sampling points on which a physical field or distribution is represented, with coordinates and connectivity specified independently.
 
-  # Added for computational-grid coordinate carriers.
+  # Computational-grid coordinates and the normalised-volume radial
+  # coordinate.
   first_grid_coordinate:
     aliases: []
     definition: Coordinate values along the first ordinal axis of a computational grid.

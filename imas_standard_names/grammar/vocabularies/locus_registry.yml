@@ -987,7 +987,8 @@ loci:
     allowed_relations: [over]
     definition: The spatial region enclosed by the vacuum-vessel boundary.
 
-  # Added for physical objects and geometry loci that had no registered token.
+  # Physical objects, reference points and geometry loci: entity containers,
+  # position points along a container, and geometry contours or surfaces.
   thick_line_endpoint:
     type: position
     allowed_relations: [at, of, along]

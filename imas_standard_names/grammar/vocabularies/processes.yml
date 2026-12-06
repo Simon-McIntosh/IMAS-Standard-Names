@@ -144,7 +144,8 @@
 - fragmentation  # Breakup of a solid pellet into smaller fragments, including the gas released during that breakup.
 - sublimation  # The direct phase transition of a solid into a gas, whose energy here is given per atom.
 
-# Added for mechanisms, contributions and loss terms that had no process token.
+# Mechanisms, contributions and loss terms: the cause a quantity is
+# attributed to, rather than the quantity itself.
 - perturbed_electrostatic_potential  # Contribution of the perturbed electrostatic potential to a transport flux.
 - plasma_current  # Attribution of a pressure contribution to the plasma current.
 - scattering  # Attribution of a transport or loss term to scattering.
