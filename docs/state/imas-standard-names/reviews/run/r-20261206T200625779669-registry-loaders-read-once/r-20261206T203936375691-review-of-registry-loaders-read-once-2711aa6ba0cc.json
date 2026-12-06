@@ -1,0 +1,78 @@
+{
+  "absent": [],
+  "absent_items": [],
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "base_log_revision": "cd2e5feac5619a12c8565e981e599214d674b958",
+  "call_site_count": 15,
+  "call_sites": [
+    "imas_standard_names/grammar/terms.py:357 load_conventions",
+    "imas_standard_names/grammar/terms.py:49 load_locus_registry",
+    "imas_standard_names/grammar/terms.py:61 load_geometry_carriers",
+    "imas_standard_names/grammar/parser.py:163-167 load_coordinate_axes/load_locus_registry/load_operators/load_physical_bases/load_geometry_carriers",
+    "imas_standard_names/grammar/parser.py:199 load_qualifiers",
+    "imas_standard_names/grammar/constants.py:67 load_physical_bases",
+    "imas_standard_names/grammar/constants.py:74 load_locus_registry",
+    "imas_standard_names/grammar/model.py:314 load_operators",
+    "imas_standard_names/grammar/model.py:1807-1816 load_operators/load_physical_bases/load_geometry_carriers",
+    "imas_standard_names/grammar/operator_semantics.py:17 load_operators",
+    "imas_standard_names/grammar/context.py:879-883 load_coordinate_axes/load_locus_registry/load_operators/load_physical_bases/load_geometry_carriers",
+    "imas_standard_names/catalog/dataset.py:1239-1243 load_operators/load_locus_registry/load_physical_bases/load_geometry_carriers/load_coordinate_axes",
+    "imas_standard_names/catalog/dataset.py:1262 load_qualifiers",
+    "imas_standard_names/models.py:133 load_coordinate_axes",
+    "imas_standard_names/models.py:142 load_locus_registry"
+  ],
+  "completed_at": "2026-12-06T20:46:38.303Z",
+  "dispatched_at": "2026-12-06T20:39:52Z",
+  "findings": [
+    {
+      "file": "imas_standard_names/catalog/dataset.py",
+      "line": "1198",
+      "severity": "non-blocking",
+      "text": "non-blocking: _flat_vocab_tokens (subjects.yml, components.yml, regions.yml, processes.yml) and the physics_domains.yml read at :1267 call vocab_loaders._load_yaml directly, bypassing the new _registry_data cache, so those packaged-registry reads are still re-parsed per call; this is a gap against the goal's \"any other read\" clause, but catalog/ is outside the brief's declared write scope, so the coordinator decides whether to extend scope."
+    }
+  ],
+  "head_log_revision": "2711aa6ba0cc0eef741e9a8d7c7f93a1856e0195",
+  "item_aggregate": 6,
+  "item_verdicts": {
+    "call_sites": "verified production call sites in grammar/terms.py, grammar/parser.py, grammar/constants.py, grammar/model.py, grammar/context.py, grammar/operator_semantics.py, catalog/dataset.py and models.py.",
+    "diff": "read both commits against base: 54109cc adds the 159-line focused test file; 2711aa6 rewrites 17 read sites in vocab_loaders.py to _registry_data, adds _cached_yaml (functools.cache), _registry_data (resolve + RLock + deepcopy), and documents the behaviour; no public signature or registry file changes.",
+    "done_when": "the done_when asks for a focused read-count test, mutation isolation, distinct-directory reads, a negative control failing at base, a serial suite adding no failure, a timed base/head comparison, and clean ruff; the manifest records all seven with logs, and I independently re-ran tests/grammar/test_registry_loaders_read_once.py at head (34 passed) and the read-count test against base (1 failed, reads above the bound).",
+    "goal": "the node goal is that repeated reads of the packaged vocabulary registries parse each file at most once per process per directory; imas_standard_names/grammar/vocab_loaders.py:46-61 adds _cached_yaml/_registry_data keyed on the resolved path and all 28 public load_* functions now route through it, so each registry file is parsed once per directory.",
+    "manifest": "read; status complete, commits 54109cc and 2711aa6, changed_paths the two landed files, tests names the focused pytest command, test_logs name baseline/after/negative-control/focused/benchmark/lint/format, baseline_suite and after_suite both record 2 identical archive-only failures, added_failures 0 and speedup 37.68x.",
+    "write_paths": "the node declared imas_standard_names/grammar/vocab_loaders.py and tests/grammar/test_registry_loaders_read_once.py; git diff cd2e5fe..2711aa6 touches exactly those two, and neither is an exclusive-merge path."
+  },
+  "justifications": {
+    "durability": "tests/grammar/test_registry_loaders_read_once.py:63 reddens on the uncached base (independently reproduced: assertion fails with reads of 2 to 22) and lines 50-52 require every Path.open to match a _load_yaml read, so a loader reverted to path.open/yaml.safe_load is caught; the mutation-isolation test at :78-90 guards the documented isolation requirement, though pydantic's own input copying means removing only the deepcopy helper may not redden it.",
+    "evidence": "baseline-suite.log and after-suite.log both carry a revision header and a final EXIT line with the identical failure set (tests/issues/test_gh_repo.py::test_remote_url, tests/test_repository.py::test_remote_url), negative-control.log records the read-count test failing at base with 22 reads of locus_registry.yml, and benchmark.log records one process (pid 3116) timing 132.392s base against 3.513s head with maximum_loads_per_file 1.",
+    "fit": "imas_standard_names/grammar/vocab_loaders.py:46-61 uses the same functools.cache idiom as imas_standard_names/grammar/terms.py:174 and imas_standard_names/grammar/loader.py:107, the added names (_cached_yaml, _registry_data, _REGISTRY_LOCK) follow the module's _load_yaml convention, and both commits carry conventional subjects with mechanism bodies and no plan or ticket identifiers.",
+    "goal_fidelity": "imas_standard_names/grammar/vocab_loaders.py:46-61 caches parsed YAML per resolved path and every public load_* function routes through _registry_data, but imas_standard_names/catalog/dataset.py:1198 and :1267 still call vocab_loaders._load_yaml directly, so those packaged-registry reads bypass the cache.",
+    "reuse": "no existing owner of a cached registry parse exists in imas_standard_names/ (the lru_cache uses at grammar/terms.py:174 and grammar/loader.py:107 cache composed models, not YAML), and the change extends the module's own _load_yaml rather than forking a second loader.",
+    "scope_discipline": "git diff --stat cd2e5feac5619a12c8565e981e599214d674b958..2711aa6ba0cc0eef741e9a8d7c7f93a1856e0195 lists only imas_standard_names/grammar/vocab_loaders.py and the new tests/grammar/test_registry_loaders_read_once.py."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node goal is that repeated reads of the packaged vocabulary registries parse each file at most once per process per directory; imas_standard_names/grammar/vocab_loaders.py:46-61 adds _cached_yaml/_registry_data keyed on the resolved path and all 28 public load_* functions now route through it, so each registry file is parsed once per directory.\nVERDICT done_when: the done_when asks for a focused read-count test, mutation isolation, distinct-directory reads, a negative control failing at base, a serial suite adding no failure, a timed base/head comparison, and clean ruff; the manifest records all seven with logs, and I independently re-ran tests/grammar/test_registry_loaders_read_once.py at head (34 passed) and the read-count test against base (1 failed, reads above the bound).\nVERDICT write_paths: the node declared imas_standard_names/grammar/vocab_loaders.py and tests/grammar/test_registry_loaders_read_once.py; git diff cd2e5fe..2711aa6 touches exactly those two, and neither is an exclusive-merge path.\nVERDICT manifest: read; status complete, commits 54109cc and 2711aa6, changed_paths the two landed files, tests names the focused pytest command, test_logs name baseline/after/negative-control/focused/benchmark/lint/format, baseline_suite and after_suite both record 2 identical archive-only failures, added_failures 0 and speedup 37.68x.\nVERDICT diff: read both commits against base: 54109cc adds the 159-line focused test file; 2711aa6 rewrites 17 read sites in vocab_loaders.py to _registry_data, adds _cached_yaml (functools.cache), _registry_data (resolve + RLock + deepcopy), and documents the behaviour; no public signature or registry file changes.\nCALL_SITES: imas_standard_names/grammar/terms.py:357 load_conventions, imas_standard_names/grammar/terms.py:49 load_locus_registry, imas_standard_names/grammar/terms.py:61 load_geometry_carriers, imas_standard_names/grammar/parser.py:163-167 load_coordinate_axes/load_locus_registry/load_operators/load_physical_bases/load_geometry_carriers, imas_standard_names/grammar/parser.py:199 load_qualifiers, imas_standard_names/grammar/constants.py:67 load_physical_bases, imas_standard_names/grammar/constants.py:74 load_locus_registry, imas_standard_names/grammar/model.py:314 load_operators, imas_standard_names/grammar/model.py:1807-1816 load_operators/load_physical_bases/load_geometry_carriers, imas_standard_names/grammar/operator_semantics.py:17 load_operators, imas_standard_names/grammar/context.py:879-883 load_coordinate_axes/load_locus_registry/load_operators/load_physical_bases/load_geometry_carriers, imas_standard_names/catalog/dataset.py:1239-1243 load_operators/load_locus_registry/load_physical_bases/load_geometry_carriers/load_coordinate_axes, imas_standard_names/catalog/dataset.py:1262 load_qualifiers, imas_standard_names/models.py:133 load_coordinate_axes, imas_standard_names/models.py:142 load_locus_registry\nSCORE goal_fidelity: 18\nJUSTIFICATION goal_fidelity: imas_standard_names/grammar/vocab_loaders.py:46-61 caches parsed YAML per resolved path and every public load_* function routes through _registry_data, but imas_standard_names/catalog/dataset.py:1198 and :1267 still call vocab_loaders._load_yaml directly, so those packaged-registry reads bypass the cache.\nOWNER goal_fidelity: coordinator\nSCORE evidence: 20\nJUSTIFICATION evidence: baseline-suite.log and after-suite.log both carry a revision header and a final EXIT line with the identical failure set (tests/issues/test_gh_repo.py::test_remote_url, tests/test_repository.py::test_remote_url), negative-control.log records the read-count test failing at base with 22 reads of locus_registry.yml, and benchmark.log records one process (pid 3116) timing 132.392s base against 3.513s head with maximum_loads_per_file 1.\nOWNER evidence: worker\nSCORE scope_discipline: 20\nJUSTIFICATION scope_discipline: git diff --stat cd2e5feac5619a12c8565e981e599214d674b958..2711aa6ba0cc0eef741e9a8d7c7f93a1856e0195 lists only imas_standard_names/grammar/vocab_loaders.py and the new tests/grammar/test_registry_loaders_read_once.py.\nOWNER scope_discipline: worker\nSCORE durability: 19\nJUSTIFICATION durability: tests/grammar/test_registry_loaders_read_once.py:63 reddens on the uncached base (independently reproduced: assertion fails with reads of 2 to 22) and lines 50-52 require every Path.open to match a _load_yaml read, so a loader reverted to path.open/yaml.safe_load is caught; the mutation-isolation test at :78-90 guards the documented isolation requirement, though pydantic's own input copying means removing only the deepcopy helper may not redden it.\nOWNER durability: worker\nSCORE fit: 20\nJUSTIFICATION fit: imas_standard_names/grammar/vocab_loaders.py:46-61 uses the same functools.cache idiom as imas_standard_names/grammar/terms.py:174 and imas_standard_names/grammar/loader.py:107, the added names (_cached_yaml, _registry_data, _REGISTRY_LOCK) follow the module's _load_yaml convention, and both commits carry conventional subjects with mechanism bodies and no plan or ticket identifiers.\nOWNER fit: worker\nSCORE reuse: 20\nJUSTIFICATION reuse: no existing owner of a cached registry parse exists in imas_standard_names/ (the lru_cache uses at grammar/terms.py:174 and grammar/loader.py:107 cache composed models, not YAML), and the change extends the module's own _load_yaml rather than forking a second loader.\nOWNER reuse: worker\nFINDING imas_standard_names/catalog/dataset.py:1198 non-blocking: _flat_vocab_tokens (subjects.yml, components.yml, regions.yml, processes.yml) and the physics_domains.yml read at :1267 call vocab_loaders._load_yaml directly, bypassing the new _registry_data cache, so those packaged-registry reads are still re-parsed per call; this is a gap against the goal's \"any other read\" clause, but catalog/ is outside the brief's declared write scope, so the coordinator decides whether to extend scope.",
+  "review_run_id": "r-20261206T203936375691-review-of-registry-loaders-read-once-2711aa6ba0cc",
+  "reviewed_base_sha": "cd2e5feac5619a12c8565e981e599214d674b958",
+  "reviewed_head_sha": "2711aa6ba0cc0eef741e9a8d7c7f93a1856e0195",
+  "reviewed_run_id": "r-20261206T200625779669-registry-loaders-read-once",
+  "reviewer": {
+    "backend": "clive",
+    "effort": "high",
+    "model": "deepseek-v4.1-flash",
+    "reviewer_run_id": "r-20261206T203936375691-review-of-registry-loaders-read-once-2711aa6ba0cc"
+  },
+  "reviewer_run_id": "r-20261206T203936375691-review-of-registry-loaders-read-once-2711aa6ba0cc",
+  "scores": {
+    "durability": 19,
+    "evidence": 20,
+    "fit": 20,
+    "goal_fidelity": 18,
+    "reuse": 20,
+    "scope_discipline": 20
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-06T20:52:56.396414+00:00",
+  "total": 117
+}
