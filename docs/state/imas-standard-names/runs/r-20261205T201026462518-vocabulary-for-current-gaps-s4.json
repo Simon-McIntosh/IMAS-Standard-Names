@@ -93,6 +93,26 @@
     "reason": "corrective-run:resume",
     "verdict": "exempt"
   },
+  "integrated_gate_check": {
+    "base_verdict": "passed",
+    "exit_status": 0,
+    "failure_ids": [],
+    "finding": null,
+    "gate_command": "PYTHONPATH=/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/vocabulary-for-current-gaps-s4 /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests/grammar/test_released_token_manifest.py",
+    "integrated_revision": "5c200956257ed6d63a195259f31ef1d6978929ba",
+    "integrated_verdict": "passed",
+    "log_path": "/home/ITER/mcintos/.config/reckon/crew/archive/runs/r-20261205T201026462518-vocabulary-for-current-gaps-s4/review-landing/gate-5c200956257ed6d63a195259f31ef1d6978929ba.log",
+    "measure_partition": "all_debug",
+    "ok": true,
+    "ran": true,
+    "reason": "",
+    "replayed_command": "sh -c 'PYTHONPATH=. ./.venv/bin/python -m pytest -p no:cacheprovider -q tests/grammar/test_released_token_manifest.py'",
+    "timed_out": false,
+    "worktree_roots_rewritten": [
+      "/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/vocabulary-for-current-gaps-s4",
+      "/home/ITER/mcintos/Code/imas-standard-names"
+    ]
+  },
   "lane": "clive",
   "lane_advisory": {
     "backend": "clive",
