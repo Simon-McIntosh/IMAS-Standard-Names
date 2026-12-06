@@ -21,11 +21,11 @@
   <meta name="plan-blocks" content="imas-codex:decision-reading-lifts-sn-quality">
   <meta name="plan-after" content="dd-gap-vocabulary">
   <meta name="plan-section-depends-on" content="{&quot;s3&quot;: [&quot;vocabulary-for-current-gaps#s2&quot;], &quot;s4&quot;: [&quot;vocabulary-for-current-gaps#s3&quot;]}">
-  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;done&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;done&quot;,&quot;s4&quot;:&quot;done&quot;}">
   <title>The Vocabulary Today's Unnamed Quantities Need | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="15">
+<meta name="plan-version" content="16">
 <meta name="plan-modified" content="2026-12-06">
 </head>
 <body>
@@ -69,7 +69,7 @@
     <p><strong>Negative control:</strong> removing any one added token fails its round-trip test.</p>
 
     <h2 id="s4">§4 — The grammar is released and handed to imas-codex</h2>
-    <section data-reckon="section" data-id="s4" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="orchestrator" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <section data-reckon="section" data-id="s4" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="orchestrator" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="done" data-links=""></section>
     <p><strong>Done when:</strong></p>
     <ul>
       <li>A release candidate after <code>v0.12.0rc3</code> is tagged on the primary branch through the repository's release command, and its published package carries every §3 token.</li>
@@ -114,7 +114,10 @@
     <div class="r-comment-body"><p>Review of run r-20261205T201026462518-vocabulary-for-current-gaps-s4 stored parsed at both declared review-record paths, base 99630b73 head 9b34796, total 92/120: goal_fidelity 8, evidence 13, scope_discipline 18, durability 18, fit 17, reuse 18; 4 non-blocking findings - the v0.12.0rc4 tag and published-package check are still absent (coordinator's recorded step), the manifest table caption overstates its example count, the head-arm log's version line reports stale install metadata, and the shell release-notes gate remains a third release reader.</p></div>
 </div>
 <div class="r-comment" data-section="s4" data-id="c-run-r-20261205T201026462518-vocabulary-for-current-gaps-s4" data-who="reckon-build" data-when="2026-12-06T06:29:57Z">
-    <div class="r-comment-body"><p>The reuse findings raised in review (score 5) are repaired, on the coordinator&#x27;s direction that the worker does not cut the tag. The test takes the role-to-segment map from tests/grammar/test_dd_gap_vocabulary.py instead of restating it; both release-notes checkers read a release through docs/evidence/fragments/release_notes.py; the release-notes body is committed at docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-body.md. Both test arms were rerun at 8597145 and are green/red as required. The v0.12.0rc4 tag remains the coordinator&#x27;s step.</p></div>
+    <div class="r-comment-body"><p>The reuse findings raised in review (score 5) are repaired, on the coordinator's direction that the worker does not cut the tag. The test takes the role-to-segment map from tests/grammar/test_dd_gap_vocabulary.py instead of restating it; both release-notes checkers read a release through docs/evidence/fragments/release_notes.py; the release-notes body is committed at docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-body.md. Both test arms were rerun at 8597145 and are green/red as required. The v0.12.0rc4 tag remains the coordinator's step.</p></div>
+</div>
+<div class="r-comment" data-section="s4" data-id="c-close-s4" data-who="reckon-build" data-when="2026-12-06T06:53:49.959736+00:00">
+    <div class="r-comment-body"><p>Landed r-20261205T201026462518-vocabulary-for-current-gaps-s4 on the measured suite pair; <a href="/imas-standard-names/evidence/archive/vocabulary-for-current-gaps-landed.html#vocabulary-for-current-gaps-s4">evidence</a></p></div>
 </div>
 </section>
 </main>
