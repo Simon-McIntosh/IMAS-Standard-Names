@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="vocabulary-for-current-gaps">
+<meta name="node-id" content="vocabulary-for-current-gaps-s4">
+<title>Release candidate: the token manifest, its control, and the tag blocker</title>
+</head>
+<body>
+<main>
+
+<h2 id="vocabulary-for-current-gaps-s4-summary">The release is prepared; the tag cannot be cut from a worker tree</h2>
+
+<p id="vocabulary-for-current-gaps-s4-blocker">
+The candidate after <code>v0.12.0rc3</code> is <code>v0.12.0rc4</code>, computed
+from the primary branch tip <code>99630b73</code> by the repository's own release
+command in a dry run: pre-flight reports on <code>main</code>, clean, synced
+with <code>origin/main</code> and CI passed, then prints version
+<code>0.12.0rc4</code> and remote <code>origin</code>. The real run refuses, and
+so does a bare tag: the shared checkout's git directory is mounted read-only, so
+no ref can be created from either the main checkout or this worktree.
+</p>
+
+<pre id="vocabulary-for-current-gaps-s4-blocker-proof">
+$ .venv/bin/standard-names release -m "Vocabulary for the quantities today's unnamed gaps need: 46 tokens across seven grammar segments"
+...
+Error: Failed to create tag: fatal: cannot lock ref 'refs/tags/v0.12.0rc4':
+Unable to create '/home/ITER/mcintos/Code/imas-standard-names/.git/refs/tags/v0.12.0rc4.lock': Read-only file system
+
+$ mount | grep imas-standard-names
+HPC_T2 on /home/ITER/mcintos/Code/imas-standard-names type gpfs (ro,nosuid,nodev,relatime)
+HPC_T2 on .../vocabulary-for-current-gaps-s4 type gpfs (rw,nosuid,nodev,relatime)
+</pre>
+
+<p id="vocabulary-for-current-gaps-s4-blocker-meaning">
+The worktree is writable, but a linked worktree's tags live in the common git
+directory, which is the read-only main checkout. Creating the tag is therefore a
+coordinator action, as it was for <code>v0.12.0rc3</code>. Everything that can be
+prepared without the tag is done and committed below; the remaining steps are
+listed so the coordinator can run them, or resume this node afterwards.
+</p>
+
+<h2 id="vocabulary-for-current-gaps-s4-test">The named-token test names all 46 additions</h2>
+
+<p id="vocabulary-for-current-gaps-s4-test-what">
+<code>tests/grammar/test_released_token_manifest.py</code> fixes a literal
+manifest of the 46 tokens the vocabulary worklist adds, each with its segment
+and an example standard name, and asserts against the installed package that the
+example parses strictly, round-trips, and the token sits in its declared
+segment. The manifest is not derived from the vocabulary, so it can show that a
+package is missing a token; a list computed from the package cannot. One further
+case pins the manifest at 46 entries and rejects a duplicate.
+</p>
+
+<h3 id="vocabulary-for-current-gaps-s4-test-table-heading">The manifest, by segment</h3>
+
+<table id="vocabulary-for-current-gaps-s4-test-table">
+<caption>Tokens added by the vocabulary worklist, their segment and three example
+names that need them. Counts per segment sum to 46.</caption>
+<thead><tr><th>segment</th><th>tokens</th><th>example names</th></tr></thead>
+<tbody>
+<tr><td>physical_base (11)</td><td><code>readout_time</code>, <code>volume_element</code>, <code>greens_function</code>, <code>latency</code>, <code>threshold_fraction</code>, <code>time_step</code>, <code>metric_coefficient</code>, <code>sublimation_energy</code>, <code>flux_expansion</code>, <code>ripple_amplitude</code>, <code>humidity</code></td><td><code>readout_time</code>, <code>volume_element</code>, <code>greens_function_of_neutron_detector</code></td></tr>
+<tr><td>qualifier (14)</td><td><code>electric</code>, <code>grad_shafranov</code>, <code>zonal</code>, <code>geometric</code>, <code>fluid</code>, <code>numerator</code>, <code>sweep</code>, <code>quadrature</code>, <code>other_isotope</code>, <code>maxwell</code>, <code>spatial_resolution</code>, <code>loss</code>, <code>energy_multiplication</code>, <code>divergence</code></td><td><code>electric_power</code>, <code>grad_shafranov_residual</code>, <code>zonal_electrostatic_potential</code></td></tr>
+<tr><td>locus (12)</td><td><code>thick_line_endpoint</code>, <code>marker_particle</code>, <code>sphere_center</code>, <code>flux_limiter</code>, <code>levelset</code>, <code>contour_node</code>, <code>arc_of_circle_start</code>, <code>field_line_start</code>, <code>orbit</code>, <code>fibre_image</code>, <code>annulus_centreline</code>, <code>oblique_reference_point</code></td><td><code>radial_coordinate_of_thick_line_endpoint</code>, <code>position_of_marker_particle</code>, <code>vertical_coordinate_of_sphere_center</code></td></tr>
+<tr><td>geometry_carrier (3)</td><td><code>first_grid_coordinate</code>, <code>second_grid_coordinate</code>, <code>normalized_volume_coordinate</code></td><td><code>first_grid_coordinate</code>, <code>second_grid_coordinate</code>, <code>normalized_volume_coordinate</code></td></tr>
+<tr><td>process (3)</td><td><code>perturbed_electrostatic_potential</code>, <code>plasma_current</code>, <code>scattering</code></td><td><code>momentum_flux_due_to_perturbed_electrostatic_potential</code>, <code>plasma_pressure_due_to_plasma_current</code>, <code>heat_flux_due_to_scattering</code></td></tr>
+<tr><td>subject (2)</td><td><code>atom</code>, <code>photon</code></td><td><code>atom_count</code>, <code>photon_count</code></td></tr>
+<tr><td>device (1)</td><td><code>beamlet</code></td><td><code>radius_of_beamlet</code></td></tr>
+</tbody>
+</table>
+
+<p id="vocabulary-for-current-gaps-s4-test-head">
+At the release commit the suite reports 47 passed and exits 0
+(<code>named-token-head.log</code>). The module imported for that run resolves to
+the worktree at revision <code>99630b73</code>, stated on the log's header lines.
+</p>
+
+<h2 id="vocabulary-for-current-gaps-s4-control">The control fails on every added token</h2>
+
+<p id="vocabulary-for-current-gaps-s4-control-run">
+The same test file, unchanged, was copied beside the wheel of
+<code>v0.12.0rc3</code> downloaded from its GitHub release and run with
+<code>imas_standard_names</code> imported from that installed wheel
+(<code>version: 0.12.0rc3</code>, module path inside the scratch venv; both on
+the log's header lines). It reports 46 failed, 1 passed, exits 1, and the 46
+failing ids are exactly the 46 added tokens
+(<code>named-token-negative-control.log</code>). The single pass is the
+manifest-integrity case, which does not touch the installed vocabulary.
+</p>
+
+<pre id="vocabulary-for-current-gaps-s4-control-tail">
+# module.__file__: .../rc3-control/venv/lib/python3.13/site-packages/imas_standard_names/__init__.py
+# version: 0.12.0rc3
+.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+46 failed, 1 passed in 0.75s
+EXIT=1
+</pre>
+
+<h2 id="vocabulary-for-current-gaps-s4-notes">Release notes are prepared, not yet applied</h2>
+
+<p id="vocabulary-for-current-gaps-s4-notes-body">
+<code>release-notes-body.md</code> in the run directory lists every added token
+with its definition, an example name and the number of source paths that needed
+it, grouped by segment, and names the per-segment and total counts. It is ready
+to become the GitHub release body for the candidate. It has not been applied
+because the release does not exist yet.
+<code>docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-check.py</code>
+reads a release body and asserts the token, definition and source count for all
+46 rows, so applying the body and checking it are separate verifiable steps.
+</p>
+
+<h2 id="vocabulary-for-current-gaps-s4-handoff">Handoff</h2>
+
+<p id="vocabulary-for-current-gaps-s4-handoff-commands">
+The coordinator, whose tree can write the shared git directory, runs the
+repository's release command from the primary branch:
+</p>
+
+<pre id="vocabulary-for-current-gaps-s4-handoff-command">
+cd /home/ITER/mcintos/Code/imas-standard-names
+.venv/bin/standard-names release \
+  -m "Vocabulary for the quantities today's unnamed gaps need: 46 tokens across seven grammar segments"
+</pre>
+
+<p id="vocabulary-for-current-gaps-s4-handoff-ssh">
+On this compute node the system ssh configuration is unreadable
+(<code>Bad owner or permissions on /etc/ssh/ssh_config.d/50-redhat.conf</code>),
+so ssh remotes fail. The dry run and the connectivity used in this node instead
+ran git through an HTTPS rewrite, which is enough because the tag push is a
+plain HTTPS operation:
+</p>
+
+<pre id="vocabulary-for-current-gaps-s4-handoff-rewrite">
+GIT_CONFIG_GLOBAL=&lt;a config that includes ~/.gitconfig and adds
+  [url "https://github.com/"] insteadOf = git@github.com:&gt;
+</pre>
+
+<p id="vocabulary-for-current-gaps-s4-handoff-verify">
+Once <code>v0.12.0rc4</code> exists, verification is: download its wheel from
+the fork's release, install it in a scratch venv, run
+<code>tests/grammar/test_released_token_manifest.py</code> against it and require
+47 passed; then apply <code>release-notes-body.md</code> with
+<code>gh release edit v0.12.0rc4 --repo Simon-McIntosh/IMAS-Standard-Names
+--notes-file release-notes-body.md</code> and run
+<code>release-notes-check.py</code> requiring <code>release_notes_check: PASS</code>.
+</p>
+
+</main>
+</body>
+</html>
