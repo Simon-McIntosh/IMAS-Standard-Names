@@ -1,0 +1,94 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-07T20:53:49.829Z",
+  "dispatched_at": "2026-12-07T20:40:13Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/vocabulary-for-the-flagged-remainder.html:69",
+      "id": "done_when-1",
+      "reason": "the \u00a73 gate is written against a field \u00a72 never requires, so either the record schema or the test must change before a node can satisfy both.",
+      "text": "\u00a73 requires that no reject row's spelling parses, but \u00a72 (line 55) defines the reject outcome as carrying not a spelling, so a \u00a72-conforming record leaves the \u00a73 membership test with nothing to assert",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/vocabulary-for-the-flagged-remainder.html:34",
+      "id": "reasoning-1",
+      "reason": "\u00a72 must exclude or hand back such a row, otherwise the decision record is forced to record a false vocabulary decision to satisfy \"every one of the 109 names maps to exactly one decision\".",
+      "text": "\u00a71 says each of the 109 names needs a spelling the grammar cannot compose, but the record row `line_averaged_neon_density` gives the reason \"the name is pending with no producing source; a source binding must precede the rename\", a provenance blocker that none of \u00a72's four outcomes (reuse/add/reject/needs a grammar slot) can truthfully record",
+      "type": "reasoning",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "a6d664b7d43222da1a166454e5c0dbf48d2ead0e",
+  "plan_fingerprint": "84caab68f70b0b5018eef10807009d5d4c647286dc7952b18d27a00f02f9e54e",
+  "plan_slug": "vocabulary-for-the-flagged-remainder",
+  "plan_version": 1,
+  "project": "imas-standard-names",
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "a6d664b7d43222da1a166454e5c0dbf48d2ead0e",
+      "commit_basis": "edit",
+      "finding": "done_when-1",
+      "note": "\u00a72's reject outcome now records the rejected spelling or spellings, which \u00a73's membership tests assert.",
+      "reason": "",
+      "when": "2026-12-07T20:58:24.807417+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "a6d664b7d43222da1a166454e5c0dbf48d2ead0e",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "\u00a72 gains a fifth outcome, not a vocabulary gap, for a row whose blocker is not a missing word (line_averaged_neon_density: a pending name with no producing source); such a row is handed back to imas-codex with its reason and gets no token, and \u00a71 no longer claims every row is uncomposable.",
+      "reason": "",
+      "when": "2026-12-07T20:58:29.290556+00:00"
+    }
+  ],
+  "responses": {
+    "done_when-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "a6d664b7d43222da1a166454e5c0dbf48d2ead0e",
+      "commit_basis": "edit",
+      "note": "\u00a72's reject outcome now records the rejected spelling or spellings, which \u00a73's membership tests assert.",
+      "reason": "",
+      "when": "2026-12-07T20:58:24.807417+00:00"
+    },
+    "reasoning-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "a6d664b7d43222da1a166454e5c0dbf48d2ead0e",
+      "commit_basis": "edit",
+      "note": "\u00a72 gains a fifth outcome, not a vocabulary gap, for a row whose blocker is not a missing word (line_averaged_neon_density: a pending name with no producing source); such a row is handed back to imas-codex with its reason and gets no token, and \u00a71 no longer claims every row is uncomposable.",
+      "reason": "",
+      "when": "2026-12-07T20:58:29.290556+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/.config/reckon/crew/reviews/imas-standard-names/plan-vocabulary-for-the-flagged-remainder.v1.json",
+  "review_run_id": "r-20261207T204001846377-plan-review-of-vocabulary-for-the-flagged-remainder",
+  "reviewed_blob_sha": "3b1fc5ce8b36d0dda24d5ee4bd833ef340c93edb",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 verified: `docs/evidence/fragments/names-follow-the-rules/flagged-remainder-settled.json` resolves at `2cb7a0702` with 109 `gaps_filed` rows, that commit is an ancestor of imas-codex `main`, tag `v0.12.0rc5` exists, `docs/plans/vocabulary-for-current-gaps.html` and its `decisions.json` exist, and imas-codex \u00a711/\u00a714 exist; \u00a71's six reason counts (13, 10, 6, 6, 5, 4) match the record exactly.",
+    "done_when": "a finding \u2014 \u00a72's `reject` outcome carries only a reason, so \u00a73's \"no reject row's spelling parses\" has no recorded spelling to test (plan.html:69).",
+    "evidence_paths": "pass \u2014 the decision record and gate logs sit under committed `docs/evidence/vocabulary-for-the-flagged-remainder/`, which is durable, not a scratchpad.",
+    "naming": "pass \u2014 the plan names no code symbols, and no plan label, ticket number or version tag reaches a proposed identifier.",
+    "reasoning": "a finding \u2014 \u00a71 classifies all 109 rows as uncomposable spellings, but one row is a provenance blocker with no \u00a72 outcome that fits (plan.html:34).",
+    "single_goal": "pass \u2014 \u00a72 decides, \u00a73 adds tokens, \u00a74 releases; each section names one deliverable.",
+    "wiring": "pass \u2014 the plan declares `plan-blocks imas-codex:names-follow-the-rules`, `plan-after vocabulary-for-current-gaps`, and `plan-section-depends-on` s3\u2190s2, s4\u2190s3; every target resolves, and imas-codex's `names-follow-the-rules#s14` declares the reciprocal dependency on this plan's \u00a74."
+  },
+  "section_digests": {
+    "_document": "03f0d0e4223e7ec6bfab03cad84c7c0314c73ac19bc034d314a963d523f954df",
+    "s1": "aa2c06c17fffb97bd166438e7c28642395ff30ca6ceeb6f7725f43f94630fad8",
+    "s2": "ca519e211e265d82416ad63506b5d124b2a73b0bb2d0bf2db771c0e6d1a05324",
+    "s3": "0b5239f586b24b48de6e2f84d15ab60c7abcecd8bb321782f5bab23972a5acf8",
+    "s4": "7ce04c68f43c4aca9a7d8bd709223c04f30e962403fa0c2e38f10e09cf0ca0ec"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-07T20:58:24.603181+00:00",
+  "total": null
+}
