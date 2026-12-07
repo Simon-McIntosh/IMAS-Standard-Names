@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="docs-project" content="imas-standard-names">
+  <meta name="reckon-type" content="plan">
+  <meta name="plan-slug" content="vocabulary-for-the-flagged-remainder">
+  <meta name="plan-title" content="The Vocabulary The Flagged Remainder Needs">
+  <meta name="plan-summary" content="Check the 109 vocabulary gaps imas-codex's flagged-name pass filed against the existing vocabulary, add only what is missing, and release the grammar.">
+  <meta name="plan-status" content="active">
+  <meta name="plan-roi" content="high">
+  <meta name="plan-effort-hours" content="7.0">
+  <meta name="plan-capability-version" content="1.0">
+  <meta name="plan-capability-class" content="orchestrator">
+  <meta name="plan-capability-reasoning" content="deep">
+  <meta name="plan-capability-verification" content="strict">
+  <meta name="plan-capability-risk" content="moderate">
+  <meta name="plan-owner" content="Simon McIntosh">
+  <meta name="plan-tags" content="grammar,vocabulary,release">
+  <meta name="plan-blocks" content="imas-codex:names-follow-the-rules">
+  <meta name="plan-after" content="vocabulary-for-current-gaps">
+  <meta name="plan-section-depends-on" content="{&quot;s3&quot;: [&quot;vocabulary-for-the-flagged-remainder#s2&quot;], &quot;s4&quot;: [&quot;vocabulary-for-the-flagged-remainder#s3&quot;]}">
+  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;implementable&quot;,&quot;s3&quot;:&quot;implementable&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+  <title>The Vocabulary The Flagged Remainder Needs | imas-standard-names</title>
+  <link rel="stylesheet" href="/_shared/foundation.css">
+  <link rel="stylesheet" href="/_shared/dashboard.css">
+<meta name="plan-version" content="1">
+<meta name="plan-modified" content="2026-12-07">
+</head>
+<body>
+  <main class="plan-doc">
+    <h2 id="s1">§1 — Why this release exists</h2>
+    <p>imas-codex's plan <code>names-follow-the-rules</code> §11 settled every live standard name that its catalog rule pass had flagged and left unrepaired. 109 of those names ended as vocabulary gaps. Each one names a real quantity whose correct spelling the grammar at <code>v0.12.0rc5</code> cannot compose. The most frequent reasons:</p>
+    <ul>
+      <li>no slot for the passing particle population, 13 names;</li>
+      <li>no radius-of-curvature base, 10;</li>
+      <li>no poloidal-field-coil element locus, 6;</li>
+      <li>no way for an aperture to own a radius, 6;</li>
+      <li>no slot for the trapped population, 5;</li>
+      <li>no grammar token for the beta-inclined side, 4.</li>
+    </ul>
+    <p>Each gap row carries the name and the reason. They are in imas-codex's settlement record <code>docs/evidence/fragments/names-follow-the-rules/flagged-remainder-settled.json</code>, under <code>gaps_filed</code>, landed on imas-codex main at <code>2cb7a0702</code>.</p>
+    <p>The lead ruled on 2026-12-07 to propose the missing tokens here and to regenerate the affected names once a pinned release carries them. As in <code>vocabulary-for-current-gaps</code>, this repository owns the vocabulary and its release. imas-codex owns the pin bump and the regeneration, under <code>names-follow-the-rules</code> §14, which waits on this plan's §4.</p>
+
+    <h2 id="s2">§2 — Every gap is checked against the existing vocabulary</h2>
+    <section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <p><strong>Done when:</strong></p>
+    <ul>
+      <li>A committed decision record, <code>docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json</code>, takes the 109 <code>gaps_filed</code> rows as its input, pinned by the sha256 of imas-codex's settlement record at <code>2cb7a0702</code>. It holds one decision per distinct missing concept. Each decision names the standard names that need it, with each name's stored definition.</li>
+      <li>Each decision ends in one of four outcomes:
+        <ul>
+          <li><em>reuse</em>, naming the existing token or composition at <code>v0.12.0rc5</code> that already expresses the concept, with a corrected spelling that parses using it;</li>
+          <li><em>add</em>, giving the segment, a one-sentence definition and one canonical example name;</li>
+          <li><em>reject</em>, with the reason: the concept is not a physical quantity, or it would duplicate an existing spelling;</li>
+          <li><em>needs a grammar slot</em>, for a concept that no single token can express. It is listed for a separate grammar plan and gets no token here.</li>
+        </ul></li>
+      <li>Every row marked <em>add</em> states which existing tokens were checked and why none serves. Decisions already made in <code>vocabulary-for-current-gaps</code>'s record are reused, not re-argued, and are cited by row.</li>
+      <li>Every one of the 109 names maps to exactly one decision.</li>
+    </ul>
+    <p><strong>Negative control:</strong> a planted row for a concept the grammar already expresses, such as <code>electron_temperature</code>, must end <em>reuse</em>.</p>
+
+    <h2 id="s3">§3 — The missing vocabulary enters the grammar</h2>
+    <section data-reckon="section" data-id="s3" data-effort-hours="3.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <p><strong>Done when:</strong></p>
+    <ul>
+      <li>Every <em>add</em> row of §2's record is present in its declared vocabulary with the record's definition, and the grammar build leaves the generated files without drift.</li>
+      <li>A test parses and round-trips the record's example name for every added token, and every <em>reuse</em> row's corrected spelling parses with the existing vocabulary.</li>
+      <li>No <em>reject</em> row's spelling parses, checked by explicit membership tests.</li>
+      <li>The grammar test suite adds no failure against the base revision the node is dispatched on.</li>
+    </ul>
+    <p><strong>Negative control:</strong> removing any one added token fails its round-trip test.</p>
+
+    <h2 id="s4">§4 — The grammar is released and handed to imas-codex</h2>
+    <section data-reckon="section" data-id="s4" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="orchestrator" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <p><strong>Done when:</strong></p>
+    <ul>
+      <li>A release candidate after <code>v0.12.0rc5</code> is tagged on the primary branch through the repository's release command, and its published package carries every §3 token.</li>
+      <li>A named-token test lists every token §3 adds, each with its segment and an example name.</li>
+      <li>The release notes list each added token with its definition and the count of names that needed it.</li>
+    </ul>
+    <p><strong>Negative control:</strong> run against <code>v0.12.0rc5</code>, the named-token test fails on every added token.</p>
+  </main>
+</body>
+</html>
