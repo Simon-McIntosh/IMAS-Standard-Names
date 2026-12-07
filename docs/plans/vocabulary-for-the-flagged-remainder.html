@@ -7,7 +7,7 @@
   <meta name="reckon-type" content="plan">
   <meta name="plan-slug" content="vocabulary-for-the-flagged-remainder">
   <meta name="plan-title" content="The Vocabulary The Flagged Remainder Needs">
-  <meta name="plan-summary" content="Check the 109 vocabulary gaps imas-codex's flagged-name pass filed against the existing vocabulary, add only what is missing, and release the grammar.">
+  <meta name="plan-summary" content="Check the 109 vocabulary gaps imas-codex&#x27;s flagged-name pass filed against the existing vocabulary, add only what is missing, and release the grammar.">
   <meta name="plan-status" content="active">
   <meta name="plan-roi" content="high">
   <meta name="plan-effort-hours" content="7.0">
@@ -25,13 +25,13 @@
   <title>The Vocabulary The Flagged Remainder Needs | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="1">
+<meta name="plan-version" content="2">
 <meta name="plan-modified" content="2026-12-07">
 </head>
 <body>
   <main class="plan-doc">
     <h2 id="s1">§1 — Why this release exists</h2>
-    <p>imas-codex's plan <code>names-follow-the-rules</code> §11 settled every live standard name that its catalog rule pass had flagged and left unrepaired. 109 of those names ended as vocabulary gaps. Each one names a real quantity whose correct spelling the grammar at <code>v0.12.0rc5</code> cannot compose. The most frequent reasons:</p>
+    <p>imas-codex's plan <code>names-follow-the-rules</code> §11 settled every live standard name that its catalog rule pass had flagged and left unrepaired. 109 of those names ended as vocabulary gaps. Nearly all name a real quantity whose correct spelling the grammar at <code>v0.12.0rc5</code> cannot compose. At least one row is blocked by something other than a missing word: <code>line_averaged_neon_density</code> is a pending name with no producing source. The most frequent reasons:</p>
     <ul>
       <li>no slot for the passing particle population, 13 names;</li>
       <li>no radius-of-curvature base, 10;</li>
@@ -52,8 +52,9 @@
         <ul>
           <li><em>reuse</em>, naming the existing token or composition at <code>v0.12.0rc5</code> that already expresses the concept, with a corrected spelling that parses using it;</li>
           <li><em>add</em>, giving the segment, a one-sentence definition and one canonical example name;</li>
-          <li><em>reject</em>, with the reason: the concept is not a physical quantity, or it would duplicate an existing spelling;</li>
-          <li><em>needs a grammar slot</em>, for a concept that no single token can express. It is listed for a separate grammar plan and gets no token here.</li>
+          <li><em>reject</em>, with the reason (the concept is not a physical quantity, or it would duplicate an existing spelling) and the rejected spelling or spellings;</li>
+          <li><em>needs a grammar slot</em>, for a concept that no single token can express. It is listed for a separate grammar plan and gets no token here;</li>
+          <li><em>not a vocabulary gap</em>, for a row whose blocker is not a missing word, such as a missing source binding. It is handed back to imas-codex with its reason and gets no token.</li>
         </ul></li>
       <li>Every row marked <em>add</em> states which existing tokens were checked and why none serves. Decisions already made in <code>vocabulary-for-current-gaps</code>'s record are reused, not re-argued, and are cited by row.</li>
       <li>Every one of the 109 names maps to exactly one decision.</li>
