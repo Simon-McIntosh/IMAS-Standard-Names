@@ -1,0 +1,44 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-08T05:40:03.596Z",
+  "dispatched_at": "2026-12-08T05:34:37Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/vocabulary-for-the-flagged-remainder.html:51",
+      "id": "done_when-1",
+      "reason": "the author must settle whether the record's outcome vocabulary is extended to five (and the count line corrected) or the handback is represented outside the outcome field, and the difference changes what \u00a72's record contains and what its gate checks.",
+      "text": "\u00a72's lead line still says each decision ends in \"one of four outcomes\" while the change added a fifth bullet (`not a vocabulary gap`, line 57), and the record's own outcome vocabulary literally admits only the original four (`tests/grammar/test_vocabulary_decision_record.py:22`, `OUTCOMES = {\"reuse\",\"add\",\"reject\",\"needs a grammar slot\"}`; line 149 asserts membership), so the new outcome is both mis-counted and unrepresentable in a record that passes that validator, leaving a \u00a72 conforming node either failing its own record test or silently dropping the row",
+      "type": "done_when",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "66939b95b007cc2d6103e3c1a811478bd8ea4688",
+  "plan_fingerprint": "a8ffe4ecb949d8f335c96368ffe5967df9d8063bbdf4f2c72399bb6e6a19297b",
+  "plan_slug": "vocabulary-for-the-flagged-remainder",
+  "plan_version": 2,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261208T053425495664-plan-review-of-vocabulary-for-the-flagged-remainder",
+  "reviewed_blob_sha": "0e1172949bc5bd67a251048035f972c8f12f3134",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 `v0.12.0rc5` resolves to tag `c7a166c`, `vocabulary-for-current-gaps` and its record resolve, and `2cb7a0702` resolves in the sibling imas-codex checkout with the 109-row record under `gaps_filed`.",
+    "done_when": "a finding \u2014 \u00a72's done-when says each decision ends in one of four outcomes but enumerates five, and the fifth has no value in the record's existing outcome vocabulary, so the record's gate is neither consistent nor satisfiable as written.",
+    "evidence_paths": "pass \u2014 the decision record is written to `docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json` inside the repository, not a scratchpad or node-local `/tmp`.",
+    "naming": "pass \u2014 \u00a72 introduces no symbol, file or comment that carries a plan label, stage name, ticket number or version tag into code; the tag and plan names appear only as prose anchors.",
+    "reasoning": "pass \u2014 \u00a72's endpoint is obtainable (58 distinct gap texts across the 109 rows), the prior root-cause mismatch is now handled (\u00a71 names the provenance-blocked `line_averaged_neon_density`, whose stored gap text is \"the name is pending with no producing source; a source binding must precede the rename\", and \u00a72's fifth outcome accommodates it), and \u00a72 prescribes no code path, step sequence or formula.",
+    "single_goal": "pass \u2014 \u00a72 names one deliverable, the committed decision record, and the record is the single artefact its done-when closes on.",
+    "wiring": "pass \u2014 the snapshot declares `s3` depends on `s2` and `s4` on `s3`, `plan-after` resolves to `vocabulary-for-current-gaps` (plan and its `docs/evidence/vocabulary-for-current-gaps/decisions.json` both exist), and `plan-blocks imas-codex:names-follow-the-rules` matches real `s11`/`s14` sections in that plan; the external settlement record `2cb7a0702:docs/evidence/fragments/names-follow-the-rules/flagged-remainder-settled.json` resolves and carries exactly 109 `gaps_filed` rows."
+  },
+  "section_digests": {
+    "_document": "03f0d0e4223e7ec6bfab03cad84c7c0314c73ac19bc034d314a963d523f954df",
+    "s1": "4c678a62fe0c40761d18eed806406b48d8c5ae52bfb8cd3290cc19e03434e3a0",
+    "s2": "80250483de65cbf9e651ee9127cf88bd5ed23aab567c843223fe5abb6526ea57",
+    "s3": "0b5239f586b24b48de6e2f84d15ab60c7abcecd8bb321782f5bab23972a5acf8",
+    "s4": "7ce04c68f43c4aca9a7d8bd709223c04f30e962403fa0c2e38f10e09cf0ca0ec"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-08T05:40:06.796322+00:00",
+  "total": null
+}
