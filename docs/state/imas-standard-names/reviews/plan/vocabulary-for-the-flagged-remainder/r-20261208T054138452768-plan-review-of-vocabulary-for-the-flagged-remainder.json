@@ -1,0 +1,44 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-08T05:47:30.195Z",
+  "dispatched_at": "2026-12-08T05:41:48Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/vocabulary-for-the-flagged-remainder.html:57",
+      "id": "wiring-1",
+      "reason": "the plan introduces a handback outcome and names the consumer that must absorb it, so \u00a72 (or \u00a74's handoff) has to state which of \u00a714's endings such rows take, otherwise imas-codex's gate fails the row the moment \u00a72 is satisfied.",
+      "text": "\u00a72's fifth outcome hands a row back to imas-codex for a blocker that is not a missing word, but the section this plan feeds, imas-codex `names-follow-the-rules` \u00a714, closes every one of the 109 names as either regenerated through the sanctioned path or listed as \"rejected, or waiting on a grammar slot\"; a pending name with no producing source (`line_averaged_neon_density`) can do none of the three, so a \u00a72-conforming record leaves that row with no terminal landing and \u00a714's done-when is unsatisfiable as written or must misclassify the row",
+      "type": "wiring",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "fd139bb3ead1b204b4e8e06989be7102f6de43c0",
+  "plan_fingerprint": "847e9cbb35d2958b06a8bed50f365f0e0c542f7edc9495509a30453e208b1105",
+  "plan_slug": "vocabulary-for-the-flagged-remainder",
+  "plan_version": 3,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261208T054138452768-plan-review-of-vocabulary-for-the-flagged-remainder",
+  "reviewed_blob_sha": "a1c9d6febe72c3e4ae9eb322c7cf1cb3e471990c",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 tag `v0.12.0rc5` exists, imas-codex `2cb7a0702` resolves and its `gaps_filed` payload holds 109 rows, and `docs/evidence/fragments/names-follow-the-rules/flagged-remainder-settled.json` and the `vocabulary-for-current-gaps` plan both resolve.",
+    "done_when": "pass \u2014 \u00a72's control (a planted already-expressed concept must end reuse), \u00a73's (removing one added token must fail its round-trip) and \u00a74's (the named-token test must fail against v0.12.0rc5) each can fail.",
+    "evidence_paths": "pass \u2014 \u00a72's record and \u00a74's release evidence sit at repository paths, and no section writes to a scratch or node-local temporary path.",
+    "naming": "pass \u2014 the five outcome strings are record data, and the changed text introduces no plan label, stage name, ticket number or version tag into anything a node builds.",
+    "reasoning": "pass \u2014 the cited settlement record carries 109 `gaps_filed` rows including the provenance-blocked `line_averaged_neon_density`, so \u00a71's softened claim and the fifth outcome's existence match the evidence, and the section prescribes no code path.",
+    "single_goal": "pass \u2014 \u00a72 delivers the decision record, \u00a73 the vocabulary in the grammar, \u00a74 the tagged release.",
+    "wiring": "a finding \u2014 \u00a72's fifth outcome hands a row back to imas-codex, but imas-codex `names-follow-the-rules` \u00a714 (the section \u00a71 says waits on this plan's \u00a74) closes each of the 109 names only as regenerated, rejected, or waiting on a grammar slot, so a not-a-vocabulary-gap row has no terminal landing there."
+  },
+  "section_digests": {
+    "_document": "03f0d0e4223e7ec6bfab03cad84c7c0314c73ac19bc034d314a963d523f954df",
+    "s1": "4c678a62fe0c40761d18eed806406b48d8c5ae52bfb8cd3290cc19e03434e3a0",
+    "s2": "e6a55730ed706b9f0cf2e1fddc13a00cbef965579aa685aff7561b94dcf34833",
+    "s3": "0b5239f586b24b48de6e2f84d15ab60c7abcecd8bb321782f5bab23972a5acf8",
+    "s4": "7ce04c68f43c4aca9a7d8bd709223c04f30e962403fa0c2e38f10e09cf0ca0ec"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-08T05:47:21.660073+00:00",
+  "total": null
+}
