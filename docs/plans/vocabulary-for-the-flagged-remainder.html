@@ -25,8 +25,8 @@
   <title>The Vocabulary The Flagged Remainder Needs | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="2">
-<meta name="plan-modified" content="2026-12-07">
+<meta name="plan-version" content="3">
+<meta name="plan-modified" content="2026-12-08">
 </head>
 <body>
   <main class="plan-doc">
@@ -48,7 +48,7 @@
     <p><strong>Done when:</strong></p>
     <ul>
       <li>A committed decision record, <code>docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json</code>, takes the 109 <code>gaps_filed</code> rows as its input, pinned by the sha256 of imas-codex's settlement record at <code>2cb7a0702</code>. It holds one decision per distinct missing concept. Each decision names the standard names that need it, with each name's stored definition.</li>
-      <li>Each decision ends in one of four outcomes:
+      <li>Each decision ends in one of five outcomes, and the record's outcome check admits exactly these five:
         <ul>
           <li><em>reuse</em>, naming the existing token or composition at <code>v0.12.0rc5</code> that already expresses the concept, with a corrected spelling that parses using it;</li>
           <li><em>add</em>, giving the segment, a one-sentence definition and one canonical example name;</li>
