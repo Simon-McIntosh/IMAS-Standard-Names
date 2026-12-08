@@ -17,7 +17,30 @@
   "plan_slug": "vocabulary-for-the-flagged-remainder",
   "plan_version": 2,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "66939b95b007cc2d6103e3c1a811478bd8ea4688",
+      "commit_basis": "edit",
+      "finding": "done_when-1",
+      "note": "\u00a72 now says five outcomes and requires the record's outcome check to admit exactly those five, so a not-a-vocabulary-gap row is representable and validated",
+      "reason": "",
+      "when": "2026-12-08T05:41:12.997007+00:00"
+    }
+  ],
+  "responses": {
+    "done_when-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "66939b95b007cc2d6103e3c1a811478bd8ea4688",
+      "commit_basis": "edit",
+      "note": "\u00a72 now says five outcomes and requires the record's outcome check to admit exactly those five, so a not-a-vocabulary-gap row is representable and validated",
+      "reason": "",
+      "when": "2026-12-08T05:41:12.997007+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/vocabulary-for-the-flagged-remainder/r-20261208T053425495664-plan-review-of-vocabulary-for-the-flagged-remainder.json",
   "review_run_id": "r-20261208T053425495664-plan-review-of-vocabulary-for-the-flagged-remainder",
   "reviewed_blob_sha": "0e1172949bc5bd67a251048035f972c8f12f3134",
   "rubric": "content",
