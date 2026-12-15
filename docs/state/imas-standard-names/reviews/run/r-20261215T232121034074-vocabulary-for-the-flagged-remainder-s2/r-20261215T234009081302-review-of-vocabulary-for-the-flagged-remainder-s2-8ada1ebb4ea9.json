@@ -4,6 +4,13 @@
   "completed_at": "2026-12-15T23:49:02.048Z",
   "control_check": "planted electron_temperature row's outcome changed reuse->add: reddened \u2014 test_planted_control_ends_reuse_and_parses and test_every_add_row_states_what_is_needed fail in a scratch copy",
   "dispatched_at": "2026-12-15T23:42:31Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "folded",
+      "node": "vocabulary-for-the-flagged-remainder-s3",
+      "recorded_at": "2026-12-15T23:56:03.508619+00:00"
+    }
+  },
   "findings": [
     {
       "file": "tests/grammar/test_vocabulary_decision_record.py",
