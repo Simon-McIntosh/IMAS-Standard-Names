@@ -25,8 +25,8 @@
   <title>The Vocabulary The Flagged Remainder Needs | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="3">
-<meta name="plan-modified" content="2026-12-08">
+<meta name="plan-version" content="4">
+<meta name="plan-modified" content="2026-12-16">
 </head>
 <body>
   <main class="plan-doc">
@@ -42,6 +42,7 @@
     </ul>
     <p>Each gap row carries the name and the reason. They are in imas-codex's settlement record <code>docs/evidence/fragments/names-follow-the-rules/flagged-remainder-settled.json</code>, under <code>gaps_filed</code>, landed on imas-codex main at <code>2cb7a0702</code>.</p>
     <p>The lead ruled on 2026-12-07 to propose the missing tokens here and to regenerate the affected names once a pinned release carries them. As in <code>vocabulary-for-current-gaps</code>, this repository owns the vocabulary and its release. imas-codex owns the pin bump and the regeneration, under <code>names-follow-the-rules</code> §14, which waits on this plan's §4.</p>
+    <p><strong>What already exists and is extended, not forked.</strong> The previous vocabulary release left three gates that cover the same ground, each tied to that release's record. <code>tests/test_vocabulary_decision_record.py</code> validates a decision record's schema, outcomes, counts, reuse spellings, reject reasons and planted control. <code>tests/test_dd_gap_vocabulary.py</code> derives its add, reuse and reject cases from the decision record. <code>tests/test_released_token_manifest.py</code> is the one manifest of released tokens, each with its segment and an example name, asserted against the installed package. This plan's sections make those gates read this plan's record as well as the earlier one: the record checks run over both records through one set of checks, the outcome set admits the five outcomes of §2, the gap-vocabulary cases are derived from both records, and this plan's tokens are added as further rows of the single released-token manifest. No second copy of any of the three is written, and a section that finds it cannot extend one says why in its evidence before writing anything new.</p>
 
     <h2 id="s2">§2 — Every gap is checked against the existing vocabulary</h2>
     <section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
