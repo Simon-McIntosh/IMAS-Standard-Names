@@ -1,0 +1,41 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "completed_at": "2026-12-15T23:49:02.048Z",
+  "control_check": "planted electron_temperature row's outcome changed reuse->add: reddened \u2014 test_planted_control_ends_reuse_and_parses and test_every_add_row_states_what_is_needed fail in a scratch copy",
+  "dispatched_at": "2026-12-15T23:42:31Z",
+  "findings": [
+    {
+      "file": "tests/grammar/test_vocabulary_decision_record.py",
+      "line": "68",
+      "severity": "non-blocking",
+      "text": "test_outcome_vocabulary_is_exactly_the_five's first assertion compares the module constant OUTCOMES to an identical literal, so it can never fail and guards nothing."
+    },
+    {
+      "file": "tests/grammar/test_vocabulary_decision_record.py",
+      "line": "236",
+      "severity": "non-blocking",
+      "text": "the only assertion comparing the record's assignments against an independent source skips when the imas-codex settlement file is absent, so a CI checkout verifies the 109-row mapping against nothing."
+    }
+  ],
+  "gate_rerun": "pytest tests/grammar/test_vocabulary_decision_record.py tests/grammar/test_dd_gap_vocabulary.py tests/grammar/test_released_token_manifest.py at 8ada1ebb4ea91a57594e952b9c6c53e8816be595: passed \u2014 373 passed, 10 skipped in 5.17s",
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node goal (\u00a72, \"Every gap is checked against the existing vocabulary\") is met by docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json, whose 47 decisions cover all 109 gaps_filed rows once each across the five \u00a72 outcomes.\nVERDICT done_when: the done_when's measures are asserted by tests/grammar/test_vocabulary_decision_record.py (pinned digest, one decision per row, outcome vocabulary, stored definitions, reuse spellings parse, add reasons, reject reasons+spellings, planted control) and the manifest records 373 passed at the head.\nVERDICT write_paths: declared paths are the s2 fragment and its figure directory; the diff writes the fragment plus docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json and tests/grammar/test_vocabulary_decision_record.py, both mergeable files the done_when and the plan's extend-don't-fork rule name.\nVERDICT manifest: read; it states the 109/109 mapping, outcome counts 24/9/11/2/1, the pinned sha256 cf86b530\u2026, the focused gate command with 373 passed and a red negative-control log.\nVERDICT diff: read commit by commit (cff37cf, 8c87bbf, 59d96f9, 8ada1eb); it adds the record, extends one existing gate to both records and the five outcomes, and adds the evidence fragment, with no source module touched.\nCALL_SITES: none\nSCORE goal_fidelity: 19\nJUSTIFICATION goal_fidelity: docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json:1 carries 47 decisions spanning all 109 gaps_filed rows exactly once under the five \u00a72 outcomes.\nOWNER goal_fidelity: worker\nSCORE evidence: 16\nJUSTIFICATION evidence: the gate at tests/grammar/test_vocabulary_decision_record.py:238 recomputes the pinned sha256, and the gate re-ran green at 8ada1eb, though the fragment cites the base revision as the gated revision.\nOWNER evidence: coordinator\nSCORE scope_discipline: 18\nJUSTIFICATION scope_discipline: the diff touches only the fragment, the record and the shared gate at tests/grammar/test_vocabulary_decision_record.py:25, both mergeable and named by the done_when.\nOWNER scope_discipline: worker\nSCORE durability: 15\nJUSTIFICATION durability: tests/grammar/test_vocabulary_decision_record.py:279 reddens on the planted-control mutation, but :68 asserts a constant against its own literal and :236 skips the only external coverage check when imas-codex is absent.\nOWNER durability: worker\nSCORE fit: 18\nJUSTIFICATION fit: tests/grammar/test_vocabulary_decision_record.py:25 extends the existing RECORD_PATHS idiom rather than forking it, and no plan identifier appears in code or names.\nOWNER fit: worker\nSCORE reuse: 20\nJUSTIFICATION reuse: the gate the change needs already existed at tests/grammar/test_vocabulary_decision_record.py:25 and is extended in place; a search over reckon-style decision-record gates found no second writer.\nOWNER reuse: worker\nFINDING tests/grammar/test_vocabulary_decision_record.py:68 non-blocking: test_outcome_vocabulary_is_exactly_the_five's first assertion compares the module constant OUTCOMES to an identical literal, so it can never fail and guards nothing.\nFINDING tests/grammar/test_vocabulary_decision_record.py:236 non-blocking: the only assertion comparing the record's assignments against an independent source skips when the imas-codex settlement file is absent, so a CI checkout verifies the 109-row mapping against nothing.\nREDERIVED: 109 gaps_filed rows and sha256 cf86b530960cbd32149c73cb83bdabd28d18f00871f298b5ca8e3546514810d2 \u2014 re-read from /home/ITER/mcintos/Code/imas-codex/docs/evidence/fragments/names-follow-the-rules/flagged-remainder-settled.json (sha256sum and len(gaps_filed)=109), matching decisions.json inputs[0] and coverage.gap_rows.\nGATE_RERUN: UV_PROJECT_ENVIRONMENT=/home/ITER/mcintos/Code/imas-standard-names/.venv PYTHONPATH=<worktree> /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests/grammar/test_vocabulary_decision_record.py tests/grammar/test_dd_gap_vocabulary.py tests/grammar/test_released_token_manifest.py at 8ada1ebb4ea91a57594e952b9c6c53e8816be595: passed \u2014 373 passed, 10 skipped in 5.17s.\nCONTROL_CHECK: the declared mutation (planted electron_temperature row's outcome changed from reuse to add): reddened \u2014 in a scratch copy test_planted_control_ends_reuse_and_parses and test_every_add_row_states_what_is_needed fail, matching the run's red log's planted-control failure.\n",
+  "rederived_number": "109 gaps_filed rows and sha256 cf86b530960cbd32149c73cb83bdabd28d18f00871f298b5ca8e3546514810d2 re-derived from the imas-codex settlement file by sha256sum and len(gaps_filed)",
+  "review_run_id": "r-20261215T234009081302-review-of-vocabulary-for-the-flagged-remainder-s2-8ada1ebb4ea9",
+  "reviewed_base_sha": "fe2888863525b9bc2ad920e51fb53a3dc457aa37",
+  "reviewed_head_sha": "8ada1ebb4ea91a57594e952b9c6c53e8816be595",
+  "reviewed_run_id": "r-20261215T232121034074-vocabulary-for-the-flagged-remainder-s2",
+  "scores": {
+    "durability": 15,
+    "evidence": 16,
+    "fit": 18,
+    "goal_fidelity": 19,
+    "reuse": 20,
+    "scope_discipline": 18
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-15T23:49:07.343549+00:00",
+  "total": 106
+}
