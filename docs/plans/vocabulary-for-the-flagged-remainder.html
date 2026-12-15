@@ -21,11 +21,11 @@
   <meta name="plan-blocks" content="imas-codex:names-follow-the-rules">
   <meta name="plan-after" content="vocabulary-for-current-gaps">
   <meta name="plan-section-depends-on" content="{&quot;s3&quot;: [&quot;vocabulary-for-the-flagged-remainder#s2&quot;], &quot;s4&quot;: [&quot;vocabulary-for-the-flagged-remainder#s3&quot;]}">
-  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;implementable&quot;,&quot;s3&quot;:&quot;implementable&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;implementable&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
   <title>The Vocabulary The Flagged Remainder Needs | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="6">
+<meta name="plan-version" content="7">
 <meta name="plan-modified" content="2026-12-16">
 </head>
 <body>
@@ -45,7 +45,7 @@
     <p><strong>What already exists and is extended, not forked.</strong> The previous vocabulary release left three gates that cover the same ground, each tied to that release's record. <code>tests/test_vocabulary_decision_record.py</code> validates a decision record's schema, outcomes, counts, reuse spellings, reject reasons and planted control. <code>tests/test_dd_gap_vocabulary.py</code> derives its add, reuse and reject cases from the decision record. <code>tests/test_released_token_manifest.py</code> is the one manifest of released tokens, each with its segment and an example name, asserted against the installed package. This plan's sections make those gates read this plan's record as well as the earlier one: the record checks run over both records through one set of checks, the outcome set admits the five outcomes of §2, the gap-vocabulary cases are derived from both records, and this plan's tokens are added as further rows of the single released-token manifest. No second copy of any of the three is written, and a section that finds it cannot extend one says why in its evidence before writing anything new.</p>
 
     <h2 id="s2">§2 — Every gap is checked against the existing vocabulary</h2>
-    <section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="done" data-links=""></section>
     <p><strong>Done when:</strong></p>
     <ul>
       <li>A committed decision record, <code>docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json</code>, takes the 109 <code>gaps_filed</code> rows as its input, pinned by the sha256 of imas-codex's settlement record at <code>2cb7a0702</code>. It holds one decision per distinct missing concept. Each decision names the standard names that need it, with each name's stored definition.</li>
@@ -88,6 +88,9 @@
 </div>
 <div class="r-comment" data-section="s2" data-id="c-run-r-20261215T232121034074-vocabulary-for-the-flagged-remainder-s2" data-who="reckon-build" data-when="2026-12-15T23:39:48.911Z">
     <div class="r-comment-body"><p>Committed a 109-row decision record (46 gap decisions + planted control: 24 reuse, 9 add, 11 needs a grammar slot, 2 reject, 1 not a vocabulary gap) pinned to imas-codex 2cb7a0702 by sha256 cf86b530…, with the shared record gate extended to both records and five outcomes and 373 focused tests passing.</p></div>
+</div>
+<div class="r-comment" data-section="s2" data-id="c-close-s2" data-who="reckon-build" data-when="2026-12-15T23:56:16.702767+00:00">
+    <div class="r-comment-body"><p>Landed r-20261215T232121034074-vocabulary-for-the-flagged-remainder-s2 on the measured suite pair; <a href="/imas-standard-names/evidence/archive/vocabulary-for-the-flagged-remainder-landed.html#vocabulary-for-the-flagged-remainder-s2">evidence</a></p></div>
 </div>
 </section>
 </main>
