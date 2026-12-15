@@ -1,0 +1,35 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-15T22:52:14.527Z",
+  "dispatched_at": "2026-12-15T22:46:57Z",
+  "findings": [],
+  "plan_commit": "fd139bb3ead1b204b4e8e06989be7102f6de43c0",
+  "plan_fingerprint": "847e9cbb35d2958b06a8bed50f365f0e0c542f7edc9495509a30453e208b1105",
+  "plan_slug": "vocabulary-for-the-flagged-remainder",
+  "plan_version": 3,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261215T224646572577-plan-review-of-vocabulary-for-the-flagged-remainder",
+  "reviewed_blob_sha": "a1c9d6febe72c3e4ae9eb322c7cf1cb3e471990c",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 the reviewed snapshot is byte-identical to the plan at 298c9d9; tag `v0.12.0rc5` exists and is the newest v0.12 tag; imas-codex `2cb7a0702` resolves and its settlement record holds 109 `gaps_filed` rows; `vocabulary-for-current-gaps` and its committed decision record resolve.",
+    "done_when": "pass \u2014 each section names a control that can fail: \u00a72's planted already-expressed concept must end reuse, \u00a73's removal of one added token must break its round-trip, and \u00a74's named-token test must fail against v0.12.0rc5; \u00a72's \"every one of the 109 names maps to exactly one decision\" is countable against the record.",
+    "evidence_paths": "pass \u2014 the record and release evidence sit at repository paths (`docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json`, the tagged release, the repository's test tree), none in a scratchpad or node-local temporary path.",
+    "naming": "pass \u2014 the five outcome strings are record data, and the plan carries no plan label, stage name, ticket number or version tag into anything a node builds.",
+    "reasoning": "pass \u2014 the cited settlement record's 109 rows carry vocabulary-level reasons (missing qualifier slot, base, locus, or orbit class) plus one provenance-blocked row, matching \u00a71's \"nearly all\" and the fifth outcome; the endpoint of each section is obtainable from this repository's parser, tests and release command, and no section prescribes a code path, step sequence, formula or function.",
+    "single_goal": "pass \u2014 \u00a72 delivers the decision record, \u00a73 the vocabulary in the grammar, \u00a74 the tagged release and its handoff; each closes on one verdict.",
+    "wiring": "pass \u2014 `plan-section-depends-on` chains s3\u2192s2 and s4\u2192s3, s1 is declared done, `plan-blocks` names imas-codex `names-follow-the-rules` and `plan-after` names `vocabulary-for-current-gaps`, and the consumer section \u00a71 points at (imas-codex \u00a714) now gives the handed-back row a third ending, closing the wiring defect raised against the previous revision."
+  },
+  "section_digests": {
+    "_document": "03f0d0e4223e7ec6bfab03cad84c7c0314c73ac19bc034d314a963d523f954df",
+    "s1": "4c678a62fe0c40761d18eed806406b48d8c5ae52bfb8cd3290cc19e03434e3a0",
+    "s2": "e6a55730ed706b9f0cf2e1fddc13a00cbef965579aa685aff7561b94dcf34833",
+    "s3": "0b5239f586b24b48de6e2f84d15ab60c7abcecd8bb321782f5bab23972a5acf8",
+    "s4": "7ce04c68f43c4aca9a7d8bd709223c04f30e962403fa0c2e38f10e09cf0ca0ec"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-15T22:51:56.855197+00:00",
+  "total": null
+}
