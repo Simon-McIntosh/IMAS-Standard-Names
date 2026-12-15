@@ -85,7 +85,9 @@
     A planted row for <code>electron_temperature</code> ends <code>reuse</code>.
     Mutating that row's outcome away from <code>reuse</code> makes the gate fail
     on three checks, including the planted-control check, which shows the
-    control fires rather than passing vacuously.
+    control fires rather than passing vacuously. The mutation log's summary
+    reads <code>3 failed, 27 passed, 10 skipped in 0.83s</code> with
+    <code>EXIT=1</code>.
   </p>
 
   <h3 id="vocabulary-for-the-flagged-remainder-s2-gate">Gate</h3>
@@ -93,8 +95,9 @@
   <p>
     The shared decision-record gate reads both vocabulary records through one
     set of checks and admits the five outcomes. Focused run at revision
-    <code>fe2888863525b9bc2ad920e51fb53a3dc457aa37</code>: 373 passed, 10
-    skipped (`test_vocabulary_decision_record.py`,
+    <code>fe2888863525b9bc2ad920e51fb53a3dc457aa37</code>, the log's own
+    summary reads <code>373 passed, 10 skipped in 4.91s</code>
+    (<code>test_vocabulary_decision_record.py</code>,
     `test_dd_gap_vocabulary.py`, `test_released_token_manifest.py`).
   </p>
 </section>
