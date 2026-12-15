@@ -1,0 +1,1300 @@
+{
+ "schema": "vocabulary-decisions/1",
+ "plan": "imas-standard-names:vocabulary-for-the-flagged-remainder",
+ "node": "vocabulary-for-the-flagged-remainder-s2",
+ "created": "2026-12-16",
+ "inputs": [
+  {
+   "id": "flagged_remainder_settled",
+   "path": "/home/ITER/mcintos/Code/imas-codex/docs/evidence/fragments/names-follow-the-rules/flagged-remainder-settled.json",
+   "repo": "imas-codex",
+   "git_commit": "2cb7a0702",
+   "sha256": "cf86b530960cbd32149c73cb83bdabd28d18f00871f298b5ca8e3546514810d2",
+   "row_count": 109,
+   "role": "gaps_filed rows; the 109 gap names and their recorded reasons"
+  },
+  {
+   "id": "stored_definitions",
+   "kind": "graph_query",
+   "source": "imas-codex Neo4j StandardName nodes",
+   "query": "MATCH (n:StandardName) WHERE n.id IN $names RETURN n.id, n.description, n.unit, n.kind, n.status",
+   "row_count": 109,
+   "retrieved": "2026-12-16",
+   "role": "stored description for each of the 109 names"
+  }
+ ],
+ "rules_reference": {
+  "grammar_pin": "v0.12.0rc5",
+  "validity_oracle": "imas_standard_names.parse(name, strict=True)",
+  "prior_record": "docs/evidence/vocabulary-for-current-gaps/decisions.json"
+ },
+ "coverage": {
+  "gap_rows": 109,
+  "names_assigned": 109,
+  "names_assigned_once": 109
+ },
+ "counts": {
+  "decisions_total": 47,
+  "gap_decisions": 46,
+  "distinct_concepts": 47,
+  "by_outcome": {
+   "reuse": 24,
+   "add": 9,
+   "reject": 2,
+   "needs a grammar slot": 11,
+   "not a vocabulary gap": 1
+  },
+  "negative_controls": 1
+ },
+ "decisions": [
+  {
+   "id": "collisional-donor-passing-orbit",
+   "concept": "collisional power or torque density whose energy or angular-momentum donor is the co-passing or counter-passing orbit class",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "co_passing_fast_ion_charge_state_power_density_due_to_collisions",
+     "definition": "Flux-surface-averaged rate of Coulomb-collisional energy transfer per unit volume from co-passing fast particles to fast ions of one specified species and charge state.",
+     "spelling": null
+    },
+    {
+     "name": "co_passing_fast_ion_power_density_due_to_collisions",
+     "definition": "Local rate of Coulomb-collisional kinetic-energy transfer from co-passing fast particles to a specified fast-ion species, summed over all of that species\u2019 ionic charge states.",
+     "spelling": null
+    },
+    {
+     "name": "co_passing_thermal_electron_power_density_due_to_collisions",
+     "definition": "Flux-surface-averaged Coulomb-collisional energy-transfer rate per unit volume from co-passing fast particles to bulk thermal electrons.",
+     "spelling": null
+    },
+    {
+     "name": "co_passing_thermal_ion_power_density_due_to_collisions",
+     "definition": "Local Coulomb-collisional energy transfer from co-passing nonthermal particles to thermal ions of a specified species, summed over all ionic charge states.",
+     "spelling": null
+    },
+    {
+     "name": "co_passing_thermal_power_density_due_to_coulomb_collisions_with_ion_state",
+     "definition": "Flux-surface-averaged Coulomb-collisional energy transfer per unit volume from co-passing distribution particles to thermal ions of one specified species and charge state.",
+     "spelling": null
+    },
+    {
+     "name": "counter_passing_fast_ion_power_density_due_to_collisions",
+     "definition": "Local rate of Coulomb-collisional energy transfer from counter-passing particles to fast ions of a specified species, summed over ionic charge states.",
+     "spelling": null
+    },
+    {
+     "name": "counter_passing_thermal_electron_power_density_due_to_collisions",
+     "definition": "Rate of Coulomb-collisional energy transfer per unit volume from counter-passing nonthermal particles to bulk thermal electrons, resolved locally or as a flux-surface average.",
+     "spelling": null
+    },
+    {
+     "name": "counter_passing_thermal_ion_charge_state_power_density_due_to_collisions",
+     "definition": "Flux-surface-averaged rate of Coulomb-collisional energy transfer per unit volume from counter-passing fast particles to thermal ions of one specified species and charge state.",
+     "spelling": null
+    },
+    {
+     "name": "counter_passing_thermal_ion_charge_state_torque_density_due_to_collisions",
+     "definition": "Counter-passing collisional torque density is the vector angular-momentum transfer rate per plasma volume delivered to a specified thermal ion charge state from Coulomb collisions with counter-passing particles.",
+     "spelling": null
+    },
+    {
+     "name": "counter_passing_thermal_ion_power_density_due_to_collisions",
+     "definition": "Local Coulomb-collisional energy-transfer rate per volume from counter-passing nonthermal particles to thermal ions of a specified species, summed over all ionic charge states.",
+     "spelling": null
+    },
+    {
+     "name": "flux_surface_averaged_co_passing_power_density",
+     "definition": "Flux-surface-averaged kinetic-energy source rate per unit volume from waves or particle sources to one species of passing particles circulating with the plasma current.",
+     "spelling": null
+    },
+    {
+     "name": "toroidal_co_passing_thermal_electron_torque_density_due_to_collisions",
+     "definition": "Signed toroidal angular-momentum transfer density delivered to bulk thermal electrons by collisions with co-passing particles.",
+     "spelling": null
+    },
+    {
+     "name": "toroidal_co_passing_thermal_ion_torque_density_due_to_collisions",
+     "definition": "Signed toroidal collisional torque per unit volume delivered to a specified bulk thermal-ion species by co-passing fast particles.",
+     "spelling": null
+    },
+    {
+     "name": "toroidal_counter_passing_thermal_ion_torque_density_due_to_collisions",
+     "definition": "Toroidal torque density transferred to bulk thermal ions through Coulomb collisions with counter-passing fast particles.",
+     "spelling": null
+    }
+   ],
+   "detail": "The orbit tokens co_passing and counter_passing are registered, but the grammar places an orbit token on the receiving subject. None of power_density_due_to_collisions, torque_density_due_to_collisions or their flux-surface-averaged forms carries a donor participant, so the donor orbit class has no slot. Expressing it needs a donor/locus relation that names which orbit class supplies the energy, which is a grammar form rather than one vocabulary token.",
+   "tokens_checked": [
+    "co_passing",
+    "counter_passing",
+    "collisions",
+    "power_density",
+    "torque_density"
+   ]
+  },
+  {
+   "id": "collisional-donor-trapped-orbit",
+   "concept": "collisional power density whose donor is the trapped orbit class",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "trapped_fast_ion_charge_state_power_density_due_to_collisions",
+     "definition": "Signed local rate of Coulomb-collisional kinetic-energy transfer from trapped fast particles to fast ions of one specified species and charge state.",
+     "spelling": null
+    },
+    {
+     "name": "trapped_fast_ion_power_density_due_to_collisions",
+     "definition": "Local rate of Coulomb-collisional kinetic-energy transfer per unit volume from a specified ion collision-partner species to trapped fast ions.",
+     "spelling": null
+    },
+    {
+     "name": "trapped_thermal_electron_power_density_due_to_collisions",
+     "definition": "Local Coulomb-collisional energy-transfer rate per unit volume from trapped nonthermal particles to bulk thermal electrons, positive for net electron heating.",
+     "spelling": null
+    },
+    {
+     "name": "trapped_thermal_ion_charge_state_power_density_due_to_collisions",
+     "definition": "Coulomb-collisional power density transferred from trapped nonthermal particles to thermal ions of one specified species and charge state. It is defined locally or as a flux-surface average; the trapped-orbit restriction applies to the donor particles, not the thermal-ion recipients.",
+     "spelling": null
+    },
+    {
+     "name": "trapped_thermal_ion_power_density_due_to_collisions",
+     "definition": "Signed Coulomb-collisional energy transfer per unit volume from trapped nonthermal particles to a thermal ion species, summed over all ionic charge states, in local or flux-surface-averaged form.",
+     "spelling": null
+    }
+   ],
+   "detail": "trapped is a registered orbit token, but as with the passing classes it can only qualify the receiving population. A trapped donor needs the same donor-relation slot described for the passing orbits; no single token supplies it.",
+   "tokens_checked": [
+    "trapped",
+    "collisions",
+    "power_density"
+   ]
+  },
+  {
+   "id": "collisional-donor-unspecified-population",
+   "concept": "collisional transfer whose donor is any non-thermal population, with the receiver named and the donor population left unstated",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "thermal_electron_power_density_due_to_collisions",
+     "definition": "Signed local rate of Coulomb-collisional energy transfer from nonthermal particles to bulk thermal electrons, including all source-particle orbit classes.",
+     "spelling": null
+    },
+    {
+     "name": "thermal_ion_charge_state_power_density_due_to_collisions",
+     "definition": "Signed local rate of Coulomb-collisional energy transfer from fast or non-Maxwellian particles to thermal ions of one specified species and charge state, including all donor orbit classes.",
+     "spelling": null
+    },
+    {
+     "name": "thermal_ion_power_density_due_to_collisions",
+     "definition": "Signed Coulomb-collisional energy-transfer rate per unit volume from nonthermal particles to thermal ions of a specified species, summed over all ionic charge states.",
+     "spelling": null
+    },
+    {
+     "name": "toroidal_thermal_ion_torque_density_due_to_collisions",
+     "definition": "Flux-surface-averaged rate of toroidal angular-momentum transfer per unit volume from counter-passing particles to bulk thermal ions through Coulomb collisions.",
+     "spelling": null
+    }
+   ],
+   "detail": "The receiving thermal population is expressible, but the grammar's _due_to_collisions process states the mechanism only. It has no slot for the donor population that the definitions require (non-thermal particles, all orbit classes), so the transfer direction is lost. This is a participant relation the grammar does not carry.",
+   "tokens_checked": [
+    "collisions",
+    "thermal",
+    "power_density",
+    "torque_density"
+   ]
+  },
+  {
+   "id": "radius-of-curvature-nondirectional",
+   "concept": "undirected radius of curvature of a circular-arc construction surface",
+   "outcome": "reuse",
+   "existing": [
+    "local_circle",
+    "radius",
+    "of_<owner>"
+   ],
+   "name": "local_circle_radius_of_grating",
+   "names": [
+    {
+     "name": "curvature_inverse_of_arc_of_circle_center",
+     "definition": "Radius of curvature of an arc of circle defining an iron-core segment boundary.",
+     "spelling": "local_circle_radius_of_iron_core_segment"
+    },
+    {
+     "name": "curvature_of_grating",
+     "definition": "Radius of the sphere coincident with the grating surface, setting the surface-curvature scale of the ultraviolet spectrometer's focusing geometry.",
+     "spelling": "local_circle_radius_of_grating"
+    },
+    {
+     "name": "radius_of_coil_conductor_element",
+     "definition": "Curvature radius of circular arcs describing the cross-sectional contour of a poloidal-field coil conductor element.",
+     "spelling": "local_circle_radius_of_coil_conductor_element"
+    },
+    {
+     "name": "radius_of_poloidal_field_coil",
+     "definition": "Non-negative curvature radius of one arc-of-circle segment used to approximate the cross-sectional contour of a poloidal field coil. The contour lies in a poloidal plane of the right-handed cylindrical (R, \u03c6, Z) frame, where R is major radius and Z is vertical height.",
+     "spelling": "local_circle_radius_of_poloidal_field_coil"
+    }
+   ],
+   "why": "The grammar already carries the local-circle construction radius with an explicit owner (geometry_representations local_circle + radius + of_owner), which is exactly a radius of curvature. Each spelling below parses and round-trips at v0.12.0rc5."
+  },
+  {
+   "id": "radius-of-curvature-directional",
+   "concept": "radius of curvature along a named local tangential direction or surface side of an optical or crystal element",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "first_local_tangential_back_surface_radius_of_optical_element",
+     "definition": "Signed radius of curvature of an optical element's back surface in the normal section containing its first object-local tangent and the surface normal.",
+     "spelling": null
+    },
+    {
+     "name": "first_local_tangential_curvature_of_bragg_crystal",
+     "definition": "Radius of curvature of a Bragg crystal's diffracting surface along its first local tangential direction, specifying one directional scale of its focusing geometry.",
+     "spelling": null
+    },
+    {
+     "name": "first_local_tangential_front_surface_radius_of_optical_element",
+     "definition": "Signed radius of curvature of an optical element's front surface along its first object-local tangent, distinct from the element's geometric aperture radius.",
+     "spelling": null
+    },
+    {
+     "name": "first_local_tangential_radius_of_reflector",
+     "definition": "Radius of curvature of the reflector surface along its first local tangential direction, specifying one directional scale of the X-ray crystal spectrometer's focusing geometry.",
+     "spelling": null
+    },
+    {
+     "name": "second_local_tangential_back_surface_radius_of_optical_element",
+     "definition": "Signed radius of curvature of an optical element's back surface in the normal section defined by its second object-local tangent and surface normal.",
+     "spelling": null
+    },
+    {
+     "name": "second_local_tangential_front_surface_radius_of_optical_element",
+     "definition": "Signed radius of curvature of an optical element's beam-entry front surface along its second object-local tangent, for cylindrical or toroidal surface models.",
+     "spelling": null
+    },
+    {
+     "name": "vertical_curvature_of_bragg_crystal",
+     "definition": "Radius of curvature of a Bragg crystal's diffracting surface along its second local tangential direction, specifying one directional scale of its focusing geometry.",
+     "spelling": null
+    },
+    {
+     "name": "vertical_front_surface_radius_of_optical_element",
+     "definition": "Radius of curvature of an optical element's beam-entry front surface along the local second tangential direction (X2, the optical-element vertical direction) in the right-handed local optical-element frame (X1, X2, z).",
+     "spelling": null
+    }
+   ],
+   "detail": "A directional local-circle radius is rejected by the parser: first_local_tangential_local_circle_radius_of_bragg_crystal raises 'a local_circle radius is not a component or coordinate projection'. The direction and the surface side therefore have no slot on the construction radius. The fix is a grammar form for a directional construction radius, not a single token.",
+   "tokens_checked": [
+    "local_circle",
+    "first_local_tangential",
+    "second_local_tangential",
+    "front_surface",
+    "back_surface",
+    "vertical"
+   ]
+  },
+  {
+   "id": "poloidal-field-coil-element-locus",
+   "concept": "one conductor element of a poloidal-field coil, distinct from the whole coil device",
+   "outcome": "add",
+   "segment": "locus",
+   "token": "poloidal_field_coil_element",
+   "definition": "A single conductor element of a poloidal-field coil, whose cross-section is described independently of the complete coil device.",
+   "example": "width_of_poloidal_field_coil_element",
+   "tokens_checked": [
+    "poloidal_field_coil",
+    "coil_conductor_element",
+    "conductor_cross_section"
+   ],
+   "why_none_serves": "poloidal_field_coil names the whole device, so width_of_poloidal_field_coil describes the device rather than one element. coil_conductor_element is generic and does not record the coil type, so it cannot carry the poloidal-field identity the definitions state.",
+   "names": [
+    {
+     "name": "area_of_poloidal_field_coil",
+     "definition": "Non-negative full geometric area of the conducting cross section of one poloidal-field-coil element in a poloidal plane at fixed toroidal angle \u03c6 of the right-handed cylindrical (R, \u03c6, Z) frame, where R is major radius and Z is vertical height.",
+     "spelling": "poloidal_plane_cross_sectional_area_of_poloidal_field_coil_element"
+    },
+    {
+     "name": "width_of_poloidal_field_coil",
+     "definition": "Width of a poloidal-field coil conductor element is the full horizontal extent of its rectangular cross-section along the major-radius direction.",
+     "spelling": "width_of_poloidal_field_coil_element"
+    },
+    {
+     "name": "height_of_poloidal_field_coil",
+     "definition": "Height of a poloidal field coil is the nonnegative full vertical extent of the rectangular conductor cross-section of an individual active coil element.",
+     "spelling": "height_of_poloidal_field_coil_element"
+    },
+    {
+     "name": "inner_radius_of_poloidal_field_coil",
+     "definition": "Bore-side radius of one poloidal-field-coil element's annular conductor cross-section, measured from the common center of its circular boundaries.",
+     "spelling": "inner_radius_of_poloidal_field_coil_element"
+    },
+    {
+     "name": "length_of_poloidal_field_coil",
+     "definition": "Length of one side of a poloidal field coil cross-section, measured in the poloidal plane. In its unqualified form it denotes the beta side of an oblique parallelogram cross-section, inclined relative to the vertical direction; the alpha side, referenced to the major-radius direction, is the major length, and rectangular height and width are the analogous dimensions.",
+     "spelling": "second_inclination_length_of_poloidal_field_coil_element"
+    },
+    {
+     "name": "major_length_of_poloidal_field_coil",
+     "definition": "Length of the alpha-side of a poloidal field coil's oblique parallelogram cross-section, whose inclination is referenced to the major-radius direction.",
+     "spelling": "major_length_of_poloidal_field_coil_element"
+    }
+   ]
+  },
+  {
+   "id": "poloidal-field-coil-force-bounds",
+   "concept": "allowable lower and upper value of a signed electromagnetic force combination for the axisymmetric poloidal-field-coil system",
+   "outcome": "reuse",
+   "existing": [
+    "lower_bound",
+    "upper_bound",
+    "force",
+    "of_poloidal_field_coil"
+   ],
+   "name": "lower_bound_force_of_poloidal_field_coil",
+   "names": [
+    {
+     "name": "minimum_force_of_poloidal_field_coil",
+     "definition": "Lower allowable value of each signed electromagnetic force combination specified for the axisymmetric poloidal-field-coil system. One force-combination-matrix row defines each resultant.",
+     "spelling": "lower_bound_force_of_poloidal_field_coil"
+    },
+    {
+     "name": "maximum_force_of_poloidal_field_coil",
+     "definition": "Upper allowable value of each signed electromagnetic force combination specified for the axisymmetric poloidal-field-coil system.",
+     "spelling": "upper_bound_force_of_poloidal_field_coil"
+    }
+   ],
+   "why": "The registered lower_bound and upper_bound qualifiers already state an allowable extremum, and force_of_poloidal_field_coil states the signed resultant. Both corrected spellings parse at v0.12.0rc5."
+  },
+  {
+   "id": "toroidal-field-coil-element-locus",
+   "concept": "one conductor element of a toroidal-field coil",
+   "outcome": "add",
+   "segment": "locus",
+   "token": "toroidal_field_coil_element",
+   "definition": "A single conductor element of a toroidal-field coil, carrying the cross-sectional and resistive properties of one element rather than of the coil device.",
+   "example": "resistance_of_toroidal_field_coil_element",
+   "tokens_checked": [
+    "toroidal_field_coil",
+    "coil_conductor_element"
+   ],
+   "why_none_serves": "toroidal_field_coil names the whole coil device; coil_conductor_element does not record the toroidal-field identity. Neither token can name one toroidal-field coil element.",
+   "names": [
+    {
+     "name": "area_of_toroidal_field_coil",
+     "definition": "Area of the toroidal-field-coil conductor cross-section, measured perpendicular to its local path and assumed constant along that conductor.",
+     "spelling": "area_of_toroidal_field_coil_element"
+    },
+    {
+     "name": "resistance_of_toroidal_field_coil",
+     "definition": "Ohmic resistance of a toroidal-field coil or a constituent conductor, relating its current to resistive voltage drop and Joule power dissipation.",
+     "spelling": "resistance_of_toroidal_field_coil_element"
+    }
+   ]
+  },
+  {
+   "id": "correction-coil-element-locus",
+   "concept": "one conductor element of a correction coil",
+   "outcome": "add",
+   "segment": "locus",
+   "token": "correction_coil_element",
+   "definition": "A single conductor element of a correction coil, whose cross-section outline is described independently of the complete correction coil.",
+   "example": "binormal_coordinate_of_correction_coil_element",
+   "tokens_checked": [
+    "correction_coil",
+    "coil_conductor_element",
+    "conductor_cross_section"
+   ],
+   "why_none_serves": "correction_coil names the whole coil; the element-level conductor geometry the definitions describe is not expressible with the generic coil_conductor_element because that token drops the correction-coil identity.",
+   "names": [
+    {
+     "name": "area_of_correction_coil",
+     "definition": "Non-negative full geometric area of the conducting material in one correction-coil cross-section, taken perpendicular to the local conductor path and treated as constant along the coil length.",
+     "spelling": "area_of_correction_coil_element"
+    },
+    {
+     "name": "binormal_coordinate_of_correction_coil",
+     "definition": "Signed displacement of a correction-coil conductor cross-section outline vertex along the local Frenet\u2013Serret binormal, relative to the first conductor element's start point.",
+     "spelling": "binormal_coordinate_of_correction_coil_element"
+    }
+   ]
+  },
+  {
+   "id": "cryostat-element-locus",
+   "concept": "one conducting block element of the cryostat or its thermal shield",
+   "outcome": "add",
+   "segment": "locus",
+   "token": "cryostat_element",
+   "definition": "A single conducting block element of the cryostat structure or its thermal shield, distinct from the cryostat vessel as a whole.",
+   "example": "resistance_of_cryostat_element",
+   "tokens_checked": [
+    "cryostat",
+    "thermal_shield",
+    "coil_conductor_element"
+   ],
+   "why_none_serves": "cryostat names the vessel as a whole and thermal_shield names the shield as a whole; neither names one conducting block element, which is what the toroidal current, resistance and resistivity definitions describe.",
+   "names": [
+    {
+     "name": "toroidal_current_of_cryostat",
+     "definition": "Current in a conducting block element of the cryostat thermal shield, flowing toroidally about the symmetry axis.",
+     "spelling": "toroidal_current_of_cryostat_element"
+    },
+    {
+     "name": "resistance_of_cryostat",
+     "definition": "Electrical resistance of a conducting block element in the cryostat passive-conductor structure or thermal shield.",
+     "spelling": "resistance_of_cryostat_element"
+    },
+    {
+     "name": "resistivity_of_cryostat",
+     "definition": "Electrical resistivity of cryostat vessel and thermal-shield material, relating the local resistive electric field to conduction current density.",
+     "spelling": "resistivity_of_cryostat_element"
+    }
+   ]
+  },
+  {
+   "id": "internal-energy-rate",
+   "concept": "time rate of change of the plasma internal-energy reservoir",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "plasma_internal_energy",
+     "definition": "Plasma internal energy is the energy-balance term representing the temporal rate of change of an internal-energy reservoir of the plasma. The parent name is population-neutral; child names specify the plasma population or energy class to which the internal-energy change applies.",
+     "spelling": null
+    },
+    {
+     "name": "thermal_plasma_internal_energy",
+     "definition": "Thermal plasma internal energy is the signed thermal-internal-energy rate term associated with accumulation or depletion of random thermal particle energy in a plasma. It is a parent abstraction over concrete population or aggregation scopes and is distinct from the stored thermal energy content itself.",
+     "spelling": null
+    }
+   ],
+   "detail": "internal_energy and rate are both registered physical bases, and two bases cannot stack: internal_energy_rate does not parse. The same holds for internal_energy_time_derivative. A rate scoped to a named energy reservoir needs a quantity-derivative slot the grammar does not have; no single token expresses it.",
+   "tokens_checked": [
+    "internal_energy",
+    "rate",
+    "time"
+   ]
+  },
+  {
+   "id": "current-decay-time",
+   "concept": "characteristic decay time of a specified electric current during a disruption",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "decay_time_due_to_disruption",
+     "definition": "Characteristic timescale of electric-current decrease during a disruption, defined by a specified linear-threshold or exponential decay convention.",
+     "spelling": null
+    },
+    {
+     "name": "plasma_decay_time_due_to_disruption",
+     "definition": "Exponential e-folding time of the total toroidal plasma current during a disruption, including runaway-electron current and the toroidal halo-current contribution.",
+     "spelling": null
+    },
+    {
+     "name": "runaway_electron_decay_time_due_to_disruption",
+     "definition": "A characteristic time for the decrease of total toroidal runaway-electron current during a disruption. The decay-time convention may be custom linear, fixed 20\u201380% linear, or exponential.",
+     "spelling": null
+    }
+   ],
+   "detail": "decay_time is a registered base, and current is a registered base, so current_decay_time and plasma_current_decay_time both fail to compose. The mechanism suffix _due_to_disruption works, but the quantity whose decay is measured has no slot. This needs a quantity-scoped decay-time form rather than one vocabulary token.",
+   "tokens_checked": [
+    "decay_time",
+    "current",
+    "runaway_electron",
+    "disruption"
+   ]
+  },
+  {
+   "id": "temperature-decay-time",
+   "concept": "exponential or linear 20-80 percent decay time of the electron temperature at the magnetic axis during a disruption",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "electron_decay_time_at_magnetic_axis_due_to_disruption",
+     "definition": "Exponential e-folding time of the electron-temperature decrease at the magnetic axis during a disruption.",
+     "spelling": null
+    },
+    {
+     "name": "linear_electron_decay_time_at_magnetic_axis_due_to_disruption",
+     "definition": "Linear 20\u201380% decay time of electron temperature at the magnetic axis during disruption",
+     "spelling": null
+    }
+   ],
+   "detail": "temperature_decay_time cannot be composed from the two registered bases temperature and decay_time, and the linear 20-80 percent convention has no qualifier or operator form either. The quantity-scoped decay-time slot and the decay-convention slot are both missing; neither is one token.",
+   "tokens_checked": [
+    "temperature",
+    "decay_time",
+    "linear",
+    "disruption"
+   ]
+  },
+  {
+   "id": "photoelectron-subject",
+   "concept": "a detected photoelectron as the counted particle of a detection rate",
+   "outcome": "add",
+   "segment": "subject",
+   "token": "photoelectron",
+   "definition": "A photoelectron emitted at a detector photocathode, counted as the particle whose arrival rate a detection signal reports.",
+   "example": "photoelectron_rate",
+   "charge_classes": [],
+   "tokens_checked": [
+    "electron",
+    "photon",
+    "detector",
+    "rate"
+   ],
+   "why_none_serves": "electron is the plasma species and photon is the incident quantum; neither names the converted particle the detector counts. The registered rate base accepts a subject (electron_rate parses), so one subject token is sufficient.",
+   "names": [
+    {
+     "name": "bremsstrahlung_intensity",
+     "definition": "Intensity of visible bremsstrahlung is the photoelectron detection rate from continuum emission in one observation channel, corrected for electronic gain and relative channel calibration.",
+     "spelling": "bremsstrahlung_photoelectron_rate"
+    },
+    {
+     "name": "intensity_at_spectral_line",
+     "definition": "Uncalibrated photoelectron detection rate obtained by integrating the measured emission signal across an identified spectral line.",
+     "spelling": "photoelectron_rate_at_spectral_line"
+    },
+    {
+     "name": "spectral_rate_of_spectrometer_channel",
+     "definition": "Spectral photoelectron detection rate of a spectrometer channel per wavelength pixel, with electronic gain compensation and relative calibration but no absolute radiance calibration.",
+     "spelling": "spectral_photoelectron_rate_of_spectrometer_channel"
+    }
+   ]
+  },
+  {
+   "id": "detector-count-rate",
+   "concept": "photon count rate registered at one detector pixel",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "count_at_detector_pixel",
+     "definition": "Detected photon count rate at a single pixel of an X-ray crystal spectrometer detector, giving the number of Bragg-diffracted X-ray photons registered at that pixel per unit time.",
+     "spelling": null
+    }
+   ],
+   "detail": "count_at_detector_pixel parses as a count at a position, but the definition is a count per unit time. A rate of a count cannot be composed: count and rate are both bases, photon_count_rate and count_rate both fail, and rate_of_photon_count fails because _of_ takes a locus, not a quantity. The missing piece is a rate-of-count operator, a grammar form rather than one token.",
+   "tokens_checked": [
+    "count",
+    "rate",
+    "photon",
+    "detector_pixel"
+   ]
+  },
+  {
+   "id": "apparent-temperature-qualifier",
+   "concept": "temperature inferred from measured radiation rather than the thermodynamic temperature of the material",
+   "outcome": "add",
+   "segment": "qualifier",
+   "token": "apparent",
+   "definition": "Attribution to a temperature inferred from measured radiation, as distinct from the thermodynamic temperature of the emitting material.",
+   "example": "apparent_surface_temperature",
+   "tokens_checked": [
+    "measured",
+    "radiative",
+    "brightness",
+    "surface"
+   ],
+   "why_none_serves": "measured and radiative qualify a signal's provenance, not a temperature inferred from it, and brightness is itself a base. No registered qualifier carries the apparent-versus-thermodynamic distinction.",
+   "names": [
+    {
+     "name": "maximum_surface_temperature",
+     "definition": "Maximum apparent temperature assigned from infrared radiation to a plasma-facing material surface within a defined viewing region at one observation time.",
+     "spelling": "maximum_apparent_surface_temperature"
+    }
+   ]
+  },
+  {
+   "id": "thermodynamic-temperature-qualifier",
+   "concept": "temperature stated as the thermodynamic temperature of the material, as distinct from an apparent radiative temperature",
+   "outcome": "add",
+   "segment": "qualifier",
+   "token": "thermodynamic",
+   "definition": "Attribution to a thermodynamic temperature of the material, as distinct from a temperature inferred from measured radiation.",
+   "example": "thermodynamic_temperature_at_wall",
+   "tokens_checked": [
+    "measured",
+    "radiative",
+    "equilibrium",
+    "thermal"
+   ],
+   "why_none_serves": "thermal names a particle population and equilibrium names a magnetic configuration; neither states that a temperature is the thermodynamic one measured in the material.",
+   "names": [
+    {
+     "name": "temperature_at_wall",
+     "definition": "Global average or representative thermodynamic temperature of plasma-facing wall material, describing the thermal state of the components rather than the adjacent plasma.",
+     "spelling": "thermodynamic_temperature_at_wall"
+    }
+   ]
+  },
+  {
+   "id": "mechanical-power-qualifier",
+   "concept": "rate of mechanical work transfer at a plant-component port",
+   "outcome": "add",
+   "segment": "qualifier",
+   "token": "mechanical",
+   "definition": "Attribution to work transfer as mechanical power, as distinct from electrical or thermal power.",
+   "example": "mechanical_power_of_plant_component_port",
+   "tokens_checked": [
+    "mechanical",
+    "electric",
+    "power",
+    "shaft"
+   ],
+   "why_none_serves": "power_of_plant_component_port parses but states no power form. The registered electric qualifier covers the other side of the conversion; mechanical is not registered, and shaft is not a vocabulary token.",
+   "names": [
+    {
+     "name": "power_of_plant_component_port",
+     "definition": "Mechanical shaft power at a plant-component port is the rate of work transfer, positive into the power-conversion system and negative when extracted.",
+     "spelling": "mechanical_power_of_plant_component_port"
+    }
+   ]
+  },
+  {
+   "id": "open-field-line-qualifier",
+   "concept": "field lines that leave the confined region, as the numerator of a fraction",
+   "outcome": "add",
+   "segment": "qualifier",
+   "token": "open",
+   "definition": "Attribution to field lines that leave the confined region, as distinct from closed field lines.",
+   "example": "open_field_line_fraction",
+   "tokens_checked": [
+    "open",
+    "field_line",
+    "closed",
+    "fraction"
+   ],
+   "why_none_serves": "field_line_fraction parses, and closed is not registered either, so the open/closed distinction has no qualifier. open_field_line_ratio and fraction_of_field_line both fail; adding open makes the registered field_line_fraction composition express the numerator.",
+   "names": [
+    {
+     "name": "field_line_fraction",
+     "definition": "Ratio of the number of open magnetic field lines to the total number of traced open and closed magnetic field lines during plasma initiation and breakdown.",
+     "spelling": "open_field_line_fraction"
+    }
+   ]
+  },
+  {
+   "id": "equivalent-electron-particle-rate-order",
+   "concept": "electron-equivalent particle arrival rate at the wall, in canonical segment order",
+   "outcome": "reuse",
+   "existing": [
+    "equivalent_electron",
+    "particle",
+    "rate",
+    "at_wall"
+   ],
+   "name": "particle_equivalent_electron_rate_at_wall",
+   "names": [
+    {
+     "name": "incident_electron_particle_rate_at_wall",
+     "definition": "Electron-equivalent particle arrival rate at the wall, integrated over the wall surface for particles incident from the plasma.",
+     "spelling": "particle_equivalent_electron_rate_at_wall"
+    }
+   ],
+   "why": "The tokens are registered; only the segment order in the source name was non-canonical. The canonical spelling below parses and round-trips at v0.12.0rc5."
+  },
+  {
+   "id": "bessel-moment-operators",
+   "concept": "Bessel-weighted pressure moment of a gyrocenter distribution",
+   "outcome": "reuse",
+   "existing": [
+    "bessel_0",
+    "bessel_1",
+    "pressure",
+    "perturbed",
+    "gyrocenter"
+   ],
+   "name": "pressure_bessel_1",
+   "names": [
+    {
+     "name": "perturbed_gyrocenter_pressure_bessel_0",
+     "definition": "Pressure of perturbed gyrocenters is the dimensionless response formed by summing zeroth-order-Bessel-weighted parallel and perpendicular pressure moments of the distribution perturbation.",
+     "spelling": "perturbed_gyrocenter_pressure_bessel_0"
+    },
+    {
+     "name": "pressure_bessel_1",
+     "definition": "Bessel-1-weighted pressure moment is a normalized gyrocenter pressure moment whose velocity-space pressure integrand is weighted by the order-one Bessel function J1 of the gyroaveraging argument. It covers parallel or perpendicular pressure-moment channels without implying a scalar total over them.",
+     "spelling": "pressure_bessel_1"
+    }
+   ],
+   "cites": "normalised velocity-space moment of a perturbed distribution (vocabulary-for-current-gaps, reuse of normalized_distribution_moment)",
+   "why": "bessel_0 and bessel_1 are registered operators, and the gyrocenter qualifier and pressure base are registered. Both spellings parse and round-trip at v0.12.0rc5; the velocity-space-moment convention was already settled in the earlier record."
+  },
+  {
+   "id": "gyrocenter-density",
+   "concept": "number density of gyrocenters of a selected species",
+   "outcome": "reuse",
+   "existing": [
+    "gyrocenter",
+    "density"
+   ],
+   "name": "gyrocenter_density",
+   "names": [
+    {
+     "name": "gyrocenter_density",
+     "definition": "Number density of ion gyrocenters of a selected species, defined by the velocity-space integral of its gyrocenter distribution. The ions of the species are counted over all charge states, with neutral atoms excluded.",
+     "spelling": "gyrocenter_density"
+    }
+   ],
+   "why": "gyrocenter is a registered subject and density the base, so the spelling parses. Species must not be stacked onto the subject (ion_gyrocenter_density is refused: two subject tokens cannot stack), so the gyrocenter subject is the canonical expression."
+  },
+  {
+   "id": "parity-orientation-indicator",
+   "concept": "orientation indicator retaining only the sign of a magnetic-field component",
+   "outcome": "reuse",
+   "existing": [
+    "parity",
+    "toroidal"
+   ],
+   "name": "toroidal_parity",
+   "names": [
+    {
+     "name": "parity",
+     "definition": "Orientation indicator that retains only the sign of a selected equilibrium magnetic-field component in local gyrokinetic geometry.",
+     "spelling": "parity"
+    },
+    {
+     "name": "toroidal_parity",
+     "definition": "Orientation indicator equal to the sign of the toroidal magnetic-field component on a flux surface in local gyrokinetic geometry.",
+     "spelling": "toroidal_parity"
+    }
+   ],
+   "why": "parity is a registered dimensionless base meaning exactly a sign-retaining orientation indicator, and toroidal is a registered component. Both spellings parse at v0.12.0rc5."
+  },
+  {
+   "id": "line-of-sight-diameter",
+   "concept": "diameter of the focused image spot on a diagnostic line of sight",
+   "outcome": "reuse",
+   "existing": [
+    "diameter",
+    "of_line_of_sight"
+   ],
+   "name": "diameter_of_line_of_sight",
+   "names": [
+    {
+     "name": "diameter_of_line_of_sight",
+     "definition": "Diameter of the focused image spot at the focal plane of the CXRS line-of-sight optics",
+     "spelling": "diameter_of_line_of_sight"
+    }
+   ],
+   "why": "diameter is a registered base and line_of_sight a registered locus; the spelling parses and round-trips."
+  },
+  {
+   "id": "spectral-fwhm",
+   "concept": "full width at half maximum of a spectrometer channel response",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "spectral_half_width_of_spectrometer_channel",
+     "definition": "Full width at half maximum of the Lorentzian component of an X-ray crystal spectrometer channel's response to monochromatic emission.",
+     "spelling": null
+    }
+   ],
+   "detail": "half_width is a registered base and the spectral half-width parses, but the definition is a full width at half maximum. full_width is not a base, full_width_at_half_maximum fails, and half_width_at_half_maximum fails because half_maximum is not a position locus. An at-half-maximum measure needs a value-relative reference form; no single token supplies it.",
+   "tokens_checked": [
+    "half_width",
+    "width",
+    "full",
+    "spectral"
+   ]
+  },
+  {
+   "id": "radial-coordinate-at-midplane",
+   "concept": "major-radius coordinate of a flux surface at its inboard or outboard midplane",
+   "outcome": "reuse",
+   "existing": [
+    "radial",
+    "coordinate",
+    "at_inboard_midplane",
+    "at_outboard_midplane"
+   ],
+   "name": "radial_coordinate_at_inboard_midplane",
+   "names": [
+    {
+     "name": "radial_coordinate_at_inboard_midplane",
+     "definition": "Major-radius coordinate of a magnetic flux surface at its inboard midplane intersection, locating the high-field-side point relative to the toroidal symmetry axis.",
+     "spelling": "radial_coordinate_at_inboard_midplane"
+    },
+    {
+     "name": "radial_coordinate_at_outboard_midplane",
+     "definition": "Major-radius coordinate of a magnetic flux surface at the outboard midplane, locating the surface's low-field-side point relative to the toroidal symmetry axis.",
+     "spelling": "radial_coordinate_at_outboard_midplane"
+    }
+   ],
+   "why": "The at_ position form with the registered inboard_midplane and outboard_midplane loci already states the coordinate at that intersection. Both spellings parse and round-trip."
+  },
+  {
+   "id": "flux-limiter-coordinate",
+   "concept": "major-radius or vertical coordinate locating a momentum flux limiter",
+   "outcome": "reuse",
+   "existing": [
+    "radial_coordinate",
+    "vertical_coordinate",
+    "of_flux_limiter"
+   ],
+   "name": "radial_coordinate_of_flux_limiter",
+   "names": [
+    {
+     "name": "radial_momentum_flux_limiter_coefficient",
+     "definition": "Major-radius coordinate locating a momentum flux limiter relative to the toroidal symmetry axis in the right-handed cylindrical (R, \u03c6, Z) frame.",
+     "spelling": "radial_coordinate_of_flux_limiter"
+    },
+    {
+     "name": "vertical_momentum_flux_limiter_coefficient",
+     "definition": "Height parallel to the toroidal symmetry axis locating the total-momentum flux-limiter coefficient in edge-plasma transport.",
+     "spelling": "vertical_coordinate_of_flux_limiter"
+    }
+   ],
+   "why": "The definitions are coordinates of the flux limiter, not coefficients, and flux_limiter is a registered locus. The coordinate base with that locus parses and round-trips for both axes."
+  },
+  {
+   "id": "antenna-strap-side-lengths",
+   "concept": "length of the alpha-inclined and beta-inclined sides of an antenna-strap cross-section",
+   "outcome": "reuse",
+   "existing": [
+    "major",
+    "minor",
+    "length",
+    "of_antenna_strap"
+   ],
+   "name": "minor_length_of_antenna_strap",
+   "names": [
+    {
+     "name": "major_length_of_antenna_strap",
+     "definition": "Length of antenna strap along the alpha-inclined side of its oblique trapezoidal cross-section for ion-cyclotron heating.",
+     "spelling": "major_length_of_antenna_strap"
+    },
+    {
+     "name": "minor_length_of_antenna_strap",
+     "definition": "Length of the side inclined at angle beta in the oblique cross-section of an ICRH antenna strap.",
+     "spelling": "minor_length_of_antenna_strap"
+    }
+   ],
+   "why": "major and minor are registered geometry qualifiers, and the definitions themselves identify the alpha side as major and the beta side as minor. Both spellings parse and round-trip."
+  },
+  {
+   "id": "beta-inclined-side-lengths",
+   "concept": "length of the beta-inclined side of an oblique conductor cross-section",
+   "outcome": "reuse",
+   "existing": [
+    "second_inclination",
+    "length",
+    "of_<owner>"
+   ],
+   "name": "second_inclination_length_of_conductor_cross_section",
+   "names": [
+    {
+     "name": "minor_length_of_conductor_cross_section",
+     "definition": "Length of the parallelogram side inclined at angle beta with respect to the height axis, representing the minor oblique dimension of a conductor cross-section in the poloidal plane.",
+     "spelling": "second_inclination_length_of_conductor_cross_section"
+    },
+    {
+     "name": "minor_length_of_iron_core_segment",
+     "definition": "Minor length of an iron-core segment is the non-negative Euclidean length of the beta-side of the segment's oblique poloidal cross-section in the right-handed cylindrical (R, \u03c6, Z) frame. The beta-side is inclined with respect to the height axis Z and defines the segment's extent along that side.",
+     "spelling": "second_inclination_length_of_iron_core_segment"
+    },
+    {
+     "name": "minor_length_of_passive_loop_element",
+     "definition": "Length of the minor, beta-inclined side of a parallelogram-shaped cross-section in a passive conductor element.",
+     "spelling": "second_inclination_length_of_passive_loop_element"
+    }
+   ],
+   "why": "second_inclination is a registered qualifier naming the second (beta-inclined) side, and length with the owner locus is registered. Each spelling parses and round-trips at v0.12.0rc5."
+  },
+  {
+   "id": "beta-angle-angular-width",
+   "concept": "beta angular field-of-view extent of a camera channel",
+   "outcome": "reuse",
+   "existing": [
+    "second_inclination",
+    "angular_width",
+    "of_camera"
+   ],
+   "name": "second_inclination_angular_width_of_camera",
+   "names": [
+    {
+     "name": "angular_width_of_camera",
+     "definition": "Beta angular field-of-view extent of a visible camera channel, defined as the range between the minimum and maximum beta viewing angles in the local aperture frame.",
+     "spelling": "second_inclination_angular_width_of_camera"
+    }
+   ],
+   "why": "alpha is a registered qualifier and the second inclination is the registered spelling for the beta axis; the betaa-base cannot be reused as a qualifier because beta is itself a base. The corrected spelling parses and round-trips."
+  },
+  {
+   "id": "cone-opening-angles",
+   "concept": "major or minor half-opening angle of an elliptic shatter or pellet-dispersion cone",
+   "outcome": "reuse",
+   "existing": [
+    "major",
+    "minor",
+    "angle",
+    "of_shatter_cone",
+    "of_pellet_injector"
+   ],
+   "name": "major_angle_of_shatter_cone",
+   "names": [
+    {
+     "name": "major_angle_of_shatter_cone",
+     "definition": "Major half-opening angle of the elliptic shatter cone of a shattered-pellet injector.",
+     "spelling": "major_angle_of_shatter_cone"
+    },
+    {
+     "name": "minor_angle_of_pellet_injector",
+     "definition": "Minor angle specifying the half-opening of the elliptic fragment-dispersion cone at a shattered pellet injector.",
+     "spelling": "minor_angle_of_pellet_injector"
+    }
+   ],
+   "why": "major and minor are registered qualifiers and angle the base; the owner loci shatter_cone and pellet_injector are registered. Both spellings parse and round-trip."
+  },
+  {
+   "id": "hydrogenic-ion-density",
+   "concept": "number density of hydrogen-isotope ions over all ionic charge states, neutrals excluded",
+   "outcome": "reuse",
+   "existing": [
+    "hydrogenic",
+    "ion",
+    "density"
+   ],
+   "name": "hydrogenic_ion_density",
+   "names": [
+    {
+     "name": "hydrogenic_ion_density",
+     "definition": "Number density of hydrogen-isotope ions, combining the included isotopes and all ionic charge states by particle count rather than charge weighting, with neutral atoms excluded.",
+     "spelling": "hydrogenic_ion_density"
+    }
+   ],
+   "why": "hydrogenic is a registered subject, ion a registered charge class that already excludes neutrals, and density the base. The spelling parses and round-trips, and states exactly the neutral-excluded aggregate."
+  },
+  {
+   "id": "aperture-radius",
+   "concept": "radius of the circular entrance aperture of a diagnostic component",
+   "outcome": "reuse",
+   "existing": [
+    "radius",
+    "of_<component>"
+   ],
+   "name": "radius_of_bolometer",
+   "names": [
+    {
+     "name": "radius",
+     "definition": "Radius of the circular aperture of a polarizer in a visible spectrometer channel.",
+     "spelling": "radius_of_polarizer"
+    },
+    {
+     "name": "radius_of_bolometer",
+     "definition": "Distance from the center to the edge of a circular bolometer detector aperture, setting the geometric size of its sensitive area.",
+     "spelling": "radius_of_bolometer"
+    },
+    {
+     "name": "radius_of_bragg_crystal",
+     "definition": "At the Bragg crystal, this radius is the distance from the center to the circumferential boundary of its circular aperture. It specifies physical extent, not surface curvature.",
+     "spelling": "radius_of_bragg_crystal"
+    },
+    {
+     "name": "radius_of_optical_element",
+     "definition": "Distance from the center to the circumferential boundary of an optical element's circular aperture, specifying its geometric size rather than surface curvature.",
+     "spelling": "radius_of_optical_element"
+    },
+    {
+     "name": "radius_of_reflector",
+     "definition": "Distance from the center to the boundary of a reflector's circular aperture, defining its geometric extent in an X-ray crystal spectrometer.",
+     "spelling": "radius_of_reflector"
+    },
+    {
+     "name": "radius_of_ion_source",
+     "definition": "Distance from the center to the circular edge of a neutral-beam injector\u2019s ion-source surface, specifying the extent of its beam-extraction aperture.",
+     "spelling": "radius_of_ion_source"
+    }
+   ],
+   "cites": "radius of the entrance aperture of an IR camera fibre bundle (vocabulary-for-current-gaps, reuse of radius_of_fibre_bundle)",
+   "why": "The aperture-radius concept was settled in the earlier record as radius of the owner object, and every component locus here is registered. radius_of_polarizer and the rest parse and round-trip at v0.12.0rc5. The nested aperture_radius_of_ form is refused (device and object cannot both be set), so the owner-radius spelling is the canonical reuse."
+  },
+  {
+   "id": "camera-wavelength",
+   "concept": "vacuum wavelength associated with a visible camera detector channel",
+   "outcome": "reuse",
+   "existing": [
+    "vacuum",
+    "wavelength",
+    "of_visible_camera"
+   ],
+   "name": "vacuum_wavelength_of_visible_camera",
+   "names": [
+    {
+     "name": "vacuum_wavelength_of_visible_camera",
+     "definition": "Vacuum wavelength at a visible camera is the spatial period in vacuum of electromagnetic radiation that specifies a spectral position associated with detector-channel sensitivity.",
+     "spelling": "vacuum_wavelength_of_visible_camera"
+    }
+   ],
+   "why": "vacuum is a registered qualifier, wavelength a base, visible_camera a locus; the spelling parses and round-trips."
+  },
+  {
+   "id": "ratio-of-particle-counts",
+   "concept": "ratio of represented physical-particle count to simulated Monte Carlo marker count",
+   "outcome": "reuse",
+   "existing": [
+    "ratio_of",
+    "particle_count",
+    "particle_simulated_count"
+   ],
+   "name": "ratio_of_particle_count_to_particle_simulated_count",
+   "names": [
+    {
+     "name": "ratio_of_particle_count_to_particle_simulated_count",
+     "definition": "Ratio of real-particle count to simulated-particle count, giving the mean number of represented physical particles per Monte Carlo marker.",
+     "spelling": "ratio_of_particle_count_to_particle_simulated_count"
+    }
+   ],
+   "why": "simulated is a registered qualifier and the particle_count form is registered; the canonical segment order parses and round-trips. The rejected order ratio_of_particle_count_to_simulated_particle_count is non-canonical."
+  },
+  {
+   "id": "implicit-momentum-source-rate",
+   "concept": "implicit source rate multiplying the ion momentum quantity in a transport equation",
+   "outcome": "reuse",
+   "existing": [
+    "implicit",
+    "ion",
+    "momentum",
+    "source_rate"
+   ],
+   "name": "implicit_ion_momentum_source_rate",
+   "names": [
+    {
+     "name": "implicit_ion_momentum_source_rate",
+     "definition": "Rate coefficient multiplying the primary ion momentum quantity to represent its implicit source or sink contribution in transport equations.",
+     "spelling": "implicit_ion_momentum_source_rate"
+    }
+   ],
+   "why": "implicit is a registered qualifier and source_rate a registered base; the spelling parses and round-trips."
+  },
+  {
+   "id": "toroidal-total-plasma-momentum",
+   "concept": "flux-surface-averaged toroidal angular momentum of the whole plasma at the plasma boundary",
+   "outcome": "reuse",
+   "existing": [
+    "flux_surface_averaged",
+    "toroidal",
+    "total",
+    "plasma_momentum",
+    "at_plasma_boundary"
+   ],
+   "name": "flux_surface_averaged_toroidal_total_plasma_momentum_at_plasma_boundary",
+   "names": [
+    {
+     "name": "flux_surface_averaged_toroidal_total_plasma_momentum_at_plasma_boundary",
+     "definition": "Flux-surface-averaged angular momentum about the symmetry axis carried by toroidal plasma motion at the plasma boundary, summed algebraically over all ion species and electrons.",
+     "spelling": "flux_surface_averaged_toroidal_total_plasma_momentum_at_plasma_boundary"
+    }
+   ],
+   "why": "The full composition of registered operator, component, aggregation and position tokens parses and round-trips."
+  },
+  {
+   "id": "wave-polarized-electric-field",
+   "concept": "cross-sectional electric field of a wave in the right-hand circular polarization",
+   "outcome": "reuse",
+   "existing": [
+    "wave",
+    "cross_sectional",
+    "right_hand_circularly_polarized",
+    "electric_field"
+   ],
+   "name": "wave_cross_sectional_right_hand_circularly_polarized_electric_field",
+   "names": [
+    {
+     "name": "wave_cross_sectional_right_hand_circularly_polarized_electric_field",
+     "definition": "Amplitude of an electromagnetic wave\u2019s oscillating electric-field contribution, expressing its strength without the phase information carried by a complex phasor.",
+     "spelling": "wave_cross_sectional_right_hand_circularly_polarized_electric_field"
+    }
+   ],
+   "why": "Each qualifier and the electric_field base are registered in this order; the spelling parses and round-trips."
+  },
+  {
+   "id": "ion-state-transport-and-state-tokens",
+   "concept": "diamagnetic momentum diffusivity, energy-flux-limiter coefficient, and vibrational level of an ion charge state",
+   "outcome": "reuse",
+   "existing": [
+    "diamagnetic (channel qualifier)",
+    "diffusivity",
+    "flux_limiter_coefficient",
+    "vibrational_level",
+    "of_ion_state"
+   ],
+   "name": "vibrational_level_of_ion_state",
+   "names": [
+    {
+     "name": "ion_state_diamagnetic_momentum_diffusivity",
+     "definition": "Diamagnetic component of the momentum diffusion coefficient for a specified ion charge state.",
+     "spelling": "diamagnetic_momentum_diffusivity_of_ion_state"
+    },
+    {
+     "name": "ion_state_energy_flux_limiter_coefficient",
+     "definition": "Dimensionless energy flux-limiter coefficient for ions in a specified charge state.",
+     "spelling": "energy_flux_limiter_coefficient_of_ion_state"
+    },
+    {
+     "name": "ion_state_vibrational_level",
+     "definition": "Vibrational quantum-level label of an ion species state, identifying its internal excitation and allowing a bundled range of vibrational levels.",
+     "spelling": "vibrational_level_of_ion_state"
+    }
+   ],
+   "why": "diamagnetic is a registered channel qualifier, and diffusivity, flux_limiter_coefficient and vibrational_level are registered bases with ion_state a registered locus. All three corrected spellings parse and round-trip."
+  },
+  {
+   "id": "linear-transverse-widths",
+   "concept": "linear transverse width along a named local tangent of an injector aperture, and the transverse width of a wave beam",
+   "outcome": "reuse",
+   "existing": [
+    "first_local_tangential",
+    "width",
+    "of_neutral_beam_injector",
+    "of_wave_beam"
+   ],
+   "name": "first_local_tangential_width_of_neutral_beam_injector",
+   "names": [
+    {
+     "name": "first_local_tangential_width_of_neutral_beam_injector",
+     "definition": "Full transverse extent of the rectangular neutral-beam injector ion-source aperture along the first local tangential axis, defining one aperture dimension for beam extraction.",
+     "spelling": "first_local_tangential_width_of_neutral_beam_injector"
+    },
+    {
+     "name": "width_of_wave_beam",
+     "definition": "Width of a wave beam is a linear measure of its transverse extent.",
+     "spelling": "width_of_wave_beam"
+    }
+   ],
+   "why": "width is a registered base; first_local_tangential is a registered component and neutral_beam_injector and wave_beam are registered loci. Both spellings parse and round-trip at v0.12.0rc5."
+  },
+  {
+   "id": "surface-thermodynamic-temperature",
+   "concept": "thermodynamic temperature of the exposed surface of a plasma-facing component",
+   "outcome": "reuse",
+   "existing": [
+    "surface",
+    "temperature"
+   ],
+   "name": "surface_temperature",
+   "names": [
+    {
+     "name": "surface_temperature",
+     "definition": "Surface temperature is the thermodynamic temperature of the exposed material boundary of a plasma-facing component at a specified surface point. It refers to the surface material state, not to an area aggregate or regional extremum.",
+     "spelling": "surface_temperature"
+    }
+   ],
+   "why": "surface is a registered qualifier and temperature the base; the spelling parses, round-trips, and its stored definition is already the thermodynamic surface temperature."
+  },
+  {
+   "id": "outline-placeholder",
+   "concept": "an unspecified outline coordinate of a component boundary",
+   "outcome": "reject",
+   "reason": "not a physical quantity",
+   "spellings": [
+    "outline",
+    "outline_coordinate"
+   ],
+   "detail": "The definition names no axis, no owner and no measured quantity; it is a placeholder for a contour point. outline alone parses as a bare geometry base and outline_coordinate does not parse. A contour point is already named by the registered position_of_contour_node, so no new vocabulary is owed.",
+   "names": [
+    {
+     "name": "outline",
+     "definition": "An outline coordinate locates a contour point defining a component's geometric boundary or cross-sectional shape.",
+     "spelling": null
+    }
+   ]
+  },
+  {
+   "id": "probability-container",
+   "concept": "probability distribution function values of a two-dimensional profile quantity",
+   "outcome": "reject",
+   "reason": "not a physical quantity",
+   "spellings": [
+    "probability"
+   ],
+   "cites": "bin edges of a probability distribution (vocabulary-for-current-gaps, reject)",
+   "detail": "A distribution's values across an ensemble are a container, not one scalar physical quantity, and probability is already a registered base. The earlier record rejected the related bin-edge row for the same reason.",
+   "names": [
+    {
+     "name": "probability",
+     "definition": "Probability distribution function (PDF) values for a 2D profile quantity across statistical ensemble",
+     "spelling": null
+    }
+   ]
+  },
+  {
+   "id": "concentration-weighted-square-charge",
+   "concept": "concentration-weighted mean of the squared ionic charge numbers within one charge-state bundle",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "square_of_ion_state_charge_number",
+     "definition": "Concentration-weighted mean of squared ionic charge numbers within one ion charge-state bundle, distinct from the square of its mean charge number.",
+     "spelling": null
+    }
+   ],
+   "detail": "square_of_ion_state_charge_number parses, but it states the square of a charge number, not a concentration-weighted mean of squares, which is a different statistic. concentration_weighted_mean_of_square does not parse. The missing piece is a weighted-mean-of-a-power operator form, not one token.",
+   "tokens_checked": [
+    "square_of",
+    "charge_number",
+    "concentration_weighted",
+    "mean"
+   ]
+  },
+  {
+   "id": "reference-point-coordinates",
+   "concept": "coordinate of a named reference or terminal point of a line of sight or shunt",
+   "outcome": "needs a grammar slot",
+   "names": [
+    {
+     "name": "toroidal_coordinate_of_line_of_sight",
+     "definition": "Toroidal coordinate of the first reference point on a diagnostic line of sight, locating its azimuth about the symmetry axis in the right-handed cylindrical (R, \u03c6, Z) frame.",
+     "spelling": null
+    },
+    {
+     "name": "vertical_coordinate_of_shunt",
+     "definition": "Vertical coordinate of the shunt's second terminal point, giving its signed height relative to the origin in the right-handed cylindrical (R, \u03c6, Z) frame.",
+     "spelling": null
+    }
+   ],
+   "cites": "radial coordinate of interpolation knots of a detector geometry matrix (vocabulary-for-current-gaps, needs a grammar slot)",
+   "detail": "The definitions specify the first reference point of a line of sight and the second terminal point of a shunt. The locus vocabulary carries line_of_sight and shunt as wholes, and nesting a point locus under them does not parse (vertical_coordinate_of_second_terminal_point_of_shunt fails). A point locus nested in an owner needs a grammar form, which the earlier record also identified for interpolation-knot coordinates.",
+   "tokens_checked": [
+    "toroidal_coordinate",
+    "vertical_coordinate",
+    "line_of_sight",
+    "shunt",
+    "thick_line_endpoint"
+   ]
+  },
+  {
+   "id": "line-averaged-neon-density-source-binding",
+   "concept": "line-averaged neon density whose name is pending with no producing source",
+   "outcome": "not a vocabulary gap",
+   "reason": "the name is pending and has no producing source; a source binding must precede any rename, so no missing word blocks it",
+   "handed_to": "imas-codex",
+   "detail": "No stored definition exists for this row and the settlement records it as a pending name with no producing source. The blocker is a source binding, not a vocabulary token; it is handed back to imas-codex.",
+   "names": [
+    {
+     "name": "line_averaged_neon_density",
+     "definition": null,
+     "spelling": null
+    }
+   ]
+  },
+  {
+   "id": "planted-control-electron-temperature",
+   "concept": "electron temperature, a concept the grammar already expresses",
+   "outcome": "reuse",
+   "existing": [
+    "electron",
+    "temperature"
+   ],
+   "name": "electron_temperature",
+   "names": [
+    {
+     "name": "electron_temperature",
+     "definition": "Plasma electron temperature, a concept the grammar already expresses.",
+     "spelling": "electron_temperature"
+    }
+   ],
+   "why": "The planted control: electron is a registered subject and temperature the base, so the spelling parses and round-trips.",
+   "negative_control": true
+  }
+ ]
+}
