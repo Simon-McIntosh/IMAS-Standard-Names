@@ -1,0 +1,103 @@
+<section
+  id="vocabulary-for-the-flagged-remainder-s2"
+  class="evidence-fragment"
+  data-node="vocabulary-for-the-flagged-remainder-s2"
+>
+  <h2>Every gap checked against the existing vocabulary</h2>
+
+  <p>
+    The decision record at
+    <code>docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json</code>
+    takes the 109 <code>gaps_filed</code> rows of imas-codex's settlement record
+    as its input and maps each row to exactly one decision. The input is pinned
+    by the sha256 of the settlement file at imas-codex commit
+    <code>2cb7a0702</code>:
+    <code>cf86b530960cbd32149c73cb83bdabd28d18f00871f298b5ca8e3546514810d2</code>.
+    Each decision names the standard names that need it, with each name's stored
+    description read from the imas-codex graph.
+  </p>
+
+  <h3 id="vocabulary-for-the-flagged-remainder-s2-outcomes">Outcomes</h3>
+
+  <table id="vocabulary-for-the-flagged-remainder-s2-counts">
+    <thead>
+      <tr><th>Outcome</th><th>Decisions</th><th>Meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>reuse</code></td><td>24</td><td>A registered token or composition at v0.12.0rc5 already expresses the concept; the corrected spelling parses.</td></tr>
+      <tr><td><code>add</code></td><td>9</td><td>One vocabulary token is missing, with its segment, definition and canonical example.</td></tr>
+      <tr><td><code>needs a grammar slot</code></td><td>11</td><td>No single token can express the concept; listed for a separate grammar plan.</td></tr>
+      <tr><td><code>reject</code></td><td>2</td><td>The concept is not a physical quantity; the rejected spellings are recorded.</td></tr>
+      <tr><td><code>not a vocabulary gap</code></td><td>1</td><td>The blocker is a missing source binding, handed back to imas-codex.</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    The 47 rows in the record are 46 gap decisions plus one planted control;
+    together the 46 gap decisions name all 109 input rows, each exactly once.
+  </p>
+
+  <h3 id="vocabulary-for-the-flagged-remainder-s2-examples">Representative decisions</h3>
+
+  <ul id="vocabulary-for-the-flagged-remainder-s2-examples-list">
+    <li>
+      <strong>reuse.</strong> <code>radius_of_poloidal_field_coil</code>
+      ("non-negative curvature radius of one arc-of-circle segment approximating
+      the coil cross-section") reuses the registered local-circle construction
+      radius as <code>local_circle_radius_of_poloidal_field_coil</code>. The
+      same decision maps <code>curvature_of_grating</code> to
+      <code>local_circle_radius_of_grating</code>.
+    </li>
+    <li>
+      <strong>add.</strong> The six poloidal-field-coil element rows
+      (<code>width_of_poloidal_field_coil</code>,
+      <code>area_of_poloidal_field_coil</code>, …) need a
+      <code>poloidal_field_coil_element</code> locus: the registered
+      <code>poloidal_field_coil</code> names the whole device and the generic
+      <code>coil_conductor_element</code> drops the coil identity. Canonical
+      example: <code>width_of_poloidal_field_coil_element</code>.
+    </li>
+    <li>
+      <strong>needs a grammar slot.</strong>
+      <code>co_passing_fast_ion_power_density_due_to_collisions</code> and its
+      thirteen sibling rows name a donor orbit class that the grammar cannot
+      place: <code>co_passing</code> is registered but attaches to the receiver,
+      and <code>_due_to_collisions</code> states only the mechanism. A donor
+      participant relation is a grammar form, not a token.
+    </li>
+    <li>
+      <strong>reject.</strong> <code>probability</code> is a distribution
+      container rather than one scalar quantity, and <code>outline</code> names
+      no axis, owner or measured quantity. The earlier record rejected the
+      related probability-bin-edge row for the same reason.
+    </li>
+    <li>
+      <strong>not a vocabulary gap.</strong>
+      <code>line_averaged_neon_density</code> is a pending name with no
+      producing source and no stored definition; a source binding must precede
+      any rename, so it is handed back to imas-codex.
+    </li>
+  </ul>
+
+  <h3 id="vocabulary-for-the-flagged-remainder-s2-control">Control</h3>
+
+  <p>
+    A planted row for <code>electron_temperature</code> ends <code>reuse</code>.
+    Mutating that row's outcome away from <code>reuse</code> makes the gate fail
+    on three checks, including the planted-control check, which shows the
+    control fires rather than passing vacuously. The mutation log's summary
+    reads <code>3 failed, 27 passed, 10 skipped in 0.83s</code> with
+    <code>EXIT=1</code>.
+  </p>
+
+  <h3 id="vocabulary-for-the-flagged-remainder-s2-gate">Gate</h3>
+
+  <p>
+    The shared decision-record gate reads both vocabulary records through one
+    set of checks and admits the five outcomes. Focused run at revision
+    <code>fe2888863525b9bc2ad920e51fb53a3dc457aa37</code>, the log's own
+    summary reads <code>373 passed, 10 skipped in 4.91s</code>
+    (<code>test_vocabulary_decision_record.py</code>,
+    `test_dd_gap_vocabulary.py`, `test_released_token_manifest.py`).
+  </p>
+</section>
