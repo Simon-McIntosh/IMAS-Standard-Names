@@ -1,0 +1,42 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-15T23:18:53.655Z",
+  "dispatched_at": "2026-12-15T23:15:51Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/tests/grammar/test_vocabulary_decision_record.py:18 (also /home/ITER/mcintos/Code/imas-standard-names/tests/grammar/test_dd_gap_vocabulary.py:1150, /home/ITER/mcintos/Code/imas-standard-names/tests/grammar/test_dd_gap_vocabulary.py:1161, /home/ITER/mcintos/Code/imas-standard-names/tests/grammar/test_dd_gap_vocabulary.py:1228, /home/ITER/mcintos/Code/imas-standard-names/tests/grammar/test_released_token_manifest.py:1)",
+      "id": "duplicate_owner-1",
+      "reason": "the plan should say its tokens join the one released-token manifest and its decisions join the one record-driven table (the brief names the files), or state why a second gate over the same territory is wanted, because the plan as written reads as commissioning them afresh.",
+      "text": "every test \u00a72\u2013\u00a74 ask for already exists, hardwired to the previous record: `test_vocabulary_decision_record.py` pins `RECORD_PATH` and one `OUTCOMES` set and validates schema, counts, reuse-name parses, reject reasons and a planted control (the whole of \u00a72's outcome check); `test_dd_gap_vocabulary.py:1150` pins `_RECORD_PATH` to the current-gaps record and derives add cases, reuse spellings and reject spellings from it (`:1228`, `:1233`, `:1392`) with a pinned reject count (`:1161`, `:1381`) \u2014 that is \u00a73's second and third done-when bullets already implemented; and `test_released_token_manifest.py` is a literal manifest of added tokens, each with its segment and an example name, asserted against the installed package so that running it against an earlier release candidate fails on every added token \u2014 \u00a74's second bullet and its negative control verbatim. A node given the plan text alone will fork all three, and two released-token manifests will then disagree about what a release carries",
+      "type": "duplicate_owner",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "fd139bb3ead1b204b4e8e06989be7102f6de43c0",
+  "plan_fingerprint": "847e9cbb35d2958b06a8bed50f365f0e0c542f7edc9495509a30453e208b1105",
+  "plan_slug": "vocabulary-for-the-flagged-remainder",
+  "plan_version": 3,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261215T231538814430-plan-review-of-vocabulary-for-the-flagged-remainder",
+  "reviewed_blob_sha": "a1c9d6febe72c3e4ae9eb322c7cf1cb3e471990c",
+  "rubric": "design",
+  "rubric_items": {
+    "deep_module": "pass \u2014 the endpoint is a committed record plus grammar data, and the existing record-driven tables already read the record instead of encoding its content per plan; the plan proposes no wrapper stack.",
+    "duplicate_owner": "a finding \u2014 \u00a72's outcome check, \u00a73's add/reuse/reject tests and \u00a74's named-token test all have existing owners, and the plan's wording invites a second copy of each rather than an addition to the one that exists.",
+    "interface_budget": "pass \u2014 public_definitions 0, cli_options 0, mcp_views 0, refusal_families 0; the plan adds vocabulary data, evidence records and a release tag, none of which adds to those four families, so there is no surface to retire or merge and nothing is added unaccounted for.",
+    "reuse_search": "pass \u2014 a search of this repository for each mechanism the endpoint needs found an owner for every one (the decision-record validator, the record-driven vocabulary tables, the released-token manifest and the release CLI), and the vocabulary additions themselves reuse the existing YAML vocabularies plus the codegen drift gate with no parallel mechanism.",
+    "thin_wrapper": "pass \u2014 no thin layer over existing machinery is proposed; the layer question is carried by the duplicate_owner finding rather than filed twice."
+  },
+  "section_digests": {
+    "_document": "03f0d0e4223e7ec6bfab03cad84c7c0314c73ac19bc034d314a963d523f954df",
+    "s1": "4c678a62fe0c40761d18eed806406b48d8c5ae52bfb8cd3290cc19e03434e3a0",
+    "s2": "e6a55730ed706b9f0cf2e1fddc13a00cbef965579aa685aff7561b94dcf34833",
+    "s3": "0b5239f586b24b48de6e2f84d15ab60c7abcecd8bb321782f5bab23972a5acf8",
+    "s4": "7ce04c68f43c4aca9a7d8bd709223c04f30e962403fa0c2e38f10e09cf0ca0ec"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-15T23:19:16.976432+00:00",
+  "total": null
+}
