@@ -17,7 +17,30 @@
   "plan_slug": "vocabulary-for-the-flagged-remainder",
   "plan_version": 3,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "8e9b786c-8f70-45d3-84a7-c3ef3b0fb3f3",
+      "commit": "fd139bb3ead1b204b4e8e06989be7102f6de43c0",
+      "commit_basis": "edit",
+      "finding": "duplicate_owner-1",
+      "note": "the plan now states that its sections extend the three existing gates and do not fork them: the decision-record test reads this plan's record through the same checks, the gap-vocabulary test derives its add, reuse and reject cases from both records, and the released-token manifest gains this plan's tokens as further rows of the one manifest",
+      "reason": "",
+      "when": "2026-12-15T23:20:37.943799+00:00"
+    }
+  ],
+  "responses": {
+    "duplicate_owner-1": {
+      "action": "acted",
+      "by": "8e9b786c-8f70-45d3-84a7-c3ef3b0fb3f3",
+      "commit": "fd139bb3ead1b204b4e8e06989be7102f6de43c0",
+      "commit_basis": "edit",
+      "note": "the plan now states that its sections extend the three existing gates and do not fork them: the decision-record test reads this plan's record through the same checks, the gap-vocabulary test derives its add, reuse and reject cases from both records, and the released-token manifest gains this plan's tokens as further rows of the one manifest",
+      "reason": "",
+      "when": "2026-12-15T23:20:37.943799+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/vocabulary-for-the-flagged-remainder/r-20261215T231538814430-plan-review-of-vocabulary-for-the-flagged-remainder.json",
   "review_run_id": "r-20261215T231538814430-plan-review-of-vocabulary-for-the-flagged-remainder",
   "reviewed_blob_sha": "a1c9d6febe72c3e4ae9eb322c7cf1cb3e471990c",
   "rubric": "design",
