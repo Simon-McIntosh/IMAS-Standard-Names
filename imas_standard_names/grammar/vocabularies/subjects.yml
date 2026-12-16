@@ -214,3 +214,8 @@ atom:
 photon:
   charge_classes: []
   definition: A photon of the measured radiation field.
+photoelectron:
+  charge_classes: []
+  definition: >-
+    A photoelectron emitted at a detector photocathode, counted as the
+    particle whose arrival rate a detection signal reports.
