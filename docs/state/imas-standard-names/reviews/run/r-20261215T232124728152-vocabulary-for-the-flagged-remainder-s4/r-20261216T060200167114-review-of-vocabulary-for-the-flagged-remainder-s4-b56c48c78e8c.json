@@ -4,6 +4,13 @@
   "completed_at": "2026-12-16T06:09:27.914Z",
   "control_check": "run against v0.12.0rc5: reddened \u2014 9 failed, 47 passed, EXIT=1; the failing ids are exactly the nine added tokens (poloidal_field_coil_element:locus, toroidal_field_coil_element:locus, correction_coil_element:locus, cryostat_element:locus, photoelectron:subject, apparent:qualifier, thermodynamic:qualifier, mechanical:qualifier, open:qualifier), reproducing the reviewed run's named-token-negative-control.log",
   "dispatched_at": "2026-12-16T06:02:12Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "exempted",
+      "reason": "Non-blocking: an evidence-directory notes checker that duplicates a sibling, two Markdown files without a final newline, and a null suite pair on a node whose gate is one named test file; none changes the released package or the verified result, carried as cleanup",
+      "recorded_at": "2026-12-16T06:12:11.561626+00:00"
+    }
+  },
   "findings": [
     {
       "file": "docs/evidence/fragments/vocabulary-for-the-flagged-remainder/release-notes-check.py",
