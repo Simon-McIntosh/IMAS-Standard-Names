@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="vocabulary-for-the-flagged-remainder">
+<meta name="node-id" content="vocabulary-for-the-flagged-remainder-s4">
+<title>The release candidate carries all nine added tokens</title>
+</head>
+<body>
+<main>
+<h2 id="vocabulary-for-the-flagged-remainder-s4-summary">The published candidate carries every token this plan adds</h2>
+<p id="vocabulary-for-the-flagged-remainder-s4-outcome">The lead approved the candidate and the coordinator cut <code>v0.12.0rc6</code> from <code>main</code> at <code>6e8834f</code>. The named-token manifest names all <strong>55</strong> tokens the two vocabulary releases add, nine of them from this plan. Run against this tree it reports <strong>56 passed</strong>; run against the <strong>published <code>v0.12.0rc6</code> wheel</strong> it reports <strong>56 passed</strong>, which is the measure this node owes: every token is present in the package a consumer installs, not only in the source tree. The same file against the published <code>v0.12.0rc5</code> wheel reports <strong>9 failed, 47 passed</strong>, and the nine failing ids are exactly the nine tokens this plan adds. The release notes are applied to the published release and their checker reads <code>release_notes_check: PASS</code> on the body GitHub serves.</p>
+
+<h2 id="vocabulary-for-the-flagged-remainder-s4-manifest">The nine tokens this plan adds</h2>
+<p id="vocabulary-for-the-flagged-remainder-s4-manifest-note">The manifest is <code>tests/grammar/test_released_token_manifest.py</code>, the single list of released tokens, asserted against the installed package. The nine rows below are appended to it; its pinned length moves from 46 to 55. Each example parses strictly and round-trips.</p>
+<table id="vocabulary-for-the-flagged-remainder-s4-manifest-table">
+<caption>The tokens this plan's decision record gives an add outcome, with the segment each registers under and the example name the manifest pins.</caption>
+<thead><tr><th>segment</th><th>token</th><th>example name</th></tr></thead>
+<tbody>
+<tr><td>locus</td><td><code>poloidal_field_coil_element</code></td><td><code>width_of_poloidal_field_coil_element</code></td></tr>
+<tr><td>locus</td><td><code>toroidal_field_coil_element</code></td><td><code>resistance_of_toroidal_field_coil_element</code></td></tr>
+<tr><td>locus</td><td><code>correction_coil_element</code></td><td><code>binormal_coordinate_of_correction_coil_element</code></td></tr>
+<tr><td>locus</td><td><code>cryostat_element</code></td><td><code>resistance_of_cryostat_element</code></td></tr>
+<tr><td>subject</td><td><code>photoelectron</code></td><td><code>photoelectron_rate</code></td></tr>
+<tr><td>qualifier</td><td><code>apparent</code></td><td><code>apparent_surface_temperature</code></td></tr>
+<tr><td>qualifier</td><td><code>thermodynamic</code></td><td><code>thermodynamic_temperature_at_wall</code></td></tr>
+<tr><td>qualifier</td><td><code>mechanical</code></td><td><code>mechanical_power_of_plant_component_port</code></td></tr>
+<tr><td>qualifier</td><td><code>open</code></td><td><code>open_field_line_fraction</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="vocabulary-for-the-flagged-remainder-s4-control">The control fails on every added token, and passes on what rc5 already carries</h2>
+<p id="vocabulary-for-the-flagged-remainder-s4-control-detail">The same manifest, copied with the vocabulary test module it reads its role map from into a repository-shaped directory, was run against a scratch environment in which <code>imas_standard_names</code> resolves to the <code>v0.12.0rc5</code> wheel (tag <code>c7a166c</code>); <code>module.__file__</code> and <code>version: 0.12.0rc5</code> are on the log's header lines. It reports &#8220;9 failed, 47 passed in 0.86s&#8221; and exits 1. The nine failing ids are the nine rows above, one per added token: <code>poloidal_field_coil_element:locus</code>, <code>toroidal_field_coil_element:locus</code>, <code>correction_coil_element:locus</code>, <code>cryostat_element:locus</code>, <code>photoelectron:subject</code>, <code>apparent:qualifier</code>, <code>thermodynamic:qualifier</code>, <code>mechanical:qualifier</code>, <code>open:qualifier</code>. The 47 passes are the previous release's 46 tokens (each of which rc5 already carries) and the manifest-integrity case, so the run shows the check sees a token that is present as well as one that is absent.</p>
+
+<h2 id="vocabulary-for-the-flagged-remainder-s4-published">The published candidate</h2>
+<p id="vocabulary-for-the-flagged-remainder-s4-published-detail">The wheel <code>imas_standard_names-0.12.0rc6-py3-none-any.whl</code> (sha256 <code>280adf1e6df4</code>) was downloaded from the fork release and installed into a scratch environment. The manifest run there imports <code>imas_standard_names</code> from that environment's <code>site-packages</code> (<code>module.__file__</code> and <code>version: 0.12.0rc6</code> on the log's header lines) and reports &#8220;56 passed in 0.84s&#8221;, <code>EXIT=0</code>. That is the assertion this node owes: the published package, not the source tree, carries every token the plan adds.</p>
+
+<h2 id="vocabulary-for-the-flagged-remainder-s4-notes">Release notes on the published release</h2>
+<p id="vocabulary-for-the-flagged-remainder-s4-notes-detail"><code>release-notes-body.md</code> lists each added token with its definition, an example name and the number of standard names that needed it, grouped by segment, with the per-segment and total counts: nine tokens across three segments, needed by twenty standard names. <code>release-notes-check.py</code> reads a release body and asserts the token, definition and name count for all nine, plus the summary line. The body GitHub serves for <code>v0.12.0rc6</code> carries all of them and the checker prints <code>release_notes_check: PASS</code>, exit 0. The check is not vacuous: the body published for <code>v0.12.0rc5</code> fails on nine tokens and the summary line, and a copy with one name count changed from six to seven fails on <code>token_poloidal_field_coil_element: ABSENT name_count</code>.</p>
+
+<h2 id="vocabulary-for-the-flagged-remainder-s4-tag">Who cut the tag</h2>
+<p id="vocabulary-for-the-flagged-remainder-s4-tag-detail">This node did not tag, push or publish. The release command refuses in a worker tree before any pre-flight (<code>Error: Not on main branch (current: )</code>, exit 1) and the shared git directory's tag refs are read-only, so the candidate was cut by the coordinator from <code>main</code> at <code>6e8834f</code> once the lead approved it. The command and the verification recipe this node prepared are in <code>handover-to-imas-codex.md</code>.</p>
+
+<h2 id="vocabulary-for-the-flagged-remainder-s4-gates">Gates</h2>
+<ul id="vocabulary-for-the-flagged-remainder-s4-gate-list">
+<li id="vocabulary-for-the-flagged-remainder-s4-gate-head">Worktree head <code>f2e8acf</code>, <code>pytest tests/grammar/test_released_token_manifest.py</code>: &#8220;56 passed in 0.54s&#8221;, <code>EXIT=0</code>.</li>
+<li id="vocabulary-for-the-flagged-remainder-s4-gate-wheel">Published <code>v0.12.0rc6</code> wheel (tag <code>6e8834f</code>), same file in a repository-shaped scratch tree: &#8220;56 passed in 0.84s&#8221;, <code>EXIT=0</code>.</li>
+<li id="vocabulary-for-the-flagged-remainder-s4-gate-control">Control against the rc5 wheel (tag <code>c7a166c</code>): &#8220;9 failed, 47 passed in 0.86s&#8221;, <code>EXIT=1</code>.</li>
+<li id="vocabulary-for-the-flagged-remainder-s4-gate-notes"><code>release-notes-check.py</code> against the published body for <code>v0.12.0rc6</code>: <code>release_notes_check: PASS</code>, exit 0.</li>
+</ul>
+</main>
+</body>
+</html>
