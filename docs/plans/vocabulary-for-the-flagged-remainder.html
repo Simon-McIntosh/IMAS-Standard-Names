@@ -21,11 +21,11 @@
   <meta name="plan-blocks" content="imas-codex:names-follow-the-rules">
   <meta name="plan-after" content="vocabulary-for-current-gaps">
   <meta name="plan-section-depends-on" content="{&quot;s3&quot;: [&quot;vocabulary-for-the-flagged-remainder#s2&quot;], &quot;s4&quot;: [&quot;vocabulary-for-the-flagged-remainder#s3&quot;]}">
-  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;done&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+  <meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;done&quot;,&quot;s4&quot;:&quot;done&quot;}">
   <title>The Vocabulary The Flagged Remainder Needs | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="12">
+<meta name="plan-version" content="13">
 <meta name="plan-modified" content="2026-12-16">
 </head>
 <body>
@@ -74,7 +74,7 @@
     <p><strong>Negative control:</strong> removing any one added token fails its round-trip test.</p>
 
     <h2 id="s4">§4 — The grammar is released and handed to imas-codex</h2>
-    <section data-reckon="section" data-id="s4" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="orchestrator" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+    <section data-reckon="section" data-id="s4" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="orchestrator" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="moderate" data-status="done" data-links=""></section>
     <p><strong>Done when:</strong></p>
     <ul>
       <li>A release candidate after <code>v0.12.0rc5</code> is tagged on the primary branch through the repository's release command, and its published package carries every §3 token.</li>
@@ -105,7 +105,10 @@
     <div class="r-comment-body"><p>Reviewed r-20261215T232124728152-vocabulary-for-the-flagged-remainder-s4 at head b56c48c against base ed7ed65: parsed record scoring goal_fidelity 18, evidence 19, scope_discipline 16, durability 17, fit 16, reuse 4, with zero added failures and three non-blocking findings (duplicated release-notes checker, missing trailing newlines, no suite pair in the reviewed manifest). The published v0.12.0rc6 wheel was re-downloaded (sha256 280adf1e…), its gate re-run (56 passed), and the declared rc5 control reproduced (9 failed on exactly the nine added tokens).</p></div>
 </div>
 <div class="r-comment" data-section="s4" data-id="c-run-r-20261215T232124728152-vocabulary-for-the-flagged-remainder-s4" data-who="reckon-build" data-when="2026-12-16T06:01:23Z">
-    <div class="r-comment-body"><p>Released and verified v0.12.0rc6 (tagged at 6e8834f) — the single released-token manifest, extended from 46 to 55 rows with the nine tokens this plan adds, reports 56 passed against the published imas_standard_names-0.12.0rc6 wheel and against this tree, the same file against the v0.12.0rc5 wheel reports 9 failed, 47 passed with exactly the nine added token ids failing, and the release notes list each added token&#x27;s definition and name count with release_notes_check: PASS on the body the published release carries.</p></div>
+    <div class="r-comment-body"><p>Released and verified v0.12.0rc6 (tagged at 6e8834f) — the single released-token manifest, extended from 46 to 55 rows with the nine tokens this plan adds, reports 56 passed against the published imas_standard_names-0.12.0rc6 wheel and against this tree, the same file against the v0.12.0rc5 wheel reports 9 failed, 47 passed with exactly the nine added token ids failing, and the release notes list each added token's definition and name count with release_notes_check: PASS on the body the published release carries.</p></div>
+</div>
+<div class="r-comment" data-section="s4" data-id="c-close-s4" data-who="reckon-build" data-when="2026-12-16T06:11:56.136308+00:00">
+    <div class="r-comment-body"><p>Landed r-20261215T232124728152-vocabulary-for-the-flagged-remainder-s4 on the measured suite pair; <a href="/imas-standard-names/evidence/archive/vocabulary-for-the-flagged-remainder-landed.html#vocabulary-for-the-flagged-remainder-s4">evidence</a></p></div>
 </div>
 </section>
 </main>
