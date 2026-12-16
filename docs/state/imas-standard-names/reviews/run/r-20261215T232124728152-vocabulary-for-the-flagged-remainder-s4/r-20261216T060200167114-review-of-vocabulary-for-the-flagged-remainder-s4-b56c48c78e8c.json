@@ -1,0 +1,46 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "completed_at": "2026-12-16T06:09:27.914Z",
+  "control_check": "run against v0.12.0rc5: reddened \u2014 9 failed, 47 passed, EXIT=1; the failing ids are exactly the nine added tokens (poloidal_field_coil_element:locus, toroidal_field_coil_element:locus, correction_coil_element:locus, cryostat_element:locus, photoelectron:subject, apparent:qualifier, thermodynamic:qualifier, mechanical:qualifier, open:qualifier), reproducing the reviewed run's named-token-negative-control.log",
+  "dispatched_at": "2026-12-16T06:02:12Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/vocabulary-for-the-flagged-remainder/release-notes-check.py",
+      "line": "1",
+      "severity": "non-blocking",
+      "text": "re-implements the record-to-release-body token/definition/count check already owned by docs/evidence/fragments/vocabulary-for-current-gaps/release-notes-check.py and bypasses docs/evidence/fragments/release_notes.py:read_release, whose docstring says it owns reading a release body so per-topic checkers declare only what they require; a fix to the check now has to land in a third place."
+    },
+    {
+      "file": "docs/evidence/fragments/vocabulary-for-the-flagged-remainder/release-notes-body.md",
+      "line": "25",
+      "severity": "non-blocking",
+      "text": "the file ends with no trailing newline, as does handover-to-imas-codex.md, so the commit shows a no-newline diff artefact on two Markdown documents."
+    },
+    {
+      "file": "/home/ITER/mcintos/.config/reckon/crew/runs/r-20261215T232124728152-vocabulary-for-the-flagged-remainder-s4/manifest.md",
+      "line": "1",
+      "severity": "non-blocking",
+      "text": "the reviewed run records baseline_suite and after_suite as null, so added_failure_count cannot be read from its own suite pair; it is derived here from the base (47 passed) and head (56 passed) arms of the named gate, a single-test delta rather than a suite delta."
+    }
+  ],
+  "gate_rerun": "PYTHONPATH=<worktree> /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider tests/grammar/test_released_token_manifest.py -q at b56c48c78e8c: passed \u2014 56 passed in 0.58s, EXIT=0",
+  "project": "imas-standard-names",
+  "rederived_number": "56 passed: re-read by re-running the named-token gate at b56c48c (56 passed in 0.58s), against the published v0.12.0rc6 wheel downloaded from the release (sha256 280adf1e6df419ec3e0eb0118e6dad766289a4430b55ed8f4235adb62901094e, version 0.12.0rc6, 56 passed in 0.87s), and by counting ADDED_TOKENS in tests/grammar/test_released_token_manifest.py (55 rows: 46 prior + 9 added).",
+  "review_run_id": "r-20261216T060200167114-review-of-vocabulary-for-the-flagged-remainder-s4-b56c48c78e8c",
+  "reviewed_base_sha": "ed7ed659c43683350faea26e7d722494355ea6ee",
+  "reviewed_head_sha": "b56c48c78e8c6e69b2aa28e233f0428474b614be",
+  "reviewed_run_id": "r-20261215T232124728152-vocabulary-for-the-flagged-remainder-s4",
+  "scores": {
+    "durability": 17,
+    "evidence": 19,
+    "fit": 16,
+    "goal_fidelity": 18,
+    "reuse": 4,
+    "scope_discipline": 16
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-16T06:09:34.100828+00:00",
+  "total": 90
+}
