@@ -18,6 +18,14 @@
     "scope_discipline": "worker"
   },
   "dispatched_at": "2026-12-16T00:15:38Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "deferred",
+      "recorded_at": "2026-12-16T00:34:23.793236+00:00",
+      "rule": "landing-defers-non-blocking-findings",
+      "run": "r-20261215T232123941956-vocabulary-for-the-flagged-remainder-s3"
+    }
+  },
   "findings": [
     {
       "file": "tests/grammar/test_decision_record_vocabulary.py",
