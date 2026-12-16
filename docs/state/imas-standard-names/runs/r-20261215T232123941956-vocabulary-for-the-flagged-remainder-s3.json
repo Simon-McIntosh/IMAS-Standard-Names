@@ -94,6 +94,26 @@
     "reason": "section-implementable",
     "verdict": "section-open"
   },
+  "integrated_gate_check": {
+    "base_verdict": "passed",
+    "exit_status": 0,
+    "failure_ids": [],
+    "finding": null,
+    "gate_command": "PYTHONPATH=/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e9b786c-8f70-45d3-84a7-c3ef3b0fb3f3/vocabulary-for-the-flagged-remainder-s3 /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest tests/grammar -p no:cacheprovider -q",
+    "integrated_revision": "4431c321675f3a62520b04ebd3ba40f6a9c116ba",
+    "integrated_verdict": "passed",
+    "log_path": "/home/ITER/mcintos/.config/reckon/crew/archive/runs/r-20261215T232123941956-vocabulary-for-the-flagged-remainder-s3/review-landing/gate-4431c321675f3a62520b04ebd3ba40f6a9c116ba.log",
+    "measure_partition": "all_debug",
+    "ok": true,
+    "ran": true,
+    "reason": "",
+    "replayed_command": "sh -c 'PYTHONPATH=. ./.venv/bin/python -m pytest tests/grammar -p no:cacheprovider -q'",
+    "timed_out": false,
+    "worktree_roots_rewritten": [
+      "/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e9b786c-8f70-45d3-84a7-c3ef3b0fb3f3/vocabulary-for-the-flagged-remainder-s3",
+      "/home/ITER/mcintos/Code/imas-standard-names"
+    ]
+  },
   "lane": "clive",
   "lane_advisory": {
     "backend": "clive",
