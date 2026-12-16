@@ -1,0 +1,78 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "call_site_count": 3,
+  "call_sites": [
+    "imas_standard_names/grammar/constants.py:50",
+    "imas_standard_names/grammar/parser.py:164",
+    "imas_standard_names/grammar/loader.py:11"
+  ],
+  "completed_at": "2026-12-16T00:25:32.621Z",
+  "control_check": "removing the photoelectron token: reddened \u2014 7 failed, 91 passed, EXIT=1, including test_add_example_round_trips[photoelectron]",
+  "dimension_owners": {
+    "durability": "worker",
+    "evidence": "worker",
+    "fit": "worker",
+    "goal_fidelity": "worker",
+    "reuse": "worker",
+    "scope_discipline": "worker"
+  },
+  "dispatched_at": "2026-12-16T00:15:38Z",
+  "findings": [
+    {
+      "file": "tests/grammar/test_decision_record_vocabulary.py",
+      "line": "149",
+      "severity": "non-blocking",
+      "text": "non-blocking: the qualifier branch asserts only membership, so the record's definition for the four qualifier add rows is neither stored in qualifiers.yml nor verified, while the fragment at docs/evidence/fragments/vocabulary-for-the-flagged-remainder/vocabulary-for-the-flagged-remainder-s3.html:13 says every token carries the record's definition."
+    },
+    {
+      "file": "tests/grammar/test_decision_record_vocabulary.py",
+      "line": "191",
+      "severity": "non-blocking",
+      "text": "non-blocking: reuse-spelling parsing and the planted control re-implement tests/grammar/test_vocabulary_decision_record.py:151 and :279, which already read the same decisions.json, instead of extending the shared gate."
+    },
+    {
+      "file": "tests/grammar/test_decision_record_vocabulary.py",
+      "line": "1",
+      "severity": "non-blocking",
+      "text": "non-blocking: the module name is a word-order permutation of the existing tests/grammar/test_vocabulary_decision_record.py, and both read docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json, so a reader cannot tell them apart by name."
+    }
+  ],
+  "gate_rerun": "PYTHONPATH=<review-worktree> /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest tests/grammar -p no:cacheprovider -q at 35c88a22fcf2817044d3aa3a29c56a507ae8f94a: passed \u2014 1858 passed, 42 skipped, EXIT=0",
+  "item_verdicts": {
+    "call_sites": "verified 3 production call site(s)",
+    "diff": "read commit by commit; 9 files, 357 insertions, 1 deletion",
+    "done_when": "each clause gated and recorded in the suite pair",
+    "goal": "registers all nine add rows and mirrors them",
+    "manifest": "read; complete with arms and negative control",
+    "write_paths": "fragment declared and committed; source/test edits mergeable"
+  },
+  "justifications": {
+    "durability": "round-trip tests fail when a token is removed as the negative control shows, though qualifier rows have only a membership guard.",
+    "evidence": "the gate logs record the suite pair and round-trips, but the qualifier definition claim is not verified and the fragment overstates it.",
+    "fit": "the YAML and generated enums follow the surrounding idiom; the new test module name permutes the existing one.",
+    "goal_fidelity": "all nine add rows are registered and mirrored in model_types.py, though the four qualifier definitions live only as comments in qualifiers.yml.",
+    "reuse": "the new module duplicates reuse-spelling and planted-control checks owned by test_vocabulary_decision_record.py.",
+    "scope_discipline": "the only declared exclusive path touched is the evidence fragment; every other changed path is a mergeable vocabulary or test file implied by the goal."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: \u00a73 requires the missing vocabulary to enter the grammar; the diff registers all nine \u00a72 add rows \u2014 four element loci at imas_standard_names/grammar/vocabularies/locus_registry.yml:113,324,412,453, the photoelectron subject at imas_standard_names/grammar/vocabularies/subjects.yml:217, and four qualifiers at imas_standard_names/grammar/vocabularies/qualifiers.yml:92,134,135,172 \u2014 mirrored in imas_standard_names/grammar/model_types.py:121,205,239,240,251,499,551,571,580, and the codegen drift check reports the generated files in sync.\nVERDICT done_when: each of the done_when's clauses is gated by tests/grammar/test_decision_record_vocabulary.py (registration, definition, example round-trip, reuse, reject) plus the suite pair recorded in head-grammar.log (1858 passed at 46fa524) and base-grammar.log (1761 passed at 3eaddca), with zero added failures.\nVERDICT write_paths: the declared exclusive paths are the s3 evidence fragment and its figure directory; the fragment is committed at docs/evidence/fragments/vocabulary-for-the-flagged-remainder/vocabulary-for-the-flagged-remainder-s3.html, no figure was needed, and the vocabulary and test edits are mergeable source/test paths the review contract puts in scope.\nVERDICT manifest: read; it records status complete, five commits, the focused suite command, baseline_suite and after_suite each with 0 failures and matching log paths, the codegen drift check, and a negative-control log removing the photoelectron token.\nVERDICT diff: read commit by commit from 3eaddca to 35c88a22; five commits register the vocabulary, mirror the generated enums, supersede two prior rejections in test_dd_gap_vocabulary.py, add the record test module, and add the evidence fragment \u2014 9 files, 357 insertions, 1 deletion.\nCALL_SITES: imas_standard_names/grammar/constants.py:50, imas_standard_names/grammar/parser.py:164, imas_standard_names/grammar/loader.py:11\nSCORE goal_fidelity: 17\nJUSTIFICATION goal_fidelity: all nine add rows are registered in their declared segments and mirrored in imas_standard_names/grammar/model_types.py:121,205,239,240,251,499,551,571,580, though the four qualifier definitions live only as comments at imas_standard_names/grammar/vocabularies/qualifiers.yml:92,134,135,172 rather than the record's full text.\nOWNER goal_fidelity: worker\nSCORE evidence: 15\nJUSTIFICATION evidence: the gate logs record the suite pair and examples round-trip, but tests/grammar/test_decision_record_vocabulary.py:149 asserts only membership for qualifiers, so the fragment's claim at docs/evidence/fragments/vocabulary-for-the-flagged-remainder/vocabulary-for-the-flagged-remainder-s3.html:13 that every token carries the record's definition overstates what was verified.\nOWNER evidence: worker\nSCORE scope_discipline: 18\nJUSTIFICATION scope_discipline: the only declared exclusive path touched is the fragment at docs/evidence/fragments/vocabulary-for-the-flagged-remainder/vocabulary-for-the-flagged-remainder-s3.html, and every other changed path is a mergeable vocabulary or test file implied by the goal.\nOWNER scope_discipline: worker\nSCORE durability: 17\nJUSTIFICATION durability: tests/grammar/test_decision_record_vocabulary.py:168 and :176 fail when a token is removed (the negative control reddens seven ids including test_add_example_round_trips[photoelectron]), though the qualifier rows have only a membership guard at line 149.\nOWNER durability: worker\nSCORE fit: 16\nJUSTIFICATION fit: the vocabulary entries follow the surrounding YAML idiom and the generated enums match codegen, but tests/grammar/test_decision_record_vocabulary.py:1 names itself a word-order permutation of the existing tests/grammar/test_vocabulary_decision_record.py.\nOWNER fit: worker\nSCORE reuse: 13\nJUSTIFICATION reuse: tests/grammar/test_decision_record_vocabulary.py:191 and :196 duplicate the reuse-spelling and planted-control checks already owned by tests/grammar/test_vocabulary_decision_record.py:151 and :279 for the same record, extending the capability only for add-row checks.\nOWNER reuse: worker\nFINDING tests/grammar/test_decision_record_vocabulary.py:149 non-blocking: the qualifier branch asserts only membership, so the record's definition for the four qualifier add rows is neither stored in qualifiers.yml nor verified, while the fragment at docs/evidence/fragments/vocabulary-for-the-flagged-remainder/vocabulary-for-the-flagged-remainder-s3.html:13 says every token carries the record's definition.\nFINDING tests/grammar/test_decision_record_vocabulary.py:191 non-blocking: reuse-spelling parsing and the planted control re-implement tests/grammar/test_vocabulary_decision_record.py:151 and :279, which already read the same decisions.json, instead of extending the shared gate.\nFINDING tests/grammar/test_decision_record_vocabulary.py:1 non-blocking: the module name is a word-order permutation of the existing tests/grammar/test_vocabulary_decision_record.py, and both read docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json, so a reader cannot tell them apart by name.\nREDERIVED: head suite 1858 passed \u2014 re-read from the summary line of head-grammar.log:42 (1858 passed, 42 skipped); add rows=9, add spellings=20 and reuse spellings=44 independently re-derived from docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json.\nGATE_RERUN: PYTHONPATH=<review-worktree> /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest tests/grammar -p no:cacheprovider -q at 35c88a22fcf2817044d3aa3a29c56a507ae8f94a: passed \u2014 1858 passed, 42 skipped, EXIT=0; focused test_decision_record_vocabulary.py reported 98 passed; codegen --check reported generated files in sync.\nCONTROL_CHECK: removing the photoelectron token from subjects.yml and model_types.py: reddened \u2014 7 failed, 91 passed, EXIT=1, including test_add_example_round_trips[photoelectron] and test_add_row_spelling_round_trips[photoelectron...], matching the declared mutation.\n",
+  "rederived_number": "head suite 1858 passed \u2014 re-read from head-grammar.log summary; add=9, add spellings=20, reuse spellings=44 re-derived from decisions.json",
+  "review_run_id": "r-20261216T001525899710-review-of-vocabulary-for-the-flagged-remainder-s3-35c88a22fcf2",
+  "reviewed_base_sha": "3eaddca5d9731dcc4fe56ded8db6c439e76af922",
+  "reviewed_head_sha": "35c88a22fcf2817044d3aa3a29c56a507ae8f94a",
+  "reviewed_run_id": "r-20261215T232123941956-vocabulary-for-the-flagged-remainder-s3",
+  "rubric": "landed",
+  "scores": {
+    "durability": 17,
+    "evidence": 15,
+    "fit": 16,
+    "goal_fidelity": 17,
+    "reuse": 13,
+    "scope_discipline": 18
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-16T00:25:50.950121+00:00",
+  "total": 96
+}
