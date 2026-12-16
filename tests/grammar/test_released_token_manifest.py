@@ -107,6 +107,23 @@ ADDED_TOKENS: tuple[tuple[str, str, str], ...] = (
     ("divergence", "qualifier", "divergence_angle_of_beamlet_group"),
     ("plasma_current", "process", "plasma_pressure_due_to_plasma_current"),
     ("scattering", "process", "heat_flux_due_to_scattering"),
+    ("poloidal_field_coil_element", "locus", "width_of_poloidal_field_coil_element"),
+    (
+        "toroidal_field_coil_element",
+        "locus",
+        "resistance_of_toroidal_field_coil_element",
+    ),
+    (
+        "correction_coil_element",
+        "locus",
+        "binormal_coordinate_of_correction_coil_element",
+    ),
+    ("cryostat_element", "locus", "resistance_of_cryostat_element"),
+    ("photoelectron", "subject", "photoelectron_rate"),
+    ("apparent", "qualifier", "apparent_surface_temperature"),
+    ("thermodynamic", "qualifier", "thermodynamic_temperature_at_wall"),
+    ("mechanical", "qualifier", "mechanical_power_of_plant_component_port"),
+    ("open", "qualifier", "open_field_line_fraction"),
 )
 
 
@@ -120,7 +137,7 @@ def _ids() -> list[str]:
 
 def test_manifest_is_unique_and_complete() -> None:
     tokens = [token for token, _, _ in ADDED_TOKENS]
-    assert len(tokens) == 46
+    assert len(tokens) == 55
     assert len(set(tokens)) == len(tokens)
 
 
