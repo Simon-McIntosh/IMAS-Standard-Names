@@ -9,6 +9,11 @@
       "kind": "exempted",
       "reason": "Non-blocking: an evidence-directory notes checker that duplicates a sibling, two Markdown files without a final newline, and a null suite pair on a node whose gate is one named test file; none changes the released package or the verified result, carried as cleanup",
       "recorded_at": "2026-12-16T06:12:11.561626+00:00"
+    },
+    "1": {
+      "kind": "exempted",
+      "reason": "Non-blocking: an evidence-directory notes checker that duplicates a sibling, two Markdown files without a final newline, and a null suite pair on a node whose gate is one named test file; none changes the released package or the verified result, carried as cleanup",
+      "recorded_at": "2026-12-16T06:12:13.182200+00:00"
     }
   },
   "findings": [
