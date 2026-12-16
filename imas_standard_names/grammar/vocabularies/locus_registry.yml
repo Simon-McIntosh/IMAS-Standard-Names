@@ -110,6 +110,10 @@ loci:
     type: entity
     allowed_relations: [of]
     definition: The correction coil treated as a distinct physical, plant, or diagnostic object in a standard name.
+  correction_coil_element:
+    type: entity
+    allowed_relations: [of]
+    definition: A single conductor element of a correction coil, whose cross-section outline is described independently of the complete correction coil.
   diagnostic_antenna:
     type: entity
     allowed_relations: [of]
@@ -317,6 +321,10 @@ loci:
     type: entity
     allowed_relations: [of]
     definition: The poloidal field coil treated as a distinct physical, plant, or diagnostic object in a standard name.
+  poloidal_field_coil_element:
+    type: entity
+    allowed_relations: [of]
+    definition: A single conductor element of a poloidal-field coil, whose cross-section is described independently of the complete coil device.
   poloidal_magnetic_field_probe:
     type: entity
     allowed_relations: [of]
@@ -401,6 +409,10 @@ loci:
     type: entity
     allowed_relations: [of]
     definition: The toroidal field coil treated as a distinct physical, plant, or diagnostic object in a standard name.
+  toroidal_field_coil_element:
+    type: entity
+    allowed_relations: [of]
+    definition: A single conductor element of a toroidal-field coil, carrying the cross-sectional and resistive properties of one element rather than of the coil device.
   toroidal_magnetic_field_probe:
     type: entity
     allowed_relations: [of]
@@ -438,6 +450,10 @@ loci:
     type: entity
     allowed_relations: [of]
     definition: The cryostat treated as a distinct physical, plant, or diagnostic object in a standard name.
+  cryostat_element:
+    type: entity
+    allowed_relations: [of]
+    definition: A single conducting block element of the cryostat structure or its thermal shield, distinct from the cryostat vessel as a whole.
   gauge:
     # pressure/vacuum gauge sensor (intrinsic properties via _of_gauge)
     type: entity

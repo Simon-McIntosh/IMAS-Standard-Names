@@ -89,6 +89,7 @@
 - cross_sectional               # planar-section qualifier (cross_sectional_area)
 - volumetric                    # volumetric (per unit volume) qualifier
 - field_line                    # along a field line
+- open                          # field lines that leave the confined region
 - major                         # major (outer) geometric qualifier
 - minor                         # minor (inner) geometric qualifier
 - contravariant                 # contravariant tensor component
@@ -130,6 +131,8 @@
 - simulated                     # simulation-derived quantity
 - target                        # target / reference value
 - reference                     # reference quantity
+- apparent                      # inferred from measured radiation, not thermodynamic
+- thermodynamic                 # thermodynamic temperature of the material itself
 
 # --- Species-related (non-subject) ---
 - slow                          # slow (sub-thermal) population
@@ -166,6 +169,7 @@
 
 # --- Engineering / subsystem ---
 - coolant                       # coolant fluid qualifier
+- mechanical                    # mechanical work transfer / shaft power
 - prefill                       # pre-fill injection qualifier
 # NOTE: 'heating' removed — heating_power is now an atomic base
 # (physical_bases.yml). It bound only to power.
