@@ -1,4 +1,4 @@
-"""The flagged-remainder record's vocabulary enters the grammar.
+"""A vocabulary decision record's additions enter the grammar.
 
 ``docs/evidence/vocabulary-for-the-flagged-remainder/decisions.json`` decides
 one outcome per concept. This module checks the grammar against that record:
