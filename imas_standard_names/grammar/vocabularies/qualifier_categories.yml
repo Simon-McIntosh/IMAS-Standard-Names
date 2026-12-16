@@ -53,6 +53,7 @@ qualifier_categories:
     - e_cross_b
     - field_aligned
     - field_line
+    - open
     - helical
     - major
     - minor
@@ -89,6 +90,7 @@ qualifier_categories:
     - stray
     - townsend
     - transient
+    - thermodynamic
     - upper_bound
     - vacuum
     - grad_shafranov
@@ -111,11 +113,13 @@ qualifier_categories:
     - rotational
     - stored
     - electric
+    - mechanical
     - loss
     - energy_multiplication
 
   # Measurement, diagnostic method, and signal qualifiers
   diagnostic:
+    - apparent
     - beat
     - bragg
     - calibration

@@ -1234,6 +1234,36 @@ REJECT_SPELLINGS: list[tuple[str, str]] = [
     for spelling in decision["spellings"]
 ]
 
+# A later decision record may revisit a token this one refused. The
+# flagged-remainder record adds two qualifiers this record rejected, each with
+# a definition and an example the grammar now composes: a mechanical power
+# form, and open field lines as a fraction's numerator. A refusal a later
+# record has reversed no longer describes the vocabulary, so the membership
+# case is dropped for exactly those tokens. The intersection is pinned, so a
+# further reversal makes this file fail rather than quietly widening the skip.
+_LATER_RECORD_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "docs"
+    / "evidence"
+    / "vocabulary-for-the-flagged-remainder"
+    / "decisions.json"
+)
+
+
+def _later_added_tokens() -> set[tuple[str, str]]:
+    record = json.loads(_LATER_RECORD_PATH.read_text())
+    return {
+        (row["segment"], row["token"])
+        for row in record["decisions"]
+        if row["outcome"] == "add"
+    }
+
+
+_SUPERSEDED_REJECTIONS: set[tuple[str, str]] = {
+    ("qualifier", "mechanical"),
+    ("qualifier", "open"),
+}
+
 
 # Earlier worklist tokens whose example names must keep round-tripping.
 ROUND_TRIP = [
@@ -1360,11 +1390,16 @@ def test_token_keeps_its_source_definition(
         ("component", "toroidal_placeholder"),
         ("physical_base", "coordinate_placeholder"),
     ]
-    + REJECT_SPELLINGS,
+    + [spelling for spelling in REJECT_SPELLINGS if spelling not in _SUPERSEDED_REJECTIONS],
     ids=_param_id,
 )
 def test_rejected_spelling_is_not_registered(segment: str, token: str) -> None:
     assert token not in SEGMENT_TOKEN_MAP[segment]
+
+
+def test_only_the_pinned_rejections_are_superseded() -> None:
+    """A later record that reverses a refusal must be named here, not skipped."""
+    assert _later_added_tokens() & set(REJECT_SPELLINGS) == _SUPERSEDED_REJECTIONS
 
 
 def test_every_rejected_concept_declares_its_spellings() -> None:

@@ -75,6 +75,7 @@ _BASE_SUBJECTS: frozenset[str] = frozenset(
         "pellet",
         "pellet_species",
         "pfirsch_schlueter",
+        "photoelectron",
         "photon",
         "propane",
         "runaway_electron",
