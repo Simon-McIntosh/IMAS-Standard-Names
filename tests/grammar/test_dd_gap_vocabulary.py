@@ -1390,7 +1390,11 @@ def test_token_keeps_its_source_definition(
         ("component", "toroidal_placeholder"),
         ("physical_base", "coordinate_placeholder"),
     ]
-    + [spelling for spelling in REJECT_SPELLINGS if spelling not in _SUPERSEDED_REJECTIONS],
+    + [
+        spelling
+        for spelling in REJECT_SPELLINGS
+        if spelling not in _SUPERSEDED_REJECTIONS
+    ],
     ids=_param_id,
 )
 def test_rejected_spelling_is_not_registered(segment: str, token: str) -> None:
