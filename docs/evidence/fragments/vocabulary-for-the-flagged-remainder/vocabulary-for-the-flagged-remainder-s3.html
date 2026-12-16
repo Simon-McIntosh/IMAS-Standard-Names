@@ -10,7 +10,7 @@
 <body>
 <main>
 <h2 id="vocabulary-for-the-flagged-remainder-s3-summary">The record's nine additions, registered and gated</h2>
-<p id="vocabulary-for-the-flagged-remainder-s3-counts">The decision record leaves <strong>nine</strong> concepts with an <em>add</em> outcome: four element loci, one subject and four qualifiers, carrying twenty named spellings between them. Every token is registered in its declared segment with the record's definition, and its example name parses and round-trips. The record's <strong>44</strong> reuse spellings parse with the vocabulary that already existed. Of its three rejected spellings, <code>outline_coordinate</code> does not parse, and the two bare tokens are bases the record itself records as pre-existing. The grammar suite reports no added failure: <strong>1858 passed</strong> at this node's head against <strong>1761 passed</strong> at the base revision, zero failures on both. Removing the <code>photoelectron</code> token makes its round-trip test fail, which is the node's negative control.</p>
+<p id="vocabulary-for-the-flagged-remainder-s3-counts">The decision record leaves <strong>nine</strong> concepts with an <em>add</em> outcome: four element loci, one subject and four qualifiers, carrying twenty named spellings between them. Every token is registered in its declared segment with the record's definition, and its example name parses and round-trips. The record's <strong>44</strong> reuse spellings parse with the vocabulary that already existed. Of its three rejected spellings, <code>outline_coordinate</code> does not parse, and the two bare tokens are bases the record itself records as pre-existing. The grammar suite reports no added failure: <strong>1858 passed</strong> at this node's head against <strong>1761 passed</strong> at the base revision, zero failures on both. At head <code>46fa5241aaad</code> the suite reads 1858 passed against the base's 1761, both with no failure. Removing the <code>photoelectron</code> token makes its round-trip test fail, which is the node's negative control: &#8220;7 failed, 91 passed in 1.30s&#8221;.</p>
 
 <h2 id="vocabulary-for-the-flagged-remainder-s3-additions">Additions by segment</h2>
 <table id="vocabulary-for-the-flagged-remainder-s3-additions-table">
@@ -37,8 +37,8 @@
 
 <h2 id="vocabulary-for-the-flagged-remainder-s3-gates">Gates</h2>
 <ul id="vocabulary-for-the-flagged-remainder-s3-gate-list">
-<li id="vocabulary-for-the-flagged-remainder-s3-gate-head">Head: <code>pytest tests/grammar</code> — 1858 passed, 42 skipped, 0 failed.</li>
-<li id="vocabulary-for-the-flagged-remainder-s3-gate-base">Base <code>3eaddca5d9731dcc4fe56ded8db6c439e76af922</code>, run in a scratch tree: 1761 passed, 42 skipped, 0 failed. Zero added failures.</li>
+<li id="vocabulary-for-the-flagged-remainder-s3-gate-head">Head revision <code>46fa5241aaade6272a7afca542edad99df1f1353</code>, <code>pytest tests/grammar</code>: &#8220;1858 passed, 42 skipped in 82.32s (0:01:22)&#8221;.</li>
+<li id="vocabulary-for-the-flagged-remainder-s3-gate-base">Base <code>3eaddca5d9731dcc4fe56ded8db6c439e76af922</code>, run in a scratch tree: &#8220;1761 passed, 42 skipped in 79.62s (0:01:19)&#8221;. Zero added failures.</li>
 <li id="vocabulary-for-the-flagged-remainder-s3-gate-drift">Grammar build with <code>--check</code> reports the generated files in sync with the grammar specification.</li>
 <li id="vocabulary-for-the-flagged-remainder-s3-gate-reject">Of the three reject spellings, <code>outline_coordinate</code> does not parse; <code>outline</code> and <code>probability</code> are bases the record itself records as pre-existing, so the test asserts that fact rather than a refusal the grammar never made.</li>
 </ul>
